@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Week 2, Lesson 1 — Translations &amp; Reflections Checker</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body>
@@ -15,14 +15,13 @@
 <main class="main wide" id="main"><noscript><p>This checker needs JavaScript. Work the Learning Lab on paper and check with your teacher.</p></noscript></main>
 
 <script src="../js/checker-kit.js"></script>
+<script src="../js/tool-drag.js"></script>
 <script src="../js/tool-point.js"></script>
 <script src="../js/tool-plot.js"></script>
 <script>
-/* Week 2 Lesson 1 Learning Lab. Split layout, coarse first.
-   A miss opens the Transformation Plan one step at a time:
-   1 formula group, 2 formula, 3 collect, 4 maps to, 5 substitute, 6a/6b solve.
-   Reflections stop at Step 5 (nothing to simplify). Working backward uses
-   change sides, change signs. Choice answers and plotted points are djb2 hashes. */
+/* Week 2 Lesson 1 Learning Lab. Built by build_w2l1.js. Paper format: suggested work on parchment on the left fills in as each step is checked; the
+   question on the right; the f button opens the Formula Box. Drag in the maps-to rule, then answer; a miss opens
+   the Transformation Plan one move at a time. Choice, drag and plot answers are djb2 hashes. */
 K.run([
  {
   "id": "t1",
@@ -39,8 +38,35 @@ K.run([
    }
   ],
   "want": "the image, as (x, y)",
-  "reference": "<div class=\"surf-label\">Formula Box — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Translate ⟨a, b⟩</div><div class=\"rc-s\">(x, y) ↦ (x + a, y + b)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the x-axis</div><div class=\"rc-s\">(x, y) ↦ (x, −y)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the y-axis</div><div class=\"rc-s\">(x, y) ↦ (−x, y)</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Over y = x</div><div class=\"rc-s\">(x, y) ↦ (y, x): swap</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Signs</div><div class=\"rc-s\">right/up +, left/down −</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Working backward</div><div class=\"rc-s\">change sides, change signs</div></div></div><div class=\"ref-note\">Plan: 1 formula group · 2 formula · 3 collect · 4 maps to · 5 substitute · 6 solve (6a x′, 6b y′). −x means the opposite of x.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 2–4: The rule",
+    "ask": "Which maps-to rule makes this move? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "(x, y) ↦ (x + a, y + b)",
+      "why": "A slide: a moves x across, b moves y up or down."
+     },
+     {
+      "t": "(x, y) ↦ (x, −y)",
+      "why": "That is the rule for the reflection over the x-axis. This move is a translation (a slide)."
+     },
+     {
+      "t": "(x, y) ↦ (−x, y)",
+      "why": "That is the rule for the reflection over the y-axis. This move is a translation (a slide)."
+     },
+     {
+      "t": "(x, y) ↦ (y, x)",
+      "why": "That is the rule for the reflection over the line y = x. This move is a translation (a slide)."
+     }
+    ],
+    "ch": 3860653536
+   },
    {
     "tool": "point",
     "label": "The image",
@@ -108,23 +134,6 @@ K.run([
       "vec": true
      },
      {
-      "tool": "choice",
-      "stack": true,
-      "label": "Plan 4: Maps to",
-      "ask": "Which maps-to line goes with that formula?",
-      "options": [
-       "(x, y) ↦ (x + a, y + b)",
-       "(x, y) ↦ (x, −y)",
-       "(x, y) ↦ (−x, y)",
-       "(x, y) ↦ (y, x)"
-      ],
-      "ch": 3860653536,
-      "shuffle": true,
-      "nudges": [
-       "Copy the maps-to line from the Formula Box."
-      ]
-     },
-     {
       "tool": "numeric",
       "label": "Plan 6a: Solve for x′: 2 + 3",
       "answer": 5,
@@ -154,6 +163,90 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "(x, y)",
+      "r": "↦ (x + <span class=\"ink-2\">a</span>, y + <span class=\"ink-3\">b</span>)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "3",
+      "h": "<span class=\"ink-2\">a = 3</span>, &nbsp;<span class=\"ink-3\">b = 4</span>",
+      "at": [
+       1,
+       2
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "(2, −3)",
+      "r": "↦ (2 + <span class=\"ink-2\">3</span>, −3 + <span class=\"ink-3\">4</span>)",
+      "at": [
+       1,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "cols": [
+     [
+      {
+       "tag": "6a",
+       "l": "x′",
+       "r": "= 2 + <span class=\"ink-2\">3</span>",
+       "at": [
+        1,
+        3
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-1\">5</span>",
+       "at": [
+        1,
+        3
+       ]
+      }
+     ],
+     [
+      {
+       "tag": "6b",
+       "l": "y′",
+       "r": "= −3 + <span class=\"ink-3\">4</span>",
+       "at": [
+        1,
+        4
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-1\">1</span>",
+       "at": [
+        1,
+        4
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "lines": [
+     {
+      "h": "<span class=\"wk-box\"><span class=\"ink-1\">(5, 1)</span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -171,8 +264,35 @@ K.run([
    }
   ],
   "want": "the image, as (x, y)",
-  "reference": "<div class=\"surf-label\">Formula Box — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Translate ⟨a, b⟩</div><div class=\"rc-s\">(x, y) ↦ (x + a, y + b)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the x-axis</div><div class=\"rc-s\">(x, y) ↦ (x, −y)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the y-axis</div><div class=\"rc-s\">(x, y) ↦ (−x, y)</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Over y = x</div><div class=\"rc-s\">(x, y) ↦ (y, x): swap</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Signs</div><div class=\"rc-s\">right/up +, left/down −</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Working backward</div><div class=\"rc-s\">change sides, change signs</div></div></div><div class=\"ref-note\">Plan: 1 formula group · 2 formula · 3 collect · 4 maps to · 5 substitute · 6 solve (6a x′, 6b y′). −x means the opposite of x.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 2–4: The rule",
+    "ask": "Which maps-to rule makes this move? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "(x, y) ↦ (x + a, y + b)",
+      "why": "That is the rule for a translation (a slide). This move is the reflection over the y-axis."
+     },
+     {
+      "t": "(x, y) ↦ (x, −y)",
+      "why": "That is the rule for the reflection over the x-axis. This move is the reflection over the y-axis."
+     },
+     {
+      "t": "(x, y) ↦ (−x, y)",
+      "why": "Over the y-axis: x becomes its opposite, and y stays."
+     },
+     {
+      "t": "(x, y) ↦ (y, x)",
+      "why": "That is the rule for the reflection over the line y = x. This move is the reflection over the y-axis."
+     }
+    ],
+    "ch": 4013897497
+   },
    {
     "tool": "point",
     "label": "The image",
@@ -227,23 +347,6 @@ K.run([
       ]
      },
      {
-      "tool": "choice",
-      "stack": true,
-      "label": "Plan 4: Maps to",
-      "ask": "Which maps-to line goes with that formula?",
-      "options": [
-       "(x, y) ↦ (x + a, y + b)",
-       "(x, y) ↦ (x, −y)",
-       "(x, y) ↦ (−x, y)",
-       "(x, y) ↦ (y, x)"
-      ],
-      "ch": 4013897497,
-      "shuffle": true,
-      "nudges": [
-       "Copy the maps-to line from the Formula Box."
-      ]
-     },
-     {
       "tool": "point",
       "label": "Plan 5: Substitute: the opposite of −4, and y stays. (Step 6: nothing to simplify.)",
       "answer": [
@@ -253,6 +356,40 @@ K.run([
       "traps": [],
       "nudges": [
        "Write the maps-to, substitute, then simplify."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "(x, y)",
+      "r": "↦ (−x, y)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "(−4, 2)",
+      "r": "↦ (−(−4), 2)",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "h": "<span class=\"wk-box\"><span class=\"ink-1\">(4, 2)</span></span>",
+      "at": [
+       1
       ]
      }
     ]
@@ -274,8 +411,35 @@ K.run([
    }
   ],
   "want": "the image, as (x, y)",
-  "reference": "<div class=\"surf-label\">Formula Box — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Translate ⟨a, b⟩</div><div class=\"rc-s\">(x, y) ↦ (x + a, y + b)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the x-axis</div><div class=\"rc-s\">(x, y) ↦ (x, −y)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the y-axis</div><div class=\"rc-s\">(x, y) ↦ (−x, y)</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Over y = x</div><div class=\"rc-s\">(x, y) ↦ (y, x): swap</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Signs</div><div class=\"rc-s\">right/up +, left/down −</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Working backward</div><div class=\"rc-s\">change sides, change signs</div></div></div><div class=\"ref-note\">Plan: 1 formula group · 2 formula · 3 collect · 4 maps to · 5 substitute · 6 solve (6a x′, 6b y′). −x means the opposite of x.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 2–4: The rule",
+    "ask": "Which maps-to rule makes this move? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "(x, y) ↦ (x + a, y + b)",
+      "why": "That is the rule for a translation (a slide). This move is the reflection over the line y = x."
+     },
+     {
+      "t": "(x, y) ↦ (x, −y)",
+      "why": "That is the rule for the reflection over the x-axis. This move is the reflection over the line y = x."
+     },
+     {
+      "t": "(x, y) ↦ (−x, y)",
+      "why": "That is the rule for the reflection over the y-axis. This move is the reflection over the line y = x."
+     },
+     {
+      "t": "(x, y) ↦ (y, x)",
+      "why": "Over y = x: swap the coordinates, signs and all."
+     }
+    ],
+    "ch": 2543386119
+   },
    {
     "tool": "point",
     "label": "The image",
@@ -337,23 +501,6 @@ K.run([
       ]
      },
      {
-      "tool": "choice",
-      "stack": true,
-      "label": "Plan 4: Maps to",
-      "ask": "Which maps-to line goes with that formula?",
-      "options": [
-       "(x, y) ↦ (x + a, y + b)",
-       "(x, y) ↦ (x, −y)",
-       "(x, y) ↦ (−x, y)",
-       "(x, y) ↦ (y, x)"
-      ],
-      "ch": 2543386119,
-      "shuffle": true,
-      "nudges": [
-       "Copy the maps-to line from the Formula Box."
-      ]
-     },
-     {
       "tool": "point",
       "label": "Plan 5: Substitute: swap. (Step 6: nothing to simplify.)",
       "answer": [
@@ -363,6 +510,40 @@ K.run([
       "traps": [],
       "nudges": [
        "Write the maps-to, substitute, then simplify."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "(x, y)",
+      "r": "↦ (y, x)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "(5, −1)",
+      "r": "↦ (−1, 5)",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "h": "<span class=\"wk-box\"><span class=\"ink-1\">(−1, 5)</span></span>",
+      "at": [
+       1
       ]
      }
     ]
@@ -384,8 +565,35 @@ K.run([
    }
   ],
   "want": "the image, as (x, y)",
-  "reference": "<div class=\"surf-label\">Formula Box — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Translate ⟨a, b⟩</div><div class=\"rc-s\">(x, y) ↦ (x + a, y + b)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the x-axis</div><div class=\"rc-s\">(x, y) ↦ (x, −y)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the y-axis</div><div class=\"rc-s\">(x, y) ↦ (−x, y)</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Over y = x</div><div class=\"rc-s\">(x, y) ↦ (y, x): swap</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Signs</div><div class=\"rc-s\">right/up +, left/down −</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Working backward</div><div class=\"rc-s\">change sides, change signs</div></div></div><div class=\"ref-note\">Plan: 1 formula group · 2 formula · 3 collect · 4 maps to · 5 substitute · 6 solve (6a x′, 6b y′). −x means the opposite of x.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 2–4: The rule",
+    "ask": "Which maps-to rule makes this move? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "(x, y) ↦ (x + a, y + b)",
+      "why": "A slide: a moves x across, b moves y up or down."
+     },
+     {
+      "t": "(x, y) ↦ (x, −y)",
+      "why": "That is the rule for the reflection over the x-axis. This move is a translation (a slide)."
+     },
+     {
+      "t": "(x, y) ↦ (−x, y)",
+      "why": "That is the rule for the reflection over the y-axis. This move is a translation (a slide)."
+     },
+     {
+      "t": "(x, y) ↦ (y, x)",
+      "why": "That is the rule for the reflection over the line y = x. This move is a translation (a slide)."
+     }
+    ],
+    "ch": 3860653536
+   },
    {
     "tool": "point",
     "label": "Where it lands",
@@ -468,23 +676,6 @@ K.run([
       "vec": true
      },
      {
-      "tool": "choice",
-      "stack": true,
-      "label": "Plan 4: Maps to",
-      "ask": "Which maps-to line goes with that formula?",
-      "options": [
-       "(x, y) ↦ (x + a, y + b)",
-       "(x, y) ↦ (x, −y)",
-       "(x, y) ↦ (−x, y)",
-       "(x, y) ↦ (y, x)"
-      ],
-      "ch": 3860653536,
-      "shuffle": true,
-      "nudges": [
-       "Copy the maps-to line from the Formula Box."
-      ]
-     },
-     {
       "tool": "numeric",
       "label": "Plan 6a: Solve for x′: −2 + (−4)",
       "answer": -6,
@@ -514,6 +705,90 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "(x, y)",
+      "r": "↦ (x + <span class=\"ink-2\">a</span>, y + <span class=\"ink-3\">b</span>)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "3",
+      "h": "<span class=\"ink-2\">a = −4</span>, &nbsp;<span class=\"ink-3\">b = 7</span>",
+      "at": [
+       1,
+       2
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "(−2, −5)",
+      "r": "↦ (−2 + <span class=\"ink-2\">(−4)</span>, −5 + <span class=\"ink-3\">7</span>)",
+      "at": [
+       1,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "cols": [
+     [
+      {
+       "tag": "6a",
+       "l": "x′",
+       "r": "= −2 + <span class=\"ink-2\">(−4)</span>",
+       "at": [
+        1,
+        3
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-1\">−6</span>",
+       "at": [
+        1,
+        3
+       ]
+      }
+     ],
+     [
+      {
+       "tag": "6b",
+       "l": "y′",
+       "r": "= −5 + <span class=\"ink-3\">7</span>",
+       "at": [
+        1,
+        4
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-1\">2</span>",
+       "at": [
+        1,
+        4
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "lines": [
+     {
+      "h": "<span class=\"wk-box\"><span class=\"ink-1\">(−6, 2)</span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -531,8 +806,35 @@ K.run([
    }
   ],
   "want": "the image, as (x, y)",
-  "reference": "<div class=\"surf-label\">Formula Box — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Translate ⟨a, b⟩</div><div class=\"rc-s\">(x, y) ↦ (x + a, y + b)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the x-axis</div><div class=\"rc-s\">(x, y) ↦ (x, −y)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the y-axis</div><div class=\"rc-s\">(x, y) ↦ (−x, y)</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Over y = x</div><div class=\"rc-s\">(x, y) ↦ (y, x): swap</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Signs</div><div class=\"rc-s\">right/up +, left/down −</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Working backward</div><div class=\"rc-s\">change sides, change signs</div></div></div><div class=\"ref-note\">Plan: 1 formula group · 2 formula · 3 collect · 4 maps to · 5 substitute · 6 solve (6a x′, 6b y′). −x means the opposite of x.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 2–4: The rule",
+    "ask": "Which maps-to rule makes this move? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "(x, y) ↦ (x + a, y + b)",
+      "why": "That is the rule for a translation (a slide). This move is the reflection over the x-axis."
+     },
+     {
+      "t": "(x, y) ↦ (x, −y)",
+      "why": "Over the x-axis: x stays, and y becomes its opposite."
+     },
+     {
+      "t": "(x, y) ↦ (−x, y)",
+      "why": "That is the rule for the reflection over the y-axis. This move is the reflection over the x-axis."
+     },
+     {
+      "t": "(x, y) ↦ (y, x)",
+      "why": "That is the rule for the reflection over the line y = x. This move is the reflection over the x-axis."
+     }
+    ],
+    "ch": 2297598169
+   },
    {
     "tool": "point",
     "label": "The image",
@@ -594,23 +896,6 @@ K.run([
       ]
      },
      {
-      "tool": "choice",
-      "stack": true,
-      "label": "Plan 4: Maps to",
-      "ask": "Which maps-to line goes with that formula?",
-      "options": [
-       "(x, y) ↦ (x + a, y + b)",
-       "(x, y) ↦ (x, −y)",
-       "(x, y) ↦ (−x, y)",
-       "(x, y) ↦ (y, x)"
-      ],
-      "ch": 2297598169,
-      "shuffle": true,
-      "nudges": [
-       "Copy the maps-to line from the Formula Box."
-      ]
-     },
-     {
       "tool": "point",
       "label": "Plan 5: Substitute: x stays, the opposite of −6. (Step 6: nothing to simplify.)",
       "answer": [
@@ -620,6 +905,40 @@ K.run([
       "traps": [],
       "nudges": [
        "Write the maps-to, substitute, then simplify."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "(x, y)",
+      "r": "↦ (x, −y)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "(−3, −6)",
+      "r": "↦ (−3, −(−6))",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "h": "<span class=\"wk-box\"><span class=\"ink-1\">(−3, 6)</span></span>",
+      "at": [
+       1
       ]
      }
     ]
@@ -641,8 +960,35 @@ K.run([
    }
   ],
   "want": "Q, as (x, y)",
-  "reference": "<div class=\"surf-label\">Formula Box — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Translate ⟨a, b⟩</div><div class=\"rc-s\">(x, y) ↦ (x + a, y + b)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the x-axis</div><div class=\"rc-s\">(x, y) ↦ (x, −y)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the y-axis</div><div class=\"rc-s\">(x, y) ↦ (−x, y)</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Over y = x</div><div class=\"rc-s\">(x, y) ↦ (y, x): swap</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Signs</div><div class=\"rc-s\">right/up +, left/down −</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Working backward</div><div class=\"rc-s\">change sides, change signs</div></div></div><div class=\"ref-note\">Plan: 1 formula group · 2 formula · 3 collect · 4 maps to · 5 substitute · 6 solve (6a x′, 6b y′). −x means the opposite of x.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 2–4: The rule",
+    "ask": "Which maps-to rule makes this move? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "(x, y) ↦ (x + a, y + b)",
+      "why": "A slide: a moves x across, b moves y up or down."
+     },
+     {
+      "t": "(x, y) ↦ (x, −y)",
+      "why": "That is the rule for the reflection over the x-axis. This move is a translation (a slide)."
+     },
+     {
+      "t": "(x, y) ↦ (−x, y)",
+      "why": "That is the rule for the reflection over the y-axis. This move is a translation (a slide)."
+     },
+     {
+      "t": "(x, y) ↦ (y, x)",
+      "why": "That is the rule for the reflection over the line y = x. This move is a translation (a slide)."
+     }
+    ],
+    "ch": 3860653536
+   },
    {
     "tool": "point",
     "label": "The point Q",
@@ -693,23 +1039,6 @@ K.run([
       "vec": true
      },
      {
-      "tool": "choice",
-      "stack": true,
-      "label": "Plan 4: Maps to",
-      "ask": "Which maps-to line goes with that formula?",
-      "options": [
-       "(x, y) ↦ (x + a, y + b)",
-       "(x, y) ↦ (x, −y)",
-       "(x, y) ↦ (−x, y)",
-       "(x, y) ↦ (y, x)"
-      ],
-      "ch": 3860653536,
-      "shuffle": true,
-      "nudges": [
-       "Copy the maps-to line from the Formula Box."
-      ]
-     },
-     {
       "tool": "numeric",
       "label": "Plan 6a: x + (−2) = 1. Change sides, change signs. x = ?",
       "answer": 3,
@@ -745,6 +1074,117 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "(x, y)",
+      "r": "↦ (x + <span class=\"ink-2\">a</span>, y + <span class=\"ink-3\">b</span>)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "3",
+      "h": "<span class=\"ink-2\">a = −2</span>, &nbsp;<span class=\"ink-3\">b = 5</span>",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "(x + <span class=\"ink-2\">(−2)</span>, y + <span class=\"ink-3\">5</span>)",
+      "r": "= (1, −4)",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "cols": [
+     [
+      {
+       "tag": "6a",
+       "l": "x + <span class=\"ink-2\">(−2)</span>",
+       "r": "= 1",
+       "at": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "x",
+       "r": "= 1 + <span class=\"ink-2\">2</span>",
+       "at": [
+        1,
+        2
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-1\">3</span>",
+       "at": [
+        1,
+        2
+       ]
+      }
+     ],
+     [
+      {
+       "tag": "6b",
+       "l": "y + <span class=\"ink-3\">5</span>",
+       "r": "= −4",
+       "at": [
+        1,
+        3
+       ]
+      },
+      {
+       "l": "y",
+       "r": "= −4 + <span class=\"ink-3\">(−5)</span>",
+       "at": [
+        1,
+        3
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-1\">−9</span>",
+       "at": [
+        1,
+        3
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "lines": [
+     {
+      "h": "<span class=\"wk-box\"><span class=\"ink-1\">Q(3, −9)</span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "Q(3, −9)",
+    "r": "↦ (3 + (−2), −9 + 5)"
+   },
+   {
+    "l": "",
+    "r": "= (1, −4) ✓"
+   }
   ]
  },
  {
@@ -766,24 +1206,34 @@ K.run([
    }
   ],
   "want": "the image triangle, plotted",
-  "reference": "<div class=\"surf-label\">Formula Box — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Translate ⟨a, b⟩</div><div class=\"rc-s\">(x, y) ↦ (x + a, y + b)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the x-axis</div><div class=\"rc-s\">(x, y) ↦ (x, −y)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the y-axis</div><div class=\"rc-s\">(x, y) ↦ (−x, y)</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Over y = x</div><div class=\"rc-s\">(x, y) ↦ (y, x): swap</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Signs</div><div class=\"rc-s\">right/up +, left/down −</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Working backward</div><div class=\"rc-s\">change sides, change signs</div></div></div><div class=\"ref-note\">Plan: 1 formula group · 2 formula · 3 collect · 4 maps to · 5 substitute · 6 solve (6a x′, 6b y′). −x means the opposite of x.</div>",
   "pipeline": [
    {
-    "tool": "choice",
-    "stack": true,
-    "label": "Plan 4: Maps to",
-    "ask": "Which maps-to line goes with that formula?",
-    "options": [
-     "(x, y) ↦ (x + a, y + b)",
-     "(x, y) ↦ (x, −y)",
-     "(x, y) ↦ (−x, y)",
-     "(x, y) ↦ (y, x)"
-    ],
-    "ch": 2297598169,
+    "tool": "model",
+    "slot": "model",
     "shuffle": true,
-    "nudges": [
-     "Copy the maps-to line from the Formula Box."
-    ]
+    "noun": "a rule",
+    "label": "Plan 2–4: The rule",
+    "ask": "Which maps-to rule makes this move? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "(x, y) ↦ (x + a, y + b)",
+      "why": "That is the rule for a translation (a slide). This move is the reflection over the x-axis."
+     },
+     {
+      "t": "(x, y) ↦ (x, −y)",
+      "why": "Over the x-axis: x stays, and y becomes its opposite."
+     },
+     {
+      "t": "(x, y) ↦ (−x, y)",
+      "why": "That is the rule for the reflection over the y-axis. This move is the reflection over the x-axis."
+     },
+     {
+      "t": "(x, y) ↦ (y, x)",
+      "why": "That is the rule for the reflection over the line y = x. This move is the reflection over the x-axis."
+     }
+    ],
+    "ch": 2297598169
    },
    {
     "tool": "plot",
@@ -822,9 +1272,70 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "(x, y)",
+      "r": "↦ (x, −y)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "5, 6",
+      "l": "A(−4, 1)",
+      "r": "↦ (−4, −1)",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "",
+      "l": "B(−1, 1)",
+      "r": "↦ (−1, −1)",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "",
+      "l": "C(−1, 4)",
+      "r": "↦ (−1, −4)",
+      "at": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "h": "<span class=\"wk-box\"><span class=\"ink-1\">A′(−4, −1)</span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "h": "<span class=\"wk-box\"><span class=\"ink-1\">B′(−1, −1)</span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "h": "<span class=\"wk-box\"><span class=\"ink-1\">C′(−1, −4)</span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
   ]
  }
-], { layout:'split' });
+], { layout:'work', reference:"<div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Translate ⟨a, b⟩</div><div class=\"rc-s\">(x, y) ↦ (x + a, y + b)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the x-axis</div><div class=\"rc-s\">(x, y) ↦ (x, −y)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Over the y-axis</div><div class=\"rc-s\">(x, y) ↦ (−x, y)</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Over y = x</div><div class=\"rc-s\">(x, y) ↦ (y, x): swap</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Signs</div><div class=\"rc-s\">right/up +, left/down −</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Working backward</div><div class=\"rc-s\">change sides, change signs</div></div></div><div class=\"ref-note\">The Plan: 1 formula group · 2 formula · 3 collect · 4 maps to · 5 substitute · 6 solve (6a x′, 6b y′). −x means the opposite of x. Type a point like (3, -5).</div>" });
 </script>
 </body>
 </html>
