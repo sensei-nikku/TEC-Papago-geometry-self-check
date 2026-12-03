@@ -1,68 +1,67 @@
-/* Week 1 Lesson 2 Learning Lab (split layout, coarse first).
-   Each problem: right answer straight away -> Complete; a miss opens the
-   ladder, and walking the ladder settles it; the fraction tool's simplify
-   prompt and value traps fire.   Run: node tests/week1-lesson2-test.js   */
+/* Week 1 Lesson 2 Learning Lab, paper format (converted Dec 3, 2026). Drag in the rule, then the coarse
+   answer and its ladder. Same problems and traps as the split version: straight answers complete; the
+   ladder walks to the end; the simplify and decimal prompts and the named traps fire; wrong rule cards say
+   why; the paper waits for each step; both term pages link it.   Run: node tests/week1-lesson2-test.js */
 const fs=require('fs'),path=require('path');
 const {JSDOM}=require(path.join(__dirname,'..','node_modules','jsdom'));
 const root=path.join(__dirname,'..');
 function A(c,m){if(!c){console.log('FAIL:',m);process.exit(1)}console.log('ok:',m);}
+const FILE='week1-lesson2-probability.html', SRC=fs.readFileSync(path.join(root,'checkers',FILE),'utf8');
 function boot(){
   const dom=new JSDOM('<!DOCTYPE html><body><div id="hdrDots"></div><main id="main"></main></body>',{runScripts:'dangerously'});
   const w=dom.window; w.scrollTo=()=>{}; w.HTMLElement.prototype.scrollIntoView=function(){};
-  w.eval(fs.readFileSync(path.join(root,'js/checker-kit.js'),'utf8'));
-  w.eval(fs.readFileSync(path.join(root,'js/tool-fraction.js'),'utf8'));
-  const html=fs.readFileSync(path.join(root,'checkers/week1-lesson2-probability.html'),'utf8');
-  w.eval(html.split('tool-fraction.js"></script>')[1].split('<script>')[1].split('</script>')[0]);
-  return w;
+  ['js/checker-kit.js','js/tool-drag.js','js/tool-fraction.js'].forEach(f=>w.eval(fs.readFileSync(path.join(root,f),'utf8')));
+  const s=SRC.split('<script>'); w.eval(s[s.length-1].split('</script>')[0]); return w;
 }
+const PROB={}; JSON.parse(SRC.match(/K\.run\((\[[\s\S]*?\]), \{ layout/)[1]).forEach(p=>PROB[p.id]=p);
+const ids=['t1','t2','t3','a1','a2','a3','a4'];
+const RULE={t1:'ℙ(one head) = |one head| / |Ω|',t2:'ℙ(job ∩ evening) = |job ∩ evening| / |Ω|',t3:'ℙ(evening | job) = |evening ∩ job| / |job|',
+ a1:'ℙ(sportsᶜ) = |sportsᶜ| / |Ω|',a2:'ℙ(under 30 ∪ sports) = |under 30 ∪ sports| / |Ω|',a3:'ℙ(sports | under 30) = |sports ∩ under 30| / |under 30|',a4:'ℙ(30+ | no sports) = |30+ ∩ no sports| / |no sports|'};
 const ANS={t1:'1/2',t2:'3/10',t3:'6/11',a1:'27/50',a2:'7/10',a3:'2/5',a4:'5/9'};
-const LADDER={ // rung answers after the rule choice (index of rule rung given)
- t1:{rule:1,nums:{0:4,2:2,3:4}}, t2:{rule:0,nums:{1:18,2:60}}, t3:{rule:0,nums:{1:18,2:33}},
- a1:{rule:0,nums:{1:81,2:150}}, a2:{rule:0,nums:{1:105,2:150}}, a3:{rule:0,nums:{1:24,2:60}}, a4:{rule:0,nums:{1:45,2:81}}};
-const RULE={t1:'\u2119(one head) = |one head| / |\u03A9|',t2:'\u2119(job \u2229 evening) = |job \u2229 evening| / |\u03A9|',t3:'\u2119(evening | job) = |evening \u2229 job| / |job|',
- a1:'\u2119(sports\u1D9C) = |sports\u1D9C| / |\u03A9|',a2:'\u2119(under 30 \u222A sports) = |under 30 \u222A sports| / |\u03A9|',a3:'\u2119(sports | under 30) = |sports \u2229 under 30| / |under 30|',a4:'\u2119(30+ | no sports) = |30+ \u2229 no sports| / |no sports|'};
+const RUNG={t1:['4','2','4','1/2'],t2:['18','60','3/10'],t3:['18','33','6/11'],a1:['81','150','27/50'],a2:['105','150','7/10'],a3:['24','60','2/5'],a4:['45','81','5/9']};
+const go=pid=>{const w=boot(); w.K.navTo(ids.indexOf(pid)); return w;};
+const drop=(w,pid,t)=>w.K.act(pid,0,'drop',{card:PROB[pid].pipeline[0].cards.findIndex(c=>c.t===t),zone:'model'});
+const enter=(w,pid,code,v)=>{w.K.input(pid,code,v); w.K.act(pid,code,'check');};
+const work=w=>w.document.getElementById('ckWork').textContent.replace(/\s+/g,' ');
+const fb=w=>{const f=w.document.querySelectorAll('#ckQ .fb'); return f.length?f[f.length-1].textContent:'';};
 
-let w=boot(); let d=w.document; let S=()=>w.K._S();
-A(w.K.layout()==='split' && d.getElementById('ckRail') && d.getElementById('ckSurf'),'split shell: rail + work surface');
-A(d.getElementById('hdrDots').textContent==='T-1T-2T-3A-1A-2A-3A-4','7 problems, T-1..T-3, A-1..A-4');
-A(d.getElementById('ckSurf').textContent.includes('The Probability Plan') && !d.querySelector('#ckSurf table'),'T-1: Plan on the surface, no table (list Omega)');
-w.K.navTo(1); A(d.querySelector('#ckSurf table.pt') && d.getElementById('ckSurf').textContent.includes('60 students'),'T-2: table on the surface');
-A(d.querySelectorAll('#ckRail .step.live').length===1 && !d.getElementById('ckRail').textContent.includes('Which rule'),'coarse first: one live step, no ladder showing');
+let w=boot();
+A(w.K.layout()==='work' && w.document.getElementById('ckWork') && w.document.getElementById('ckQ'),'work shell: paper on the left, question on the right');
+A(w.document.getElementById('hdrDots').textContent==='T-1T-2T-3A-1A-2A-3A-4','7 problems, T-1..T-3, A-1..A-4');
+A(!w.document.querySelector('#ckQ table'),'T-1: no table (list Ω)');
+w.K.navTo(1); A(w.document.querySelector('#ckQ table.pt') && w.document.getElementById('ckQ').textContent.includes('60 students'),'T-2: the table is on the question side');
+A(w.document.getElementById('ckRefBtn') && !w.document.getElementById('ckRefBtn').hidden,'the f button opens the Probability Plan');
 
-// coarse path: right answer straight away
-Object.keys(ANS).forEach((pid,k)=>{ w.K.navTo(k); w.K.input(pid,0,ANS[pid]); w.K.act(pid,0,'check'); A(S()[pid].done, pid+': straight answer '+ANS[pid]+' -> Complete'); });
+ids.forEach(pid=>{const ww=go(pid);
+  A(!work(ww).includes(ANS[pid].split('/')[1]+' Say'),pid+': nothing answered on the paper yet');
+  drop(ww,pid,RULE[pid]); A(ww.K._S()[pid].stepIdx===1 && work(ww).includes('='),pid+': the rule goes on the paper');
+  enter(ww,pid,1,ANS[pid]); A(ww.K._S()[pid].done,pid+': straight answer '+ANS[pid]+' -> Complete');
+  A(work(ww).includes('Say it'),pid+': the say-it line shows when done');});
 
-// fraction tool behaviors (fresh page)
-w=boot(); d=w.document; S=()=>w.K._S();
-w.K.navTo(1); w.K.input('t2',0,'18/60'); w.K.act('t2',0,'check');
-A(!S().t2.done && S().t2.steps[0].misses===0 && d.getElementById('ckRail').textContent.includes('simplify'),'unsimplified 18/60 -> simplify prompt, not a miss');
-w.K.input('t2',0,'0.3'); w.K.act('t2',0,'check'); A(S().t2.steps[0].misses===0 && d.getElementById('ckRail').textContent.includes('as a fraction'),'decimal -> soft prompt to write a fraction');
-w.K.navTo(2); w.K.input('t3',0,'18/20'); w.K.act('t3',0,'check');
-A(S().t3.steps[0].exp===true && d.getElementById('ckRail').textContent.includes('flipped'),'T-3 flipped given (18/20): trap named AND ladder opens');
+// wrong rule cards say why
+{const ww=go('t3'); drop(ww,'t3','ℙ(evening | job) = |evening ∩ job| / |evening|'); A(/flipped/.test(fb(ww)),'T-3: the flipped given -> "flipped"');}
+{const ww=go('t2'); drop(ww,'t2','ℙ(job ∩ evening) = |job ∩ evening| / |job|'); A(/no “given”/.test(fb(ww)),'T-2: a group bottom with no given -> "no given"');}
+{const ww=go('t1'); drop(ww,'t1','ℙ(one head) = |Ω| / |one head|'); A(/Upside down/.test(fb(ww)),'T-1: Ω on top -> "Upside down"');}
+{const ww=go('a1'); drop(ww,'a1','ℙ(sportsᶜ) = |sports| / |Ω|'); A(/means not/.test(fb(ww)),'A-1: sports for not sports -> "ᶜ means not"');}
 
-// ladder path for every problem (fresh page): miss once, walk the rungs
-w=boot(); d=w.document; S=()=>w.K._S();
-Object.keys(ANS).forEach((pid,k)=>{
-  w.K.navTo(k); w.K.input(pid,0,'1/7'); w.K.act(pid,0,'check');
-  A(S()[pid].steps[0].exp===true,pid+': miss opens the ladder');
-  const n=w.K._S()[pid].steps[0].subs.length;
-  for(let j=0;j<n;j++){
-    const code=1000+j+1, st=S()[pid].steps[0].subs[j];
-    if(j===LADDER[pid].rule){ const i=st.options.indexOf(RULE[pid]); w.K.act(pid,code,'pick',i); w.K.act(pid,code,'check'); }
-    else if(j===n-1){ w.K.input(pid,code,ANS[pid]); w.K.act(pid,code,'check'); }
-    else { w.K.input(pid,code,String(LADDER[pid].nums[j])); w.K.act(pid,code,'check'); }
-  }
-  A(S()[pid].done,pid+': walking the ladder ('+n+' rungs) settles it');
-});
-// named traps inside the ladder
-w=boot(); d=w.document; S=()=>w.K._S();
-w.K.navTo(4); w.K.input('a2',0,'43/50'); w.K.act('a2',0,'check');
-A(d.getElementById('ckRail').textContent.includes('overlap twice'),'A-2 double-count (43/50) named');
-w.K.navTo(6); w.K.input('a4',0,'1/7'); w.K.act('a4',0,'check');
-const ra=S().a4.steps[0].subs[0]; w.K.act('a4',1001,'pick',ra.options.indexOf(RULE.a4)); w.K.act('a4',1001,'check');
-w.K.input('a4',1002,'45'); w.K.act('a4',1002,'check'); w.K.input('a4',1003,'90'); w.K.act('a4',1003,'check');
-A(S().a4.steps[0].subIdx===2 && d.getElementById('ckRail').textContent.includes('flipped'),'A-4 bottom 90 -> flipped-given trap, rung not passed');
+// fraction tool behaviors carried over
+{const ww=go('t2'); drop(ww,'t2',RULE.t2); enter(ww,'t2',1,'18/60'); const st=ww.K._S().t2.steps[1];
+ A(!ww.K._S().t2.done && st.misses===0 && /simplify/.test(fb(ww)),'unsimplified 18/60 -> simplify prompt, not a miss');
+ enter(ww,'t2',1,'0.3'); A(st.misses===0 && /as a fraction/.test(fb(ww)),'decimal -> soft prompt to write a fraction');}
+{const ww=go('t3'); drop(ww,'t3',RULE.t3); enter(ww,'t3',1,'18/20'); A(ww.K._S().t3.steps[1].exp===true && /flipped/.test(work(ww)+fb(ww)+ww.document.getElementById('ckQ').textContent),'T-3 flipped given (18/20): trap named AND the ladder opens');}
+{const ww=go('a2'); drop(ww,'a2',RULE.a2); enter(ww,'a2',1,'43/50'); A(/overlap twice/.test(ww.document.getElementById('ckQ').textContent),'A-2 double count (43/50) named');}
 
-const hub=new JSDOM(fs.readFileSync(path.join(root,'terms','sy2627-term2.html'),'utf8')).window.document;
-A([...hub.querySelectorAll('.hub-card:not(.hub-soon)')].map(a=>a.getAttribute('href')).includes('../checkers/week1-lesson2-probability.html'),'Hub: Week 1 Lesson 2 card live + linked');
+// the ladder: miss, then walk every rung; the paper shows top over bottom after the bottom rung
+ids.forEach(pid=>{const ww=go(pid); drop(ww,pid,RULE[pid]); enter(ww,pid,1,'1/7');
+  A(ww.K._S()[pid].steps[1].exp===true,pid+': a miss opens the ladder');
+  const R=RUNG[pid]; R.forEach((v,j)=>{enter(ww,pid,2000+j+1,v);
+    if(j===R.length-2) A(work(ww).includes(R[j-1]) && work(ww).includes(R[j]),pid+': top over bottom on the paper after the bottom rung');});
+  A(ww.K._S()[pid].done,pid+': walking the ladder ('+R.length+' rungs) settles it');});
+{const ww=go('a4'); drop(ww,'a4',RULE.a4); enter(ww,'a4',1,'1/7'); enter(ww,'a4',2001,'45'); enter(ww,'a4',2002,'90');
+ A(ww.K._S().a4.steps[1].subIdx===1 && /flipped/.test(fb(ww)),'A-4 bottom 90 -> flipped-given trap, rung not passed');}
+{const ww=go('t1'); drop(ww,'t1',RULE.t1); enter(ww,'t1',1,'1/7'); enter(ww,'t1',2001,'4'); A(/HH, HT, TH, TT/.test(work(ww)),'T-1: Ω is listed on the paper after the Ω rung');}
+
+['terms/sy2627-term2.html','terms/sy2627-term3.html'].forEach(t=>{
+  const hub=new JSDOM(fs.readFileSync(path.join(root,t),'utf8')).window.document;
+  A([...hub.querySelectorAll('.hub-card:not(.hub-soon)')].map(a=>a.getAttribute('href')).includes('../checkers/'+FILE),t+' links this checker');});
 console.log('WEEK 1 LESSON 2 TEST PASSED');

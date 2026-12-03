@@ -1,49 +1,66 @@
-/* Week 1 Lesson 3 Learning Lab (split layout, coarse first).
-   Straight answers complete every problem; a miss opens the ladder and walking
-   it settles the step; named traps fire.   Run: node tests/week1-lesson3-test.js */
+/* Week 1 Lesson 3 Learning Lab, paper format (converted Dec 3, 2026). Drag in the rule (or the independence
+   test), then the frozen steps. Straight answers complete every problem; ladders walk to the end; the named
+   traps carry over; wrong cards say why; the paper waits for each step; both term pages link it.
+   Run: node tests/week1-lesson3-test.js */
 const fs=require('fs'),path=require('path');
 const {JSDOM}=require(path.join(__dirname,'..','node_modules','jsdom'));
 const root=path.join(__dirname,'..');
 function A(c,m){if(!c){console.log('FAIL:',m);process.exit(1)}console.log('ok:',m);}
+const FILE='week1-lesson3-rules.html', SRC=fs.readFileSync(path.join(root,'checkers',FILE),'utf8');
 function boot(){
   const dom=new JSDOM('<!DOCTYPE html><body><div id="hdrDots"></div><main id="main"></main></body>',{runScripts:'dangerously'});
   const w=dom.window; w.scrollTo=()=>{}; w.HTMLElement.prototype.scrollIntoView=function(){};
-  w.eval(fs.readFileSync(path.join(root,'js/checker-kit.js'),'utf8'));
-  w.eval(fs.readFileSync(path.join(root,'js/tool-fraction.js'),'utf8'));
-  const html=fs.readFileSync(path.join(root,'checkers/week1-lesson3-rules.html'),'utf8');
-  w.eval(html.split('tool-fraction.js"></script>')[1].split('<script>')[1].split('</script>')[0]);
-  return w;
+  ['js/checker-kit.js','js/tool-drag.js','js/tool-fraction.js'].forEach(f=>w.eval(fs.readFileSync(path.join(root,f),'utf8')));
+  const s=SRC.split('<script>'); w.eval(s[s.length-1].split('</script>')[0]); return w;
 }
+const PROB={}; JSON.parse(SRC.match(/K\.run\((\[[\s\S]*?\]), \{ layout/)[1]).forEach(p=>PROB[p.id]=p);
+const ids=['t1','t2','t3','a1','a2','a3','a4'];
+const PROD='ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)  (product rule)', ADDR='ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)  (addition rule)', SLIP='ℙ(A ∩ B) = ℙ(A) + ℙ(B)';
 const IND='Independent: knowing one does not change the other', NOT='Not independent: knowing one changes the other';
-const PROD='\u2119(A \u2229 B) = \u2119(A)\u00B7\u2119(B | A)  (product rule)', ADDR='\u2119(A \u222A B) = \u2119(A) + \u2119(B) \u2212 \u2119(A \u2229 B)  (addition rule)';
-// straight answers per coarse step: string for text entry, {c:..} for choice
+const DRAG={t1:PROD,t2:ADDR,t3:'ℙ(pet | ground) = ℙ(pet) ?',a1:PROD,a2:ADDR,a3:'ℙ(flu | vaccinated) = ℙ(flu) ?',a4:ADDR};
 const STRAIGHT={t1:['3/10'],t2:['11/20'],t3:['1/4','1/4',{c:IND}],a1:['1/10'],a2:['49/60'],a3:['3/20','1/4',{c:NOT},'20'],a4:['1/5','2/3',{c:NOT}]};
-// ladder answers for the FIRST coarse step of each problem
-const LADDER={t1:[{c:PROD},'2/5','3/4','3/10'],t2:[{c:ADDR},'13/20','11/20'],t3:['10','40','1/4'],a1:[{c:PROD},'2/3','3/20','1/10'],
-  a2:[{c:ADDR},'2/3','1/4','1/10','49/60'],a3:['12','80','3/20'],a4:[{c:ADDR},'4/5','1/5']};
-function enter(w,pid,code,a){ const S=w.K._S()[pid]; const st= code>=1000 ? S.steps[Math.floor(code/1000)-1].subs[code%1000-1] : S.steps[code];
-  if(typeof a==='object'){ const i=st.options.indexOf(a.c); if(i<0) throw new Error(pid+' no option '+a.c); w.K.act(pid,code,'pick',i); }
-  else w.K.input(pid,code,a);
-  w.K.act(pid,code,'check'); }
-let w=boot(); const ids=Object.keys(STRAIGHT);
-A(w.K.layout()==='split','split shell');
-A(w.document.getElementById('hdrDots').textContent==='T-1T-2T-3A-1A-2A-3A-4','7 problems, T-1..T-3, A-1..A-4');
-w.K.navTo(2); A(w.document.querySelector('#ckSurf table.pt') && w.document.getElementById('ckSurf').textContent.includes('120 apartment residents'),'T-3 table on the surface');
-w.K.navTo(3); A(w.document.getElementById('ckSurf').textContent.includes('Vaccinated'),'A-1 flu table on the surface');
-ids.forEach((pid,k)=>{ w.K.navTo(k); STRAIGHT[pid].forEach((a,j)=>enter(w,pid,j,a)); A(w.K._S()[pid].done,pid+': straight answers -> Complete'); });
-w=boot();
-ids.forEach((pid,k)=>{ w.K.navTo(k);
-  enter(w,pid,0, STRAIGHT[pid][0]==='20'?'21':'1/7');
-  A(w.K._S()[pid].steps[0].exp===true,pid+': miss opens the ladder');
-  LADDER[pid].forEach((a,j)=>enter(w,pid,1000+j+1,a));
-  A(w.K._S()[pid].steps[0].ok===true || w.K._S()[pid].stepIdx>0, pid+': walking the ladder settles step 1');
-});
-// traps
-w=boot(); const txt=()=>w.document.getElementById('ckRail').textContent;
-w.K.navTo(1); enter(w,'t2',0,'13/20'); A(txt().includes('overlap twice'),'T-2 13/20 -> overlap counted twice');
-w.K.navTo(0); enter(w,'t1',0,'23/20'); A(txt().includes('product, not a sum'),'T-1 23/20 -> "and" is a product');
-w.K.navTo(5); enter(w,'a3',0,'2/5'); A(txt().includes('flipped'),'A-3 12/30 -> flipped given');
-w=boot(); w.K.navTo(5); ['3/20','1/4',{c:NOT}].forEach((a,j)=>enter(w,'a3',j,a)); enter(w,'a3',3,'12'); A(txt().includes('what the table shows'),'A-3 count check 12 -> table vs prediction');
-const hub=new JSDOM(fs.readFileSync(path.join(root,'terms','sy2627-term2.html'),'utf8')).window.document;
-A([...hub.querySelectorAll('.hub-card:not(.hub-soon)')].map(a=>a.getAttribute('href')).includes('../checkers/week1-lesson3-rules.html'),'Hub: Week 1 Lesson 3 card live + linked');
+const LADDER={t1:[1,['2/5','3/4','3/10']],t2:[1,['13/20','11/20']],t3:[1,['10','40','1/4']],a1:[1,['2/3','3/20','1/10']],a2:[1,['2/3','1/4','1/10','49/60']],a3:[1,['12','80','3/20']],a4:[1,['4/5','1/5']]};
+const go=pid=>{const w=boot(); w.K.navTo(ids.indexOf(pid)); return w;};
+const drop=(w,pid,t)=>w.K.act(pid,0,'drop',{card:PROB[pid].pipeline[0].cards.findIndex(c=>c.t===t),zone:'model'});
+const stepOf=(w,pid,code)=>{const S=w.K._S()[pid]; return code>=1000?S.steps[Math.floor(code/1000)-1].subs[code%1000-1]:S.steps[code];};
+const enter=(w,pid,code,a)=>{ if(a&&a.c){const st=stepOf(w,pid,code); w.K.act(pid,code,'pick',st.options.indexOf(a.c)); w.K.act(pid,code,'check'); return;}
+  w.K.input(pid,code,a); w.K.act(pid,code,'check');};
+const work=w=>w.document.getElementById('ckWork').textContent.replace(/\s+/g,' ');
+const q=w=>w.document.getElementById('ckQ').textContent;
+const fb=w=>{const f=w.document.querySelectorAll('#ckQ .fb'); return f.length?f[f.length-1].textContent:'';};
+
+let w=boot();
+A(w.K.layout()==='work','work shell: paper on the left, question on the right');
+A(w.document.getElementById('hdrDots').textContent==='T-1T-2T-3A-1A-2A-3A-4','7 problems');
+w.K.navTo(2); A(w.document.querySelector('#ckQ table.pt') && q(w).includes('120 apartment residents'),'T-3: the table is on the question side');
+
+ids.forEach(pid=>{const ww=go(pid);
+  drop(ww,pid,DRAG[pid]); A(ww.K._S()[pid].stepIdx===1,pid+': the drag goes on the paper');
+  A(!/Independent:|= 20|✓/.test(work(ww)),pid+': no answer on the paper yet');
+  STRAIGHT[pid].forEach((a,j)=>enter(ww,pid,1+j,a));
+  A(ww.K._S()[pid].done,pid+': straight answers -> Complete');
+  A([...ww.document.querySelectorAll('#ckWork .wk-ln.eq .wk-r')].every(e=>(e.textContent.match(/=/g)||[]).length===1),pid+': one relation per line');});
+
+// ladders: miss the first answer step, walk it
+Object.keys(LADDER).forEach(pid=>{const [si,R]=LADDER[pid]; const ww=go(pid); drop(ww,pid,DRAG[pid]);
+  enter(ww,pid,si,'1/7'); A(ww.K._S()[pid].steps[si].exp===true,pid+': a miss opens the ladder');
+  R.forEach((a,j)=>enter(ww,pid,si*1000+1000+j+1,a)); A(ww.K._S()[pid].stepIdx>si,pid+': walking the ladder settles the step');});
+
+// wrong cards say why
+{const ww=go('t1'); drop(ww,'t1',SLIP); A(/never adds/.test(fb(ww)),'T-1: "and" as a sum -> never adds');}
+{const ww=go('t2'); drop(ww,'t2',PROD); A(/addition rule/.test(fb(ww)),'T-2: product rule for "or" -> the addition rule');}
+{const ww=go('t3'); drop(ww,'t3','ℙ(pet | ground) = ℙ(ground | pet) ?'); A(/flips the “given”/.test(fb(ww)),'T-3: the flipped test -> flips the given');}
+
+// traps carried over
+{const ww=go('t2'); drop(ww,'t2',ADDR); enter(ww,'t2',1,'13/20'); A(q(ww).includes('overlap twice'),'T-2 13/20 -> overlap counted twice');}
+{const ww=go('t1'); drop(ww,'t1',PROD); enter(ww,'t1',1,'23/20'); A(q(ww).includes('product, not a sum'),'T-1 23/20 -> "and" is a product');}
+{const ww=go('a3'); drop(ww,'a3',DRAG.a3); enter(ww,'a3',1,'2/5'); A(q(ww).includes('flipped'),'A-3 12/30 -> flipped given');}
+{const ww=go('a3'); drop(ww,'a3',DRAG.a3); ['3/20','1/4',{c:NOT}].forEach((a,j)=>enter(ww,'a3',1+j,a)); enter(ww,'a3',4,'12'); A(q(ww).includes('what the table shows'),'A-3 count check 12 -> table vs prediction');}
+// the paper for A-4 uses the Week 1 moves
+{const ww=go('a4'); drop(ww,'a4',ADDR); STRAIGHT.a4.forEach((a,j)=>enter(ww,'a4',1+j,a));
+ A(work(ww).includes('change sides, change signs') && work(ww).includes('change sides, flip'),'A-4: the missing pieces use change sides, change signs and change sides, flip');}
+
+['terms/sy2627-term2.html','terms/sy2627-term3.html'].forEach(t=>{
+  const hub=new JSDOM(fs.readFileSync(path.join(root,t),'utf8')).window.document;
+  A([...hub.querySelectorAll('.hub-card:not(.hub-soon)')].map(a=>a.getAttribute('href')).includes('../checkers/'+FILE),t+' links this checker');});
 console.log('WEEK 1 LESSON 3 TEST PASSED');
