@@ -29,7 +29,7 @@
 <script src="../js/tool-fraction.js"></script>
 <script>
 /* Week 1 Lesson 2 Learning Lab, paper format. Suggested work on parchment on the left fills in as each step
-   is checked; the question and the table are on the right; the f button opens the Probability Plan.
+   is checked; the question and the table are on the right; the f button opens the handout's Plan.
    Drag in the rule, then answer; a miss opens the Plan (Ω, top, bottom, fraction). Answers are djb2 hashes
    for choices and drags. Built by build_w1l2.js from data/week1-lesson2-probability.json. */
 K.run([
@@ -54,7 +54,7 @@ K.run([
     "slot": "model",
     "shuffle": true,
     "noun": "a rule",
-    "label": "Plan 1: The rule",
+    "label": "Step 2: The rule",
     "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
     "dropText": "Drag the rule here",
     "cards": [
@@ -185,7 +185,7 @@ K.run([
    {
     "lines": [
      {
-      "tag": "0",
+      "tag": "1",
       "l": "Ω",
       "r": "= {HH, HT, TH, TT}",
       "at": [
@@ -194,7 +194,7 @@ K.run([
       ]
      },
      {
-      "tag": "1",
+      "tag": "2",
       "slot": "model",
       "l": "ℙ(one head)",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|one head|</span></span><span><span class=\"ink-3\">|Ω|</span></span></span>",
@@ -203,8 +203,15 @@ K.run([
       ]
      },
      {
-      "tag": "2, 3",
-      "l": "",
+      "tag": "3",
+      "h": "p := ℙ(one head)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "4, 5",
+      "l": "p",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">2</span></span><span><span class=\"ink-3\">4</span></span></span>",
       "at": [
        1,
@@ -212,7 +219,7 @@ K.run([
       ]
      },
      {
-      "tag": "4",
+      "tag": "6",
       "l": "",
       "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>1</span><span>2</span></span></span></span>",
       "at": [
@@ -224,7 +231,7 @@ K.run([
   ],
   "workCheck": [
    {
-    "tag": "5",
+    "tag": "6",
     "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 1 out of every 2 times you flip two coins, you get exactly one head.</span>"
    }
   ]
@@ -247,7 +254,7 @@ K.run([
     "slot": "model",
     "shuffle": true,
     "noun": "a rule",
-    "label": "Plan 1: The rule",
+    "label": "Step 2: The rule",
     "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
     "dropText": "Drag the rule here",
     "cards": [
@@ -371,7 +378,7 @@ K.run([
    {
     "lines": [
      {
-      "tag": "1",
+      "tag": "2",
       "slot": "model",
       "l": "ℙ(job ∩ evening)",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|job ∩ evening|</span></span><span><span class=\"ink-3\">|Ω|</span></span></span>",
@@ -380,8 +387,15 @@ K.run([
       ]
      },
      {
-      "tag": "2, 3",
-      "l": "",
+      "tag": "3",
+      "h": "p := ℙ(job ∩ evening)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "4, 5",
+      "l": "p",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">18</span></span><span><span class=\"ink-3\">60</span></span></span>",
       "at": [
        1,
@@ -389,7 +403,7 @@ K.run([
       ]
      },
      {
-      "tag": "4",
+      "tag": "6",
       "l": "",
       "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>3</span><span>10</span></span></span></span>",
       "at": [
@@ -401,7 +415,7 @@ K.run([
   ],
   "workCheck": [
    {
-    "tag": "5",
+    "tag": "6",
     "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 3 out of every 10 students have a job and take evening classes.</span>"
    }
   ]
@@ -424,7 +438,7 @@ K.run([
     "slot": "model",
     "shuffle": true,
     "noun": "a rule",
-    "label": "Plan 1: The rule",
+    "label": "Step 2: The rule",
     "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
     "dropText": "Drag the rule here",
     "cards": [
@@ -548,7 +562,7 @@ K.run([
    {
     "lines": [
      {
-      "tag": "1",
+      "tag": "2",
       "slot": "model",
       "l": "ℙ(evening | job)",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|evening ∩ job|</span></span><span><span class=\"ink-3\">|job|</span></span></span>",
@@ -557,8 +571,15 @@ K.run([
       ]
      },
      {
-      "tag": "2, 3",
-      "l": "",
+      "tag": "3",
+      "h": "p := ℙ(evening | job)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "4, 5",
+      "l": "p",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">18</span></span><span><span class=\"ink-3\">33</span></span></span>",
       "at": [
        1,
@@ -566,7 +587,7 @@ K.run([
       ]
      },
      {
-      "tag": "4",
+      "tag": "6",
       "l": "",
       "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>6</span><span>11</span></span></span></span>",
       "at": [
@@ -578,7 +599,7 @@ K.run([
   ],
   "workCheck": [
    {
-    "tag": "5",
+    "tag": "6",
     "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 6 out of every 11 students with a job take evening classes.</span>"
    }
   ]
@@ -601,7 +622,7 @@ K.run([
     "slot": "model",
     "shuffle": true,
     "noun": "a rule",
-    "label": "Plan 1: The rule",
+    "label": "Step 2: The rule",
     "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
     "dropText": "Drag the rule here",
     "cards": [
@@ -706,7 +727,7 @@ K.run([
    {
     "lines": [
      {
-      "tag": "1",
+      "tag": "2",
       "slot": "model",
       "l": "ℙ(sportsᶜ)",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|sportsᶜ|</span></span><span><span class=\"ink-3\">|Ω|</span></span></span>",
@@ -715,8 +736,15 @@ K.run([
       ]
      },
      {
-      "tag": "2, 3",
-      "l": "",
+      "tag": "3",
+      "h": "p := ℙ(sportsᶜ)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "4, 5",
+      "l": "p",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">81</span></span><span><span class=\"ink-3\">150</span></span></span>",
       "at": [
        1,
@@ -724,7 +752,7 @@ K.run([
       ]
      },
      {
-      "tag": "4",
+      "tag": "6",
       "l": "",
       "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>27</span><span>50</span></span></span></span>",
       "at": [
@@ -736,7 +764,7 @@ K.run([
   ],
   "workCheck": [
    {
-    "tag": "5",
+    "tag": "6",
     "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 27 out of every 50 subscribers do not watch sports.</span>"
    }
   ]
@@ -759,7 +787,7 @@ K.run([
     "slot": "model",
     "shuffle": true,
     "noun": "a rule",
-    "label": "Plan 1: The rule",
+    "label": "Step 2: The rule",
     "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
     "dropText": "Drag the rule here",
     "cards": [
@@ -883,7 +911,7 @@ K.run([
    {
     "lines": [
      {
-      "tag": "1",
+      "tag": "2",
       "slot": "model",
       "l": "ℙ(under 30 ∪ sports)",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|under 30 ∪ sports|</span></span><span><span class=\"ink-3\">|Ω|</span></span></span>",
@@ -892,8 +920,15 @@ K.run([
       ]
      },
      {
-      "tag": "2, 3",
-      "l": "",
+      "tag": "3",
+      "h": "p := ℙ(under 30 ∪ sports)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "4, 5",
+      "l": "p",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">105</span></span><span><span class=\"ink-3\">150</span></span></span>",
       "at": [
        1,
@@ -901,7 +936,7 @@ K.run([
       ]
      },
      {
-      "tag": "4",
+      "tag": "6",
       "l": "",
       "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>7</span><span>10</span></span></span></span>",
       "at": [
@@ -913,7 +948,7 @@ K.run([
   ],
   "workCheck": [
    {
-    "tag": "5",
+    "tag": "6",
     "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 7 out of every 10 subscribers are under 30 or watch sports.</span>"
    }
   ]
@@ -936,7 +971,7 @@ K.run([
     "slot": "model",
     "shuffle": true,
     "noun": "a rule",
-    "label": "Plan 1: The rule",
+    "label": "Step 2: The rule",
     "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
     "dropText": "Drag the rule here",
     "cards": [
@@ -1060,7 +1095,7 @@ K.run([
    {
     "lines": [
      {
-      "tag": "1",
+      "tag": "2",
       "slot": "model",
       "l": "ℙ(sports | under 30)",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|sports ∩ under 30|</span></span><span><span class=\"ink-3\">|under 30|</span></span></span>",
@@ -1069,8 +1104,15 @@ K.run([
       ]
      },
      {
-      "tag": "2, 3",
-      "l": "",
+      "tag": "3",
+      "h": "p := ℙ(sports | under 30)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "4, 5",
+      "l": "p",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">24</span></span><span><span class=\"ink-3\">60</span></span></span>",
       "at": [
        1,
@@ -1078,7 +1120,7 @@ K.run([
       ]
      },
      {
-      "tag": "4",
+      "tag": "6",
       "l": "",
       "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>2</span><span>5</span></span></span></span>",
       "at": [
@@ -1090,7 +1132,7 @@ K.run([
   ],
   "workCheck": [
    {
-    "tag": "5",
+    "tag": "6",
     "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 2 out of every 5 subscribers under 30 watch sports.</span>"
    }
   ]
@@ -1113,7 +1155,7 @@ K.run([
     "slot": "model",
     "shuffle": true,
     "noun": "a rule",
-    "label": "Plan 1: The rule",
+    "label": "Step 2: The rule",
     "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
     "dropText": "Drag the rule here",
     "cards": [
@@ -1237,7 +1279,7 @@ K.run([
    {
     "lines": [
      {
-      "tag": "1",
+      "tag": "2",
       "slot": "model",
       "l": "ℙ(30+ | no sports)",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|30+ ∩ no sports|</span></span><span><span class=\"ink-3\">|no sports|</span></span></span>",
@@ -1246,8 +1288,15 @@ K.run([
       ]
      },
      {
-      "tag": "2, 3",
-      "l": "",
+      "tag": "3",
+      "h": "p := ℙ(30+ | no sports)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "4, 5",
+      "l": "p",
       "r": "= <span class=\"fr\"><span><span class=\"ink-2\">45</span></span><span><span class=\"ink-3\">81</span></span></span>",
       "at": [
        1,
@@ -1255,7 +1304,7 @@ K.run([
       ]
      },
      {
-      "tag": "4",
+      "tag": "6",
       "l": "",
       "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>5</span><span>9</span></span></span></span>",
       "at": [
@@ -1267,12 +1316,12 @@ K.run([
   ],
   "workCheck": [
    {
-    "tag": "5",
+    "tag": "6",
     "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 5 out of every 9 subscribers who do not watch sports are 30 or over.</span>"
    }
   ]
  }
-], { layout:'work', reference:"<div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">0 · No table?</div><div class=\"rc-s\" style=\"font-size:.8rem\">List Ω, every outcome</div></div><div class=\"ref-cell\"><div class=\"rc-t\">1 · The rule</div><div class=\"rc-s\" style=\"font-size:.8rem\">“given”? ℙ(A | B) = |A ∩ B| / |B|<br>no “given”: ℙ(E) = |E| / |Ω|</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">2 · Top</div><div class=\"rc-s\" style=\"font-size:.8rem\">count the outcomes that count</div></div><div class=\"ref-cell\"><div class=\"rc-t\">3 · Bottom</div><div class=\"rc-s\" style=\"font-size:.8rem\">count the group you are inside</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Symbols</div><div class=\"rc-s\" style=\"font-size:.8rem\">∩ and &nbsp;·&nbsp; ∪ or &nbsp;·&nbsp; ᶜ not &nbsp;·&nbsp; | given</div></div><div class=\"ref-cell\"><div class=\"rc-t\">4 · 5</div><div class=\"rc-s\" style=\"font-size:.8rem\">simplify the fraction<br>then say it in words</div></div></div><div class=\"ref-note\">With a “given”, the group after the bar is the one you are inside: its total is the bottom. Type a fraction like 3/10.</div>" });
+], { layout:'work', reference:"<div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">1 · Read it</div><div class=\"rc-s\" style=\"font-size:.8rem\">Find the table. No table? List Ω, every outcome</div></div><div class=\"ref-cell\"><div class=\"rc-t\">2 · Write the rule</div><div class=\"rc-s\" style=\"font-size:.8rem\">“given”: ★SG-2 &nbsp;ℙ(B | A) = |A ∩ B| / |A|<br>no “given”: ★SG-1 &nbsp;ℙ(E) = |E| / |Ω|<br>“not”: ★SG-3 &nbsp;ℙ(Aᶜ) = 1 − ℙ(A)</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">3 · Name the unknown</div><div class=\"rc-s\" style=\"font-size:.8rem\">p := ℙ(…)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">4 · Extract the facts</div><div class=\"rc-s\" style=\"font-size:.8rem\">first the group (the bottom), then the outcomes that count (the top)</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">5 · Substitute</div><div class=\"rc-s\" style=\"font-size:.8rem\">put the two counts into the rule</div></div><div class=\"ref-cell\"><div class=\"rc-t\">6 · Answer</div><div class=\"rc-s\" style=\"font-size:.8rem\">simplify, say it in words, check: between 0 and 1?</div></div></div><div class=\"ref-note\">The Plan from your Lesson 2 handout. Symbols: ∩ and · ∪ or · ᶜ not · | given. With a “given”, the group after the bar is the bottom. Type a fraction like 3/10.</div>" });
 </script>
 </body>
 </html>

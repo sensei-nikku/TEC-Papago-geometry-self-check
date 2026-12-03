@@ -1,11 +1,13 @@
-/* Week 1 Lesson 3 checker (Probability Rules & Independence), converted to the paper format (work shell,
+/* Dec 3, 2026 (handoff): paper tags renumbered to the rebuilt Lesson 3 handout's 6-step Plan; "change sides,
+   flip" is now "multiply by the reciprocal" (the handout's words); the f card is that Plan with the SG tags.
+   Week 1 Lesson 3 checker (Probability Rules & Independence), converted to the paper format (work shell,
    engine v1.6.0) on Dec 3, 2026. Same 7 problems, answers, traps and messages as the split-layout checker,
    read from data/week1-lesson3-rules.json (frozen before the conversion).
    What changed:
      - "Which rule?" (a ladder rung) is now Plan 1, dragged onto the paper first. The independence problems
        (T-3, A-3) drag in the test instead: is ℙ(B | A) the same as ℙ(B)?
      - the paper fills in as the Rules Plan does: the rule in the problem's words, the numbers in, the answer;
-       A-4 solves for the missing piece with the Week 1 moves (change sides, change signs; change sides, flip)
+       A-4 solves for the missing piece (change sides, change signs; multiply by the reciprocal)
      - the Rules Plan card moved into the Formula Box (the f button)
    Coarse answers and their ladders are unchanged.
    Run: node build_w1l3.js  -> checkers/week1-lesson3-rules.html */
@@ -32,12 +34,12 @@ const RULE_WHY={
 function ruleStep(rung,kind){
   const right=rung.options.find(o=>djb2(o)===rung.ch);
   if(right!==(kind==='add'?ADD:PRODUCT)) throw new Error('the frozen rule answer is not the '+kind+' rule');
-  return {tool:'model',slot:'model',shuffle:true,noun:'a rule',label:'Plan 1: The rule',ask:'Which rule connects the pieces? Drag it onto your paper.',
+  return {tool:'model',slot:'model',shuffle:true,noun:'a rule',label:'Step 2: The rule',ask:'Which rule connects the pieces? Drag it onto your paper.',
     dropText:'Drag the rule here',cards:rung.options.map(o=>({t:o,why:RULE_WHY[kind][o]})),ch:rung.ch};
 }
 function testStep(B,A){                                   // is B independent of A? compare ℙ(B | A) with ℙ(B)
   const right=PR(B+' | '+A)+' = '+PR(B)+' ?';
-  return {tool:'model',slot:'model',shuffle:true,noun:'a test',label:'Plan 1: The test',ask:'Independent means knowing one does not change the other. Which test shows that? Drag it onto your paper.',
+  return {tool:'model',slot:'model',shuffle:true,noun:'a test',label:'Step 2: The test',ask:'Independent means knowing one does not change the other. Which test shows that? Drag it onto your paper.',
     dropText:'Drag the test here',ch:djb2(right),cards:[
     {t:right,why:'Knowing '+A+', is '+B+' any more or less likely than overall? Compare '+PR(B+' | '+A)+' with '+PR(B)+'.'},
     {t:PR(B+' | '+A)+' = '+PR(A+' | '+B)+' ?',why:'That flips the “given”. Compare the chance of '+B+' when you know '+A+' with the chance of '+B+' overall.'},
@@ -85,11 +87,21 @@ const BUILD={
      {l:'',r:'= '+ANS('1/5'),at:[1]},
      {tag:'3',l:PR('W ∩ B'),r:'= '+PR('W')+'·'+PR('B | W'),at:[2,0]},
      {l:F('1/5'),r:'= '+F('3/10')+'·'+PR('B | W'),at:[2,0]},
-     {l:PR('B | W'),r:'= '+F('10/3')+'·'+F('1/5'),note:'change sides, flip',at:[2]},
+     {l:PR('B | W'),r:'= '+F('10/3')+'·'+F('1/5'),note:'multiply by the reciprocal',at:[2]},
      {l:'',r:'= '+ANS('2/3'),at:[2]},
      {tag:'4',h:'Not independent: '+F('2/3')+' ≠ '+F('1/2'),at:[3]}]; }};
 
 P.forEach(p=>{ if(!BUILD[p.id]) throw new Error('no paper for '+p.id); p.work=[{lines:BUILD[p.id](p)}]; delete p.reference; });
+
+// Dec 3, 2026 (handoff): paper tags follow the rebuilt Lesson 3 handout's 6-step Plan
+// (2 rule, 3 name the unknowns, 4 facts from the table, 5 solve for the missing piece, 6 substitute and answer).
+const RETAG={product:{'0':'3','1':'2','2':'6','3':''},add:{'0':'3','1':'2','2':'6','3':''},
+  indep:{'1':'2','2':'4','3':'','4':'6','5':'Check'},a4:{'0':'3','1':'2','2':'5','3':'5','4':'6'}};
+const KIND={t1:'product',t2:'add',t3:'indep',a1:'product',a2:'add',a3:'indep',a4:'a4'};
+P.forEach(p=>{ const m=RETAG[KIND[p.id]]; if(!m) throw new Error('no retag for '+p.id);
+  p.work[0].lines.forEach(L=>{ if(L.tag==null) return; if(!(L.tag in m)) throw new Error(p.id+': tag '+L.tag+' has no new number');
+    if(m[L.tag]==='') delete L.tag; else L.tag=m[L.tag]; }); });
+
 
 // guards: gates point at real steps and rungs; one relation per r line; the frozen answers are what the paper shows
 const ans=p=>p.pipeline.filter(s=>s.tool==='fraction'||s.tool==='numeric').map(s=>Array.isArray(s.answer)?s.answer.join('/'):String(s.answer));
@@ -101,13 +113,13 @@ P.forEach(p=>{
     if(!shown) throw new Error(p.id+': answer '+a+' is not on the paper'); });
 });
 
-const REF='<div class="ref-row"><div class="ref-cell"><div class="rc-t">∩ and</div><div class="rc-s" style="font-size:.82rem">ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)</div></div>'+
- '<div class="ref-cell"><div class="rc-t">∪ or</div><div class="rc-s" style="font-size:.82rem">ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)</div></div></div>'+
- '<div class="ref-row" style="margin-top:8px"><div class="ref-cell"><div class="rc-t">Independent?</div><div class="rc-s" style="font-size:.82rem">ℙ(B | A) = ℙ(B) ?<br>equal: independent · not: not</div></div>'+
- '<div class="ref-cell"><div class="rc-t">From a table</div><div class="rc-s" style="font-size:.82rem">top over the group you are inside</div></div></div>'+
- '<div class="ref-row" style="margin-top:8px"><div class="ref-cell"><div class="rc-t">Missing piece</div><div class="rc-s" style="font-size:.8rem">added: change sides, change signs<br>multiplied: change sides, flip</div></div>'+
+const REF='<div class="ref-row"><div class="ref-cell"><div class="rc-t">2 · Write the rule</div><div class="rc-s" style="font-size:.8rem">“and”: ★SG-5 &nbsp;ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)<br>“or”: ★SG-6 &nbsp;ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)</div></div>'+
+ '<div class="ref-cell"><div class="rc-t">2 · Independent?</div><div class="rc-s" style="font-size:.8rem">★SG-7 &nbsp;ℙ(B | A) = ℙ(B)?<br>equal: independent · different: not</div></div></div>'+
+ '<div class="ref-row" style="margin-top:8px"><div class="ref-cell"><div class="rc-t">4 · Facts from a table</div><div class="rc-s" style="font-size:.8rem">top over the group you are inside</div></div>'+
+ '<div class="ref-cell"><div class="rc-t">5 · Solve for the missing piece</div><div class="rc-s" style="font-size:.8rem">added: change sides, change signs<br>multiplied: multiply both sides by the reciprocal</div></div></div>'+
+ '<div class="ref-row" style="margin-top:8px"><div class="ref-cell"><div class="rc-t">6 · Substitute and answer</div><div class="rc-s" style="font-size:.8rem">simplify, say it in words, then check</div></div>'+
  '<div class="ref-cell"><div class="rc-t">Symbols</div><div class="rc-s" style="font-size:.8rem">∩ and · ∪ or · | given</div></div></div>'+
- '<div class="ref-note">Saying it in words (Step 5 on the handout) goes on your paper. Type a fraction like 3/10.</div>';
+ '<div class="ref-note">The Plan from your Lesson 3 handout. Saying it in words (Step 6) goes on your paper. Type a fraction like 3/10.</div>';
 
 const page=`<!DOCTYPE html>
 <html lang="en">
@@ -131,7 +143,7 @@ const page=`<!DOCTYPE html>
 <script src="../js/tool-fraction.js"></script>
 <script>
 /* Week 1 Lesson 3 Learning Lab, paper format. Suggested work on parchment on the left fills in as each step
-   is checked; the question (and table) on the right; the f button opens the Rules Plan. Drag in the rule (or
+   is checked; the question (and table) on the right; the f button opens the handout's Plan. Drag in the rule (or
    the independence test), then answer; a miss opens the plan one move at a time. Choice and drag answers are
    djb2 hashes. Built by build_w1l3.js from data/week1-lesson3-rules.json. */
 K.run(${JSON.stringify(P,null,1)}, { layout:'work', reference:${JSON.stringify(REF)} });

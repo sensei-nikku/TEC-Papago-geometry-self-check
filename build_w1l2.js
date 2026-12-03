@@ -1,4 +1,6 @@
-/* Week 1 Lesson 2 checker (Probability from Counts), converted to the paper format (work shell, engine
+/* Dec 3, 2026 (handoff): steps renumbered to the rebuilt Lesson 2 handout's 6-step Plan (1 read/list Ω, 2 rule,
+   3 p :=, 4 group then top, 5 substitute, 6 answer and words); the f card is that Plan with the SG tags.
+   Week 1 Lesson 2 checker (Probability from Counts), converted to the paper format (work shell, engine
    v1.6.0) on Dec 3, 2026. Same 7 problems, answers, traps and messages as the split-layout checker: they are
    read from data/week1-lesson2-probability.json, frozen from the page before the conversion.
    What changed:
@@ -45,7 +47,7 @@ P.forEach(p=>{
   if(ri<0) throw new Error(p.id+': no rule rung');
   const rule=coarse.sub.splice(ri,1)[0], right=rule.options.find(o=>djb2(o)===rule.ch);
   if(!right) throw new Error(p.id+': the rule hash matches no option');
-  const model={tool:'model',slot:'model',shuffle:true,noun:'a rule',label:'Plan 1: The rule',
+  const model={tool:'model',slot:'model',shuffle:true,noun:'a rule',label:'Step 2: The rule',
     ask:'Does it say “given” (a bar |)? Drag the rule that fits onto your paper.',dropText:'Drag the rule here',
     cards:rule.options.map(o=>({t:o,why:whyFor(o,right)})),ch:rule.ch};
   p.pipeline=[model,coarse];
@@ -53,12 +55,13 @@ P.forEach(p=>{
   if(iT<0||iB<0) throw new Error(p.id+': no top or bottom rung');
   const r=split(right), [n,d]=coarse.answer;
   const lines=[];
-  if(iO>=0) lines.push({tag:'0',l:'Ω',r:'= '+OMEGA[p.id],at:[1,iO]});
-  lines.push({tag:'1',slot:'model',l:r.lhs,r:'= '+FR(G(r.top),U(r.bot)),at:[0]},
-    {tag:'2, 3',l:'',r:'= '+FR(G(sub[iT].answer),U(sub[iB].answer)),at:[1,iB]},
-    {tag:'4',l:'',r:'= '+BOXED(I(FR(n,d))),at:[1]});
+  if(iO>=0) lines.push({tag:'1',l:'Ω',r:'= '+OMEGA[p.id],at:[1,iO]});
+  lines.push({tag:'2',slot:'model',l:r.lhs,r:'= '+FR(G(r.top),U(r.bot)),at:[0]},
+    {tag:'3',h:'p := '+r.lhs,at:[0]},
+    {tag:'4, 5',l:'p',r:'= '+FR(G(sub[iT].answer),U(sub[iB].answer)),at:[1,Math.max(iT,iB)]},
+    {tag:'6',l:'',r:'= '+BOXED(I(FR(n,d))),at:[1]});
   p.work=[{lines}];
-  p.workCheck=[{tag:'5',h:WRAP('Say it: '+SAY[p.id])}];
+  p.workCheck=[{tag:'6',h:WRAP('Say it: '+SAY[p.id])}];
   // the answer must be top over bottom, simplified
   const g=(a,b)=>b?g(b,a%b):a, k=g(sub[iT].answer,sub[iB].answer);
   if(sub[iT].answer/k!==n || sub[iB].answer/k!==d) throw new Error(p.id+': '+sub[iT].answer+'/'+sub[iB].answer+' does not simplify to '+n+'/'+d);
@@ -69,13 +72,13 @@ P.forEach(p=>p.work[0].lines.forEach(L=>{ if(!L.at) return; const st=p.pipeline[
   if(!st || (L.at.length>1 && !(st.sub&&st.sub[L.at[1]]))) throw new Error(p.id+': work gate '+L.at+' points nowhere');
   if(L.r!=null && (L.r.replace(/<[^>]*>/g,'').match(/=/g)||[]).length!==1) throw new Error(p.id+': a line chains relations'); }));
 
-const REF='<div class="ref-row"><div class="ref-cell"><div class="rc-t">0 · No table?</div><div class="rc-s" style="font-size:.8rem">List Ω, every outcome</div></div>'+
- '<div class="ref-cell"><div class="rc-t">1 · The rule</div><div class="rc-s" style="font-size:.8rem">“given”? ℙ(A | B) = |A ∩ B| / |B|<br>no “given”: ℙ(E) = |E| / |Ω|</div></div></div>'+
- '<div class="ref-row" style="margin-top:8px"><div class="ref-cell"><div class="rc-t">2 · Top</div><div class="rc-s" style="font-size:.8rem">count the outcomes that count</div></div>'+
- '<div class="ref-cell"><div class="rc-t">3 · Bottom</div><div class="rc-s" style="font-size:.8rem">count the group you are inside</div></div></div>'+
- '<div class="ref-row" style="margin-top:8px"><div class="ref-cell"><div class="rc-t">Symbols</div><div class="rc-s" style="font-size:.8rem">∩ and &nbsp;·&nbsp; ∪ or &nbsp;·&nbsp; ᶜ not &nbsp;·&nbsp; | given</div></div>'+
- '<div class="ref-cell"><div class="rc-t">4 · 5</div><div class="rc-s" style="font-size:.8rem">simplify the fraction<br>then say it in words</div></div></div>'+
- '<div class="ref-note">With a “given”, the group after the bar is the one you are inside: its total is the bottom. Type a fraction like 3/10.</div>';
+const REF='<div class="ref-row"><div class="ref-cell"><div class="rc-t">1 · Read it</div><div class="rc-s" style="font-size:.8rem">Find the table. No table? List Ω, every outcome</div></div>'+
+ '<div class="ref-cell"><div class="rc-t">2 · Write the rule</div><div class="rc-s" style="font-size:.8rem">“given”: ★SG-2 &nbsp;ℙ(B | A) = |A ∩ B| / |A|<br>no “given”: ★SG-1 &nbsp;ℙ(E) = |E| / |Ω|<br>“not”: ★SG-3 &nbsp;ℙ(Aᶜ) = 1 − ℙ(A)</div></div></div>'+
+ '<div class="ref-row" style="margin-top:8px"><div class="ref-cell"><div class="rc-t">3 · Name the unknown</div><div class="rc-s" style="font-size:.8rem">p := ℙ(…)</div></div>'+
+ '<div class="ref-cell"><div class="rc-t">4 · Extract the facts</div><div class="rc-s" style="font-size:.8rem">first the group (the bottom), then the outcomes that count (the top)</div></div></div>'+
+ '<div class="ref-row" style="margin-top:8px"><div class="ref-cell"><div class="rc-t">5 · Substitute</div><div class="rc-s" style="font-size:.8rem">put the two counts into the rule</div></div>'+
+ '<div class="ref-cell"><div class="rc-t">6 · Answer</div><div class="rc-s" style="font-size:.8rem">simplify, say it in words, check: between 0 and 1?</div></div></div>'+
+ '<div class="ref-note">The Plan from your Lesson 2 handout. Symbols: ∩ and · ∪ or · ᶜ not · | given. With a “given”, the group after the bar is the bottom. Type a fraction like 3/10.</div>';
 
 const page=`<!DOCTYPE html>
 <html lang="en">
@@ -99,7 +102,7 @@ const page=`<!DOCTYPE html>
 <script src="../js/tool-fraction.js"></script>
 <script>
 /* Week 1 Lesson 2 Learning Lab, paper format. Suggested work on parchment on the left fills in as each step
-   is checked; the question and the table are on the right; the f button opens the Probability Plan.
+   is checked; the question and the table are on the right; the f button opens the handout's Plan.
    Drag in the rule, then answer; a miss opens the Plan (Ω, top, bottom, fraction). Answers are djb2 hashes
    for choices and drags. Built by build_w1l2.js from data/week1-lesson2-probability.json. */
 K.run(${JSON.stringify(P,null,1)}, { layout:'work', reference:${JSON.stringify(REF)} });

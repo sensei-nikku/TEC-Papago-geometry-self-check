@@ -29,10 +29,11 @@ function weeks(f,label,linked){
   return d;
 }
 weeks('terms/sy2627-term2.html','Term 2',19);
-const t3=weeks('terms/sy2627-term3.html','Term 3',22);
-// Term 3: every lesson day (D1-D3) has a checker; only checks, retakes and catch-up do not
+const t3=weeks('terms/sy2627-term3.html','Term 3',19);
+// Term 3 teaches Term 2's lessons (Dec 3, 2026): the same checkers; the welcome day, the patty paper lab, checks,
+// retakes and catch-up have none. The four Dec 1 plan checkers are not linked.
 const soon=[...t3.querySelectorAll('div.hub-card.hub-soon h3')].map(h=>h.textContent);
-A(soon.every(t=>/Check|Retakes|Catch-up/.test(t)),'Term 3: only checks, retakes and catch-up have no checker -> '+soon.join('; '));
+A(soon.every(t=>/Check|Retakes|Catch-up|Welcome|Patty Paper/.test(t)),'Term 3: only the welcome day, the lab, checks, retakes and catch-up have no checker -> '+soon.join('; '));
 ['week1-day1-the-moves.html','week2-day1-translations.html','week7-day1-prisms-cylinders.html','week7-day3-spheres-composite.html'].forEach(f=>
-  A(t3.querySelector('a.hub-card[href="../checkers/'+f+'"]'),'Term 3 links the new checker '+f));
+  A(!t3.querySelector('a.hub-card[href="../checkers/'+f+'"]'),'Term 3 does not link the unused Dec 1 checker '+f));
 console.log('HUB TEST PASSED');

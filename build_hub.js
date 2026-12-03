@@ -59,20 +59,21 @@ const TERM2={id:'sy2627-term2',name:'SY2627 Term 2',weeks:[
   ['W7 · L3','Surface Area: Pyramids and Cones','week7-lesson3-slant-height.html','Label the sketch and drag in the model, then find the slant height from the height (a right triangle) and the surface area of cones and square pyramids. Some have no bottom. The suggested work fills in as you check each step.'],
   ['W7 · Final','Week 7 Check (Final)',null,'']]]
 ]};
-// ---- SY2627 Term 3 (from Dec 7, 2026): the Dec 1 next-term plan, by class day (D1-D4).
-// Week 1 adds the moves; Week 2 is split one transformation per day with zombie capture as the
-// assessment; Week 7 is volume only. A file may be a full URL (a checker in its own repo).
+// ---- SY2627 Term 3 (from Dec 7, 2026): Term 2's lessons as printed, by class day (D1-D4). Nick, Dec 3: the Dec 1
+// next-term plan is not being used; the handoff teaches Term 2's lessons, cleaned up. Its four checkers
+// (week1-day1-the-moves, week2-day1-translations, week7-day1-prisms-cylinders, week7-day3-spheres-composite)
+// stay in checkers/ but are not linked from any term page.
 const TERM3={id:'sy2627-term3',name:'SY2627 Term 3',weeks:[
- ['Week 1 — Probability and the Moves',[
-  ['W1 · D1','The Moves','week1-day1-the-moves.html','Change sides, change signs; change sides, flip. Read what is done to x, make one move, then check.'],
-  ['W1 · D2','Probability and Two-Way Tables','week1-lesson2-probability.html','Sample spaces and two-way tables.'],
-  ['W1 · D3','Probability Rules and Independence','week1-lesson3-rules.html','Product rule, addition rule, and the independence check.'],
+ ['Week 1 — Probability',[
+  ['W1 · D1','Welcome: How Math Learning Works',null,''],
+  ['W1 · D2','Probability from Counts','week1-lesson2-probability.html','Sample spaces, two-way tables, and probabilities with a “given”.'],
+  ['W1 · D3','Probability Rules & Independence','week1-lesson3-rules.html','Product rule, addition rule, and the independence check.'],
   ['W1 · D4','Week 1 Check',null,'']]],
  ['Week 2 — Transformations',[
-  ['W2 · D1','Translations','week2-day1-translations.html','Sketch the slide, label a and b, then (x, y) ↦ (x + a, y + b), one coordinate at a time.'],
-  ['W2 · D2','Reflections and Line Symmetry','week2-lesson1-translate-reflect.html','Flips over the x-axis, the y-axis, and y = x, with slides mixed in for review.'],
-  ['W2 · D3','Rotations and Rotational Symmetry','week2-lesson2-rotate-symmetry.html','Quarter turns, half turns, clockwise, and symmetry.'],
-  ['W2 · D4','Zombie Capture','https://sensei-nikku.github.io/Geometry-Capture-Zombie-Rigid-Motion/','The Week 2 assessment: capture the zombie with rigid motions.']]],
+  ['W2 · D1','Translations & Reflections','week2-lesson1-translate-reflect.html','Slides and flips as maps-to rules.'],
+  ['W2 · D2','Rotations & Symmetry','week2-lesson2-rotate-symmetry.html','Quarter turns, half turns, clockwise, and symmetry.'],
+  ['W2 · D3','Patty Paper Lab: Combining Transformations',null,''],
+  ['W2 · D4','Week 2 Check',null,'']]],
  ['Week 3 — Similarity',[
   ['W3 · D1','Dilations','week3-lesson1-dilations.html','Find k as the missing factor and dilate points and figures.'],
   ['W3 · D2','Similar Figures','week3-lesson2-similar-figures.html','Match sides, find k from one matched pair, and find the missing side.'],
@@ -94,14 +95,14 @@ const TERM3={id:'sy2627-term3',name:'SY2627 Term 3',weeks:[
   ['W6 · D3','Equation of a Circle','week6-lesson3-circle.html','Read the center and radius, write the equation from a center and a radius or a point, and test inside or outside.'],
   ['W6 · Review','Area Formulas','unit4-day1-area.html','Area of every shape: pick the formula, solve, check.'],
   ['W6 · D4','Week 6 Check',null,'']]],
- ['Week 7 — Volume',[
-  ['W7 · D1','Volume of Prisms and Cylinders','week7-day1-prisms-cylinders.html','V = Bh and V = πr²h: label the sketch, drag in the model, find B or r, and solve for a missing height. Liters too.'],
-  ['W7 · D2','Volume of Pyramids and Cones','week7-lesson1-volume.html','Solve the volume formula for h or r with letters first, then substitute: boxes, cans, pyramids, and cones.'],
-  ['W7 · D3','Volume of Spheres and Composite Solids','week7-day3-spheres-composite.html','Balls and half balls, then solids built from parts: add what is built on, take away a hole.'],
+ ['Week 7 — Volume & Surface Area: Solving Formulas',[
+  ['W7 · D1','Volume: Solving Formulas for a Letter','week7-lesson1-volume.html','Solve the volume formula for h or r with letters first, then substitute: boxes, cans, pyramids, and cones.'],
+  ['W7 · D2','Surface Area: Solving for the Height','week7-lesson2-surface-area.html','Label the sketch and drag in the model that fits, then solve the surface area formula for h with letters first: boxes and cans.'],
+  ['W7 · D3','Surface Area: Pyramids and Cones','week7-lesson3-slant-height.html','Find the slant height from the height (a right triangle), then the surface area of cones and square pyramids.'],
   ['W7 · D4','Week 7 Check (Final)',null,'']]]
 ]};
 const TERMS=[
- {href:'terms/sy2627-term3.html',tag:'Current term',name:'SY2627 Term 3',desc:'The moves and probability, transformations, similarity, trig, the Hudson midterm, coordinates, and volume.'},
+ {href:'terms/sy2627-term3.html',tag:'Current term',name:'SY2627 Term 3',desc:'Probability, transformations, similarity, trig, the Hudson midterm, coordinates, and volume and surface area.'},
  {href:'terms/sy2627-term2.html',tag:'Past term',name:'SY2627 Term 2',desc:'Probability, transformations, similarity, trig, the Hudson midterm, coordinates, and volume and surface area.'},
  {href:'terms/historical.html',tag:'Archive',name:'Historical',desc:'The older checkers and the hub as it was before SY2627 Term 2.'}];
 

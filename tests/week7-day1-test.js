@@ -93,5 +93,5 @@ Object.keys(LAD).forEach(pid=>{const ww=go(pid); labelAll(ww,pid); model(ww,pid)
 
 A(!/\bsubtract|\bdivide/i.test(SRC),'no "subtract" or "divide"');
 const hub=fs.readFileSync(path.join(root,'terms/sy2627-term3.html'),'utf8');
-A(hub.includes(FILE),'Term 3 page links this checker');
+A(!hub.includes(FILE),'Term 3 page does not link this checker (Dec 1 plan, not used)');
 console.log('ALL PASS');

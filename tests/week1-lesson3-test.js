@@ -58,7 +58,7 @@ Object.keys(LADDER).forEach(pid=>{const [si,R]=LADDER[pid]; const ww=go(pid); dr
 {const ww=go('a3'); drop(ww,'a3',DRAG.a3); ['3/20','1/4',{c:NOT}].forEach((a,j)=>enter(ww,'a3',1+j,a)); enter(ww,'a3',4,'12'); A(q(ww).includes('what the table shows'),'A-3 count check 12 -> table vs prediction');}
 // the paper for A-4 uses the Week 1 moves
 {const ww=go('a4'); drop(ww,'a4',ADDR); STRAIGHT.a4.forEach((a,j)=>enter(ww,'a4',1+j,a));
- A(work(ww).includes('change sides, change signs') && work(ww).includes('change sides, flip'),'A-4: the missing pieces use change sides, change signs and change sides, flip');}
+ A(work(ww).includes('change sides, change signs') && work(ww).includes('multiply by the reciprocal'),'A-4: the missing pieces use change sides, change signs and multiply by the reciprocal');}
 
 ['terms/sy2627-term2.html','terms/sy2627-term3.html'].forEach(t=>{
   const hub=new JSDOM(fs.readFileSync(path.join(root,t),'utf8')).window.document;
