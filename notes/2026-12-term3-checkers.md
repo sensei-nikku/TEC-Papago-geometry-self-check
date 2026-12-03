@@ -51,3 +51,17 @@ is still "a model", so older checkers are unchanged (their rebuilt pages are byt
 - **Day sheets** for W2 D1, W7 D1 and W7 D3 still say "Self-check: none": geo-textbook
   `tools_geo/outline.py` has to name the new files, then `geo-course/tools/daysheets.py` regenerates them.
 - **Phone layout (existing kit behavior):** the round f button can sit over the last line of the question pane.
+
+## Later the same day: Hudson rebuilt, old checkers converted
+
+- **Hudson project checker** (`hudson-project.html`, same file and hub link) now follows the letter-size
+  choose-your-path booklet (geo-course `intake/w5`, gen_book.py seed 1549), not the retired Q1–Q6 packet. One
+  problem per computation, numbered by booklet section: §38 A, §3 B, §12 C, §37 D, §29 E, §4 F, §26 G, then the
+  side trips §30, §40, §41, §27. Answer bands and error messages are the booklet's; C and E accept any speed
+  from 310 to 350 ft/s and the paper shows all three. Build: `build_hudson.js`; test: `tests/hudson-project-test.js`.
+  The retired page is kept as `data/hudson-project-q1q6-retired.html`, a fixture for `tests/split-test.js`
+  (the split shell's surface tools are still used by Week 4).
+- **Kit 1.6.1:** the numeric tool reads thousands commas (23,760). Version checks in tests accept 1.6.x.
+- **Converted to the paper format** (problems, answers, traps and messages unchanged, frozen in `data/`):
+  Week 1 Lessons 2 and 3 (`build_w1l2.js`, `build_w1l3.js`). The rule moved from a ladder rung to a drag onto
+  the paper. Weeks 2–7 are next, in course order.

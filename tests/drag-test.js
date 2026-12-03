@@ -20,7 +20,7 @@ const zoneY=id=>{ const zs=[...d.querySelectorAll('[data-drop]')]; return 100+zs
 const cardEl=t=>[...d.querySelectorAll('#ckQ .dd-card')].find(e=>e.textContent===t);
 const labels=()=>[...d.querySelectorAll('#ckWork .wk-fig .wk-lbl')].map(e=>e.textContent);
 
-A(w.K.VERSION==='1.6.0','engine 1.6.0');
+A(/^1\.6\.\d+$/.test(w.K.VERSION),'engine 1.6.x');
 stub();
 /* a drag that ends on the right spot */
 let c=cardEl('h = ?'); PE('pointerdown',10,10,c); PE('pointermove',40,40);

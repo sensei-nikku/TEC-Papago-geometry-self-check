@@ -49,7 +49,7 @@ console.log('\nengine v1.4.0 — split shell');
   const rail = () => doc.getElementById('ckRail').innerHTML;
   const surf = () => doc.getElementById('ckSurf').innerHTML;
   ok('no load error', !err(), err() && (err().detail || err()));
-  ok('version is 1.6.0 (1.5.0 and 1.6.0 add the opt-in work shell and its drop slots; split is unchanged)', w.K.VERSION === '1.6.0', w.K.VERSION);
+  ok('version is 1.6.x (1.5.0 and 1.6.0 add the opt-in work shell and its drop slots, 1.6.1 reads thousands commas; split is unchanged)', /^1\.6\.\d+$/.test(w.K.VERSION), w.K.VERSION);
   ok('layout reported as split', w.K.layout() === 'split');
   ok('both panes rendered', !!doc.getElementById('ckRail') && !!doc.getElementById('ckSurf'));
   ok('prompt in the rail only', /A prompt\./.test(rail()) && !/A prompt\./.test(surf()));
@@ -133,10 +133,13 @@ console.log('\nengine v1.4.0 — coarse-first ladder');
   ok('teacher-helped continues to the next rung', /Step 1b/.test(r3()));
 }
 
-/* ---------- 3. the Hudson checker ---------- */
-console.log('\nhudson-project.html');
+/* ---------- 3. the retired Q1-Q6 Hudson checker (a split-layout fixture since Dec 3, 2026) ----------
+   The served hudson-project.html follows the choose-your-path booklet now. This frozen copy of the old page
+   still exercises the split shell's surface tools (orientation picker, labeller, iff chain) that the Week 4
+   checkers use. */
+console.log('\ndata/hudson-project-q1q6-retired.html');
 {
-  const html = fs.readFileSync(path.join(ROOT, 'checkers/hudson-project.html'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'data/hudson-project-q1q6-retired.html'), 'utf8');
   const inline = html.slice(html.indexOf('var RATIOS'), html.lastIndexOf('</script>'));
   const { w, err } = boot(inline, ['js/checker-kit.js', 'js/tool-label.js', 'js/tool-solve.js',
     'js/fig-triangle.js', 'js/tool-orient.js', 'js/fig-orientations.js']);

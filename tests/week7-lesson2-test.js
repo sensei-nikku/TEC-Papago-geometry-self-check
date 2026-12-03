@@ -60,7 +60,7 @@ const straight=(w,pid,ans)=>{labelAll(w,pid); model(w,pid); rest(w,pid,ans);};
 
 /* ---- shell ---- */
 let w=boot(); const d=w.document;
-A(w.K.VERSION==='1.6.0','engine 1.6.0');
+A(/^1\.6\.\d+$/.test(w.K.VERSION),'engine 1.6.x');
 A(w.K.layout()==='work','work shell');
 A(d.getElementById('hdrDots').textContent==='T-1T-2T-3T-4A-1A-2A-3A-4','8 problems');
 const wk=d.querySelector('.wk'); A(wk && wk.children[0].id==='ckWork' && wk.children[1].querySelector('#ckQ'),'suggested work on the left, the question on the right');
