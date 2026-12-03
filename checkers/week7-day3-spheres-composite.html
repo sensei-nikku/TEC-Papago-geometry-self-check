@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 7, Day 3 — Volume of Spheres and Composite Solids Checker</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-left"><a class="hdr-back" href="../index.html">&larr; All Checkers</a><h1>Volume of Spheres and Composite Solids</h1><div class="sub">Week 7 · Day 3 — Learning Lab</div></div>
+  <div class="hdr-dots" id="hdrDots"></div>
+</header>
+<main class="main wide" id="main"><noscript><p>This checker needs JavaScript. Work the Learning Lab on paper and check with your teacher.</p></noscript></main>
+
+<script src="../js/checker-kit.js"></script>
+<script src="../js/tool-drag.js"></script>
+<script>
+/* Week 7 Day 3 Learning Lab (Volume of Spheres and Composite Solids). Work shell: suggested work on parchment
+   on the left fills in as each step is checked; the question is on the right; the f button opens the Formula
+   Box. Label the sketch, drag in the model (add the parts; take a hole away), find r from a width, then
+   substitute and answer in one go. A miss opens the Plan one move at a time. Nearest hundredth (tol 0.01).
+   Choice and drag answers are djb2 hashes. */
+K.run([
+ {
+  "id": "t1",
+  "num": "T-1",
+  "prompt": "A ball has a radius of 7 cm. Find its volume, to the nearest hundredth.",
+  "given": [
+   {
+    "v": "7 cm",
+    "k": "the radius r"
+   }
+  ],
+  "want": "V, the volume, in cm³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "r = 7 cm",
+      "why": "r is the radius: from the center to the edge, 7 cm.",
+      "ink": 2
+     },
+     {
+      "t": "d = 7 cm",
+      "why": "7 cm is the radius, center to edge. d goes all the way across: d = 2r.",
+      "ink": 3
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole solid, so it goes beside it.",
+      "ink": 1
+     }
+    ],
+    "zones": [
+     {
+      "id": "r",
+      "accept": 3774360315
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = (4/3)πr³",
+      "why": "A sphere (a ball): V = (4/3)πr³. Volume needs three lengths multiplied: r³."
+     },
+     {
+      "t": "V = (4/3)πr²",
+      "why": "Volume needs r³, three lengths multiplied. r² only makes an area."
+     },
+     {
+      "t": "V = 4πr²",
+      "why": "4πr² covers a ball: surface area, in square units. V fills, in cubic units."
+     },
+     {
+      "t": "V = (1/3)πr²h",
+      "why": "That fills a cone. A ball has no h: everything is the radius."
+     }
+    ],
+    "ch": 4203671684
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in cm³)",
+    "answer": 1436.7550402417319,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 1436.0266666666666,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 205.25072003453315,
+      "tol": 0.006,
+      "msg": "Volume needs r³: r · r · r, not r²."
+     },
+     {
+      "near": 1077.5662801812991,
+      "tol": 0.006,
+      "msg": "Keep the 4/3: V = (4/3)πr³."
+     },
+     {
+      "near": 615.7521601035994,
+      "tol": 0.006,
+      "msg": "4πr² covers the ball. V = (4/3)πr³."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = (4/3)π(7³)",
+       "V = (4/3)π(7²)",
+       "V = (4/3)π(14³)",
+       "V = 4π(7²)"
+      ],
+      "ch": 3655505210,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in cm³)",
+      "answer": 1436.7550402417319,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 1436.0266666666666,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 205.25072003453315,
+        "tol": 0.006,
+        "msg": "Volume needs r³: r · r · r, not r²."
+       },
+       {
+        "near": 1077.5662801812991,
+        "tol": 0.006,
+        "msg": "Keep the 4/3: V = (4/3)πr³."
+       },
+       {
+        "near": 615.7521601035994,
+        "tol": 0.006,
+        "msg": "4πr² covers the ball. V = (4/3)πr³."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        320,
+        150
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 320 150\" width=\"320\" height=\"150\" role=\"img\" aria-label=\"Sketch: a sphere\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"110\" cy=\"75\" r=\"58\"/><path d=\"M52 75 A58 14 0 0 0 168 75\"/><path d=\"M52 75 A58 14 0 0 1 168 75\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M110 75 H168\"/></g><circle cx=\"110\" cy=\"75\" r=\"2.3\" fill=\"currentColor\"/></svg>",
+       "zones": [
+        {
+         "id": "r",
+         "x": 139,
+         "y": 100,
+         "anchor": "middle",
+         "name": "the radius"
+        },
+        {
+         "id": "V",
+         "x": 196,
+         "y": 36,
+         "anchor": "start",
+         "name": "beside the ball"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= (4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= (4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= (4/3)π(<span class=\"ink-2\">7</span>³)",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">1436.76 cm³</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (4/3)(3)(<span class=\"ink-2\">7</span>³)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 1372, a little under 1436.76 ✓"
+   }
+  ]
+ },
+ {
+  "id": "t2",
+  "num": "T-2",
+  "prompt": "A ball is 18 cm across. Find its volume, to the nearest hundredth.",
+  "given": [
+   {
+    "v": "18 cm across",
+    "k": "all the way across the middle"
+   }
+  ],
+  "want": "V, the volume, in cm³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "d = 18 cm",
+      "why": "18 cm goes all the way across the middle: that is d.",
+      "ink": 3
+     },
+     {
+      "t": "r = 18 cm",
+      "why": "18 cm goes all the way across: that is d. r is half of it.",
+      "ink": 2
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole solid, so it goes beside it.",
+      "ink": 1
+     }
+    ],
+    "zones": [
+     {
+      "id": "d",
+      "accept": 2697909375
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = (4/3)πr³",
+      "why": "A sphere (a ball): V = (4/3)πr³. Volume needs three lengths multiplied: r³."
+     },
+     {
+      "t": "V = (4/3)πr²",
+      "why": "Volume needs r³, three lengths multiplied. r² only makes an area."
+     },
+     {
+      "t": "V = 4πr²",
+      "why": "4πr² covers a ball: surface area, in square units. V fills, in cubic units."
+     },
+     {
+      "t": "V = (1/3)πr²h",
+      "why": "That fills a cone. A ball has no h: everything is the radius."
+     }
+    ],
+    "ch": 4203671684
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5: Find r. r = ? (in cm)",
+    "answer": 9,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 18,
+      "tol": 0.006,
+      "msg": "18 cm is d, all the way across. d = 2r, so r = d/2."
+     },
+     {
+      "near": 36,
+      "tol": 0.006,
+      "msg": "d = 2r: change sides, flip. 2 flips to 1/2."
+     }
+    ],
+    "nudges": [
+     "Write d = 2r, then solve it for r."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in cm³)",
+    "answer": 3053.6280592892786,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 3052.08,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 339.29200658769764,
+      "tol": 0.006,
+      "msg": "Volume needs r³: r · r · r, not r²."
+     },
+     {
+      "near": 2290.221044466959,
+      "tol": 0.006,
+      "msg": "Keep the 4/3: V = (4/3)πr³."
+     },
+     {
+      "near": 1017.8760197630929,
+      "tol": 0.006,
+      "msg": "4πr² covers the ball. V = (4/3)πr³."
+     },
+     {
+      "near": 24429.02447431423,
+      "tol": 0.006,
+      "msg": "Cube the radius, not the width: r = d/2 = 9. Using d makes it 8 times too big."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = (4/3)π(9³)",
+       "V = (4/3)π(9²)",
+       "V = (4/3)π(18³)",
+       "V = 4π(9²)"
+      ],
+      "ch": 3655507388,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in cm³)",
+      "answer": 3053.6280592892786,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 3052.08,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 339.29200658769764,
+        "tol": 0.006,
+        "msg": "Volume needs r³: r · r · r, not r²."
+       },
+       {
+        "near": 2290.221044466959,
+        "tol": 0.006,
+        "msg": "Keep the 4/3: V = (4/3)πr³."
+       },
+       {
+        "near": 1017.8760197630929,
+        "tol": 0.006,
+        "msg": "4πr² covers the ball. V = (4/3)πr³."
+       },
+       {
+        "near": 24429.02447431423,
+        "tol": 0.006,
+        "msg": "Cube the radius, not the width: r = d/2 = 9. Using d makes it 8 times too big."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        320,
+        150
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 320 150\" width=\"320\" height=\"150\" role=\"img\" aria-label=\"Sketch: a sphere\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"110\" cy=\"75\" r=\"58\"/><path d=\"M52 75 A58 14 0 0 0 168 75\"/><path d=\"M52 75 A58 14 0 0 1 168 75\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M52 75 H168\"/></g></svg>",
+       "zones": [
+        {
+         "id": "d",
+         "x": 110,
+         "y": 100,
+         "anchor": "middle",
+         "name": "across the middle"
+        },
+        {
+         "id": "V",
+         "x": 196,
+         "y": 36,
+         "anchor": "start",
+         "name": "beside the ball"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= (4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "<i class=\"ink-3\">d</i>",
+      "r": "= 2<i class=\"ink-2\">r</i>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "<span class=\"fr\"><span><i class=\"ink-3\">d</i></span><span>2</span></span>",
+      "r": "= <i class=\"ink-2\">r</i>",
+      "note": "change sides, flip",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "<i class=\"ink-2\">r</i>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-3\">18</span></span><span>2</span></span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-2\">9</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= (4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= (4/3)π(<span class=\"ink-2\">9</span>³)",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">3053.63 cm³</span></span>",
+      "at": [
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (4/3)(3)(<span class=\"ink-2\">9</span>³)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 2916, a little under 3053.63 ✓"
+   }
+  ]
+ },
+ {
+  "id": "t3",
+  "num": "T-3",
+  "prompt": "A bowl is half a ball with a radius of 5 in. How much does it hold when full, to the nearest hundredth?",
+  "given": [
+   {
+    "v": "5 in",
+    "k": "the radius r"
+   },
+   {
+    "v": "half a ball",
+    "k": "the shape"
+   }
+  ],
+  "want": "V, the volume, in in³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "r = 5 in",
+      "why": "r is the radius: from the center to the edge, 5 in.",
+      "ink": 2
+     },
+     {
+      "t": "d = 5 in",
+      "why": "5 in is the radius, center to edge. d goes all the way across: d = 2r.",
+      "ink": 3
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole solid, so it goes beside it.",
+      "ink": 1
+     }
+    ],
+    "zones": [
+     {
+      "id": "r",
+      "accept": 3774288640
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = (1/2)(4/3)πr³",
+      "why": "Half a ball: half of (4/3)πr³."
+     },
+     {
+      "t": "V = (4/3)πr³",
+      "why": "That fills a whole ball. A bowl is half of one: (1/2)(4/3)πr³."
+     },
+     {
+      "t": "V = (1/2)(4/3)πr²",
+      "why": "Volume needs r³, three lengths multiplied. r² only makes an area."
+     },
+     {
+      "t": "V = 2πr²",
+      "why": "2πr² covers the curved part: an area, in square units. V fills."
+     }
+    ],
+    "ch": 1427236807
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in in³)",
+    "answer": 261.79938779914943,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 523.5987755982989,
+      "tol": 0.006,
+      "msg": "That is a whole ball. A bowl is half of one."
+     },
+     {
+      "near": 52.35987755982988,
+      "tol": 0.006,
+      "msg": "Volume needs r³, not r²."
+     },
+     {
+      "near": 261.6666666666667,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 157.07963267948966,
+      "tol": 0.006,
+      "msg": "2πr² covers the inside: an area. Use (1/2)(4/3)πr³."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = (1/2)(4/3)π(5³)",
+       "V = (4/3)π(5³)",
+       "V = (1/2)(4/3)π(5²)",
+       "V = (1/2)(4/3)π(10³)"
+      ],
+      "ch": 3774898363,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in in³)",
+      "answer": 261.79938779914943,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 523.5987755982989,
+        "tol": 0.006,
+        "msg": "That is a whole ball. A bowl is half of one."
+       },
+       {
+        "near": 52.35987755982988,
+        "tol": 0.006,
+        "msg": "Volume needs r³, not r²."
+       },
+       {
+        "near": 261.6666666666667,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 157.07963267948966,
+        "tol": 0.006,
+        "msg": "2πr² covers the inside: an area. Use (1/2)(4/3)πr³."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        320,
+        140
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 320 140\" width=\"320\" height=\"140\" role=\"img\" aria-label=\"Sketch: half a ball (a bowl)\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"110\" cy=\"44\" rx=\"60\" ry=\"14\"/><path d=\"M50 44 A60 60 0 0 0 170 44\"/><path d=\"M110 44 H170\"/></g><circle cx=\"110\" cy=\"44\" r=\"2.3\" fill=\"currentColor\"/></svg>",
+       "zones": [
+        {
+         "id": "r",
+         "x": 140,
+         "y": 22,
+         "anchor": "middle",
+         "name": "the radius across the top"
+        },
+        {
+         "id": "V",
+         "x": 196,
+         "y": 84,
+         "anchor": "start",
+         "name": "beside the bowl"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= (1/2)(4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= (1/2)(4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= (1/2)(4/3)π(<span class=\"ink-2\">5</span>³)",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">261.80 in³</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (1/2)(4/3)(3)(<span class=\"ink-2\">5</span>³)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 250, a little under 261.80 ✓"
+   }
+  ]
+ },
+ {
+  "id": "t4",
+  "num": "T-4",
+  "prompt": "A 3D-printed rocket is a cylinder with a radius of 3 cm and a height of 10 cm, with a cone 4 cm tall on top. The cone’s base matches the cylinder. Find its volume, to the nearest hundredth.",
+  "given": [
+   {
+    "v": "3 cm",
+    "k": "the radius r (both parts)"
+   },
+   {
+    "v": "10 cm",
+    "k": "the cylinder: h₁"
+   },
+   {
+    "v": "4 cm",
+    "k": "the cone: h₂"
+   }
+  ],
+  "want": "V, the volume, in cm³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "r = 3 cm",
+      "why": "r is the radius: from the center to the edge, 3 cm.",
+      "ink": 2
+     },
+     {
+      "t": "h₁ = 10 cm",
+      "why": "h₁ is the cylinder’s height: its side, 10 cm.",
+      "ink": 6
+     },
+     {
+      "t": "h₂ = 4 cm",
+      "why": "h₂ is the cone’s height: straight up the middle of the cone, 4 cm.",
+      "ink": 6
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole solid, so it goes beside it.",
+      "ink": 1
+     },
+     {
+      "t": "h₁ = 14 cm",
+      "why": "14 cm is the whole rocket. Each part gets its own height: the cylinder 10, the cone 4.",
+      "ink": 6
+     },
+     {
+      "t": "d = 3 cm",
+      "why": "3 cm is the radius, center to edge. d goes all the way across: d = 2r.",
+      "ink": 3
+     }
+    ],
+    "zones": [
+     {
+      "id": "r",
+      "accept": 3774216567
+     },
+     {
+      "id": "h1",
+      "accept": 1222617244
+     },
+     {
+      "id": "h2",
+      "accept": 2829524208
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = πr²h₁ + (1/3)πr²h₂",
+      "why": "Built from two parts: add them. The cylinder (πr²h₁) plus the cone on top ((1/3)πr²h₂)."
+     },
+     {
+      "t": "V = πr²h₁ − (1/3)πr²h₂",
+      "why": "The cone sits on top: add it. Take away is for a hole cut out."
+     },
+     {
+      "t": "V = πr²h₁ + πr²h₂",
+      "why": "A cone is 1/3 of the cylinder with its base and height: (1/3)πr²h₂."
+     },
+     {
+      "t": "V = πr²h₁ + (1/2)(4/3)πr³",
+      "why": "That puts a dome (half a ball) on top. This top is a cone."
+     }
+    ],
+    "ch": 3142053602
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in cm³)",
+    "answer": 320.4424506661589,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 245.04422698000388,
+      "tol": 0.006,
+      "msg": "The cone sits on top: add it."
+     },
+     {
+      "near": 395.84067435231395,
+      "tol": 0.006,
+      "msg": "A cone is 1/3 of a cylinder: (1/3)πr²h₂."
+     },
+     {
+      "near": 207.34511513692635,
+      "tol": 0.006,
+      "msg": "Each height goes with its own part: 10 with the cylinder, 4 with the cone."
+     },
+     {
+      "near": 320.28000000000003,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 282.7433388230814,
+      "tol": 0.006,
+      "msg": "Add the cone on top too."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = π(3²)(10) + (1/3)π(3²)(4)",
+       "V = π(3²)(4) + (1/3)π(3²)(10)",
+       "V = π(3²)(10) − (1/3)π(3²)(4)",
+       "V = π(3²)(14)"
+      ],
+      "ch": 613480554,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in cm³)",
+      "answer": 320.4424506661589,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 245.04422698000388,
+        "tol": 0.006,
+        "msg": "The cone sits on top: add it."
+       },
+       {
+        "near": 395.84067435231395,
+        "tol": 0.006,
+        "msg": "A cone is 1/3 of a cylinder: (1/3)πr²h₂."
+       },
+       {
+        "near": 207.34511513692635,
+        "tol": 0.006,
+        "msg": "Each height goes with its own part: 10 with the cylinder, 4 with the cone."
+       },
+       {
+        "near": 320.28000000000003,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 282.7433388230814,
+        "tol": 0.006,
+        "msg": "Add the cone on top too."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        360,
+        160
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 360 160\" width=\"360\" height=\"160\" role=\"img\" aria-label=\"Sketch: a cone on top of a cylinder\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M170 14 L122 74 M170 14 L218 74\"/><path d=\"M122 74 A48 11 0 0 0 218 74\"/><path d=\"M122 74 A48 11 0 0 1 218 74\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M170 14 V74\" stroke-dasharray=\"5 4\" opacity=\".55\"/><path d=\"M122 74 V132 M218 74 V132\"/><path d=\"M122 132 A48 11 0 0 0 218 132\"/><path d=\"M122 132 A48 11 0 0 1 218 132\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M170 132 H218\"/><path d=\"M100 14 V74 M94 14 H106 M94 74 H106\" stroke-width=\"1.2\"/><path d=\"M106 14 H164\" stroke-dasharray=\"2 4\" opacity=\".5\" stroke-width=\"1.1\"/></g><circle cx=\"170\" cy=\"132\" r=\"2.3\" fill=\"currentColor\"/></svg>",
+       "zones": [
+        {
+         "id": "r",
+         "x": 194,
+         "y": 151,
+         "anchor": "middle",
+         "name": "the radius of the bottom"
+        },
+        {
+         "id": "h2",
+         "x": 90,
+         "y": 44,
+         "anchor": "end",
+         "name": "the cone: from its tip down to its base"
+        },
+        {
+         "id": "h1",
+         "x": 228,
+         "y": 104,
+         "anchor": "start",
+         "name": "the side of the cylinder"
+        },
+        {
+         "id": "V",
+         "x": 262,
+         "y": 36,
+         "anchor": "start",
+         "name": "beside the solid"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h₁</i> + (1/3)π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h₂</i>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h₁</i> + (1/3)π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h₂</i>",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= π(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">10</span>) + (1/3)π(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">4</span>)",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">320.44 cm³</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (3)(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">10</span>) + (1/3)(3)(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">4</span>)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 306, a little under 320.44 ✓"
+   }
+  ]
+ },
+ {
+  "id": "a1",
+  "num": "A-1",
+  "prompt": "A basketball is about 24 cm across. Find its volume, to the nearest hundredth.",
+  "given": [
+   {
+    "v": "24 cm across",
+    "k": "all the way across the middle"
+   }
+  ],
+  "want": "V, the volume, in cm³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "d = 24 cm",
+      "why": "24 cm goes all the way across the middle: that is d.",
+      "ink": 3
+     },
+     {
+      "t": "r = 24 cm",
+      "why": "24 cm goes all the way across: that is d. r is half of it.",
+      "ink": 2
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole solid, so it goes beside it.",
+      "ink": 1
+     }
+    ],
+    "zones": [
+     {
+      "id": "d",
+      "accept": 2698951548
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = (4/3)πr³",
+      "why": "A sphere (a ball): V = (4/3)πr³. Volume needs three lengths multiplied: r³."
+     },
+     {
+      "t": "V = (4/3)πr²",
+      "why": "Volume needs r³, three lengths multiplied. r² only makes an area."
+     },
+     {
+      "t": "V = 4πr²",
+      "why": "4πr² covers a ball: surface area, in square units. V fills, in cubic units."
+     },
+     {
+      "t": "V = (1/3)πr²h",
+      "why": "That fills a cone. A ball has no h: everything is the radius."
+     }
+    ],
+    "ch": 4203671684
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5: Find r. r = ? (in cm)",
+    "answer": 12,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 24,
+      "tol": 0.006,
+      "msg": "24 cm is d, all the way across. d = 2r, so r = d/2."
+     },
+     {
+      "near": 48,
+      "tol": 0.006,
+      "msg": "d = 2r: change sides, flip. 2 flips to 1/2."
+     }
+    ],
+    "nudges": [
+     "Write d = 2r, then solve it for r."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in cm³)",
+    "answer": 7238.229473870882,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 7234.5599999999995,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 603.1857894892403,
+      "tol": 0.006,
+      "msg": "Volume needs r³: r · r · r, not r²."
+     },
+     {
+      "near": 5428.672105403162,
+      "tol": 0.006,
+      "msg": "Keep the 4/3: V = (4/3)πr³."
+     },
+     {
+      "near": 1809.5573684677208,
+      "tol": 0.006,
+      "msg": "4πr² covers the ball. V = (4/3)πr³."
+     },
+     {
+      "near": 57905.83579096706,
+      "tol": 0.006,
+      "msg": "Cube the radius, not the width: r = d/2 = 12. Using d makes it 8 times too big."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = (4/3)π(12³)",
+       "V = (4/3)π(12²)",
+       "V = (4/3)π(24³)",
+       "V = 4π(12²)"
+      ],
+      "ch": 372236134,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in cm³)",
+      "answer": 7238.229473870882,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 7234.5599999999995,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 603.1857894892403,
+        "tol": 0.006,
+        "msg": "Volume needs r³: r · r · r, not r²."
+       },
+       {
+        "near": 5428.672105403162,
+        "tol": 0.006,
+        "msg": "Keep the 4/3: V = (4/3)πr³."
+       },
+       {
+        "near": 1809.5573684677208,
+        "tol": 0.006,
+        "msg": "4πr² covers the ball. V = (4/3)πr³."
+       },
+       {
+        "near": 57905.83579096706,
+        "tol": 0.006,
+        "msg": "Cube the radius, not the width: r = d/2 = 12. Using d makes it 8 times too big."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        320,
+        150
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 320 150\" width=\"320\" height=\"150\" role=\"img\" aria-label=\"Sketch: a sphere\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"110\" cy=\"75\" r=\"58\"/><path d=\"M52 75 A58 14 0 0 0 168 75\"/><path d=\"M52 75 A58 14 0 0 1 168 75\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M52 75 H168\"/></g></svg>",
+       "zones": [
+        {
+         "id": "d",
+         "x": 110,
+         "y": 100,
+         "anchor": "middle",
+         "name": "across the middle"
+        },
+        {
+         "id": "V",
+         "x": 196,
+         "y": 36,
+         "anchor": "start",
+         "name": "beside the ball"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= (4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "<i class=\"ink-3\">d</i>",
+      "r": "= 2<i class=\"ink-2\">r</i>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "<span class=\"fr\"><span><i class=\"ink-3\">d</i></span><span>2</span></span>",
+      "r": "= <i class=\"ink-2\">r</i>",
+      "note": "change sides, flip",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "<i class=\"ink-2\">r</i>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-3\">24</span></span><span>2</span></span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-2\">12</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= (4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= (4/3)π(<span class=\"ink-2\">12</span>³)",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">7238.23 cm³</span></span>",
+      "at": [
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (4/3)(3)(<span class=\"ink-2\">12</span>³)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 6912, a little under 7238.23 ✓"
+   }
+  ]
+ },
+ {
+  "id": "a2",
+  "num": "A-2",
+  "prompt": "A block is 8 cm by 8 cm by 5 cm. A round hole with a radius of 3 cm is drilled straight through the 5 cm thickness. Find the volume left, to the nearest hundredth.",
+  "given": [
+   {
+    "v": "8 cm by 8 cm",
+    "k": "the base"
+   },
+   {
+    "v": "5 cm",
+    "k": "the thickness: h"
+   },
+   {
+    "v": "3 cm",
+    "k": "the radius of the hole"
+   }
+  ],
+  "want": "V, the volume, in cm³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "l = 8 cm",
+      "why": "8 cm is a side of the square base.",
+      "ink": 4,
+      "k": "l"
+     },
+     {
+      "t": "w = 8 cm",
+      "why": "8 cm is a side of the square base.",
+      "ink": 5,
+      "k": "w"
+     },
+     {
+      "t": "h = 5 cm",
+      "why": "h is the thickness, the edge going up. The hole goes all the way through it, so the hole is 5 cm long too.",
+      "ink": 6
+     },
+     {
+      "t": "r = 3 cm",
+      "why": "r is the radius: from the center to the edge, 3 cm.",
+      "ink": 2
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole solid, so it goes beside it.",
+      "ink": 1
+     },
+     {
+      "t": "d = 3 cm",
+      "why": "3 cm is the radius, center to edge. d goes all the way across: d = 2r.",
+      "ink": 3
+     },
+     {
+      "t": "h = 8 cm",
+      "why": "8 cm runs along the base. The thickness goes up: h = 5 cm.",
+      "ink": 6
+     }
+    ],
+    "zones": [
+     {
+      "id": "front",
+      "accept": [
+       1466808854,
+       2118246337
+      ]
+     },
+     {
+      "id": "back",
+      "accept": [
+       1466808854,
+       2118246337
+      ]
+     },
+     {
+      "id": "h",
+      "accept": 2791620975
+     },
+     {
+      "id": "r",
+      "accept": 3774216567
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ],
+    "unique": [
+     [
+      "front",
+      "back"
+     ]
+    ],
+    "uniqueWhy": "{k} is already on the other side of the base. Each letter names one side: use the other letter here."
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = lwh − πr²h",
+      "why": "The block (lwh) with the hole taken away. The hole is a cylinder as long as the block is thick: πr²h."
+     },
+     {
+      "t": "V = lwh + πr²h",
+      "why": "The hole is taken out: take its volume away, do not add it."
+     },
+     {
+      "t": "V = lwh − (1/3)πr²h",
+      "why": "A drilled hole is a cylinder, straight all the way through, not a cone."
+     },
+     {
+      "t": "V = lwh − 2πrh",
+      "why": "2πrh is the inside wall of the hole: an area. Take away the hole’s volume: πr²h."
+     }
+    ],
+    "ch": 662173857
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in cm³)",
+    "answer": 178.6283305884593,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 461.37166941154067,
+      "tol": 0.006,
+      "msg": "The hole is taken out: take its volume away."
+     },
+     {
+      "near": 272.8761101961531,
+      "tol": 0.006,
+      "msg": "A drilled hole is a cylinder, not a cone: no 1/3."
+     },
+     {
+      "near": 225.7522203923062,
+      "tol": 0.006,
+      "msg": "2πrh is the wall of the hole (an area). Take away πr²h."
+     },
+     {
+      "near": 93.8053289415349,
+      "tol": 0.006,
+      "msg": "The hole is as long as the block is thick: 5 cm, not 8."
+     },
+     {
+      "near": 178.70000000000002,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 141.3716694115407,
+      "tol": 0.006,
+      "msg": "That is the hole. The question asks for what is left: the block minus the hole."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = (8)(8)(5) − π(3²)(5)",
+       "V = (8)(8)(5) + π(3²)(5)",
+       "V = (8)(8)(5) − 2π(3)(5)",
+       "V = (8)(8)(5) − π(3²)(8)"
+      ],
+      "ch": 3373873790,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in cm³)",
+      "answer": 178.6283305884593,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 461.37166941154067,
+        "tol": 0.006,
+        "msg": "The hole is taken out: take its volume away."
+       },
+       {
+        "near": 272.8761101961531,
+        "tol": 0.006,
+        "msg": "A drilled hole is a cylinder, not a cone: no 1/3."
+       },
+       {
+        "near": 225.7522203923062,
+        "tol": 0.006,
+        "msg": "2πrh is the wall of the hole (an area). Take away πr²h."
+       },
+       {
+        "near": 93.8053289415349,
+        "tol": 0.006,
+        "msg": "The hole is as long as the block is thick: 5 cm, not 8."
+       },
+       {
+        "near": 178.70000000000002,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 141.3716694115407,
+        "tol": 0.006,
+        "msg": "That is the hole. The question asks for what is left: the block minus the hole."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        330,
+        150
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 150\" width=\"330\" height=\"150\" role=\"img\" aria-label=\"Sketch: a block with a round hole drilled straight through\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M60 45 H180 V115 H60 Z\"/><path d=\"M60 45 L100 18 H220 L180 45\"/><path d=\"M180 115 L220 88 V18\"/><path d=\"M60 115 L100 88 H220 M100 88 V18\" stroke-dasharray=\"4 5\" opacity=\".45\"/><ellipse cx=\"140\" cy=\"31.5\" rx=\"20\" ry=\"6.5\"/><path d=\"M120 31.5 V101.5 M160 31.5 V101.5\" stroke-dasharray=\"3 4\" opacity=\".45\"/><path d=\"M140 31.5 H160\"/></g><circle cx=\"140\" cy=\"31.5\" r=\"2\" fill=\"currentColor\"/></svg>",
+       "zones": [
+        {
+         "id": "front",
+         "x": 120,
+         "y": 133,
+         "anchor": "middle",
+         "name": "the front edge of the base"
+        },
+        {
+         "id": "back",
+         "x": 204,
+         "y": 112,
+         "anchor": "start",
+         "name": "the edge going back"
+        },
+        {
+         "id": "h",
+         "x": 54,
+         "y": 80,
+         "anchor": "end",
+         "name": "the edge going up"
+        },
+        {
+         "id": "r",
+         "x": 160,
+         "y": 8,
+         "anchor": "middle",
+         "name": "the radius of the hole"
+        },
+        {
+         "id": "V",
+         "x": 236,
+         "y": 55,
+         "anchor": "start",
+         "name": "beside the block"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= <i class=\"ink-4\">l</i><i class=\"ink-5\">w</i><i class=\"ink-6\">h</i> − π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= <i class=\"ink-4\">l</i><i class=\"ink-5\">w</i><i class=\"ink-6\">h</i> − π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= (<span class=\"ink-4\">8</span>)(<span class=\"ink-5\">8</span>)(<span class=\"ink-6\">5</span>) − π(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">5</span>)",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">178.63 cm³</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (<span class=\"ink-4\">8</span>)(<span class=\"ink-5\">8</span>)(<span class=\"ink-6\">5</span>) − (3)(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">5</span>)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 185, a little over 178.63 ✓"
+   }
+  ]
+ },
+ {
+  "id": "a3",
+  "num": "A-3",
+  "prompt": "A grain bin is a cylinder 10 m tall with a radius of 3 m, topped by a dome that is half a ball. Find its volume, to the nearest hundredth.",
+  "given": [
+   {
+    "v": "3 m",
+    "k": "the radius r"
+   },
+   {
+    "v": "10 m",
+    "k": "the cylinder: h"
+   },
+   {
+    "v": "half a ball",
+    "k": "the dome on top"
+   }
+  ],
+  "want": "V, the volume, in m³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "r = 3 m",
+      "why": "r is the radius: from the center to the edge, 3 m.",
+      "ink": 2
+     },
+     {
+      "t": "h = 10 m",
+      "why": "h is the cylinder’s height: its side, 10 m. The dome only needs r.",
+      "ink": 6
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole solid, so it goes beside it.",
+      "ink": 1
+     },
+     {
+      "t": "d = 3 m",
+      "why": "3 m is the radius, center to edge. d goes all the way across: d = 2r.",
+      "ink": 3
+     },
+     {
+      "t": "h = 13 m",
+      "why": "13 m would be the cylinder plus the dome. h is just the cylinder part: 10 m.",
+      "ink": 6
+     }
+    ],
+    "zones": [
+     {
+      "id": "r",
+      "accept": 2587230164
+     },
+     {
+      "id": "h",
+      "accept": 2791492440
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = πr²h + (1/2)(4/3)πr³",
+      "why": "Built from two parts: add them. The cylinder plus the dome, half a ball."
+     },
+     {
+      "t": "V = πr²h + (4/3)πr³",
+      "why": "That puts a whole ball on top. The dome is half a ball."
+     },
+     {
+      "t": "V = πr²h + (1/3)πr²h",
+      "why": "That puts a cone on top. This roof is a dome: half a ball."
+     },
+     {
+      "t": "V = πr²h − (1/2)(4/3)πr³",
+      "why": "The dome sits on top: add it. Take away is for a hole cut out."
+     }
+    ],
+    "ch": 4006443134
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in m³)",
+    "answer": 339.29200658769764,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 395.84067435231395,
+      "tol": 0.006,
+      "msg": "The dome is half a ball, not a whole one."
+     },
+     {
+      "near": 282.7433388230814,
+      "tol": 0.006,
+      "msg": "Add the dome on top too."
+     },
+     {
+      "near": 301.59289474462014,
+      "tol": 0.006,
+      "msg": "The dome needs r³, not r²."
+     },
+     {
+      "near": 339.12,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 226.19467105846513,
+      "tol": 0.006,
+      "msg": "The dome sits on top: add it."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = π(3²)(10) + (1/2)(4/3)π(3³)",
+       "V = π(3²)(10) + (4/3)π(3³)",
+       "V = π(3²)(10) + (1/2)(4/3)π(3²)",
+       "V = π(3²)(10) − (1/2)(4/3)π(3³)"
+      ],
+      "ch": 2876203148,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in m³)",
+      "answer": 339.29200658769764,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 395.84067435231395,
+        "tol": 0.006,
+        "msg": "The dome is half a ball, not a whole one."
+       },
+       {
+        "near": 282.7433388230814,
+        "tol": 0.006,
+        "msg": "Add the dome on top too."
+       },
+       {
+        "near": 301.59289474462014,
+        "tol": 0.006,
+        "msg": "The dome needs r³, not r²."
+       },
+       {
+        "near": 339.12,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 226.19467105846513,
+        "tol": 0.006,
+        "msg": "The dome sits on top: add it."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        330,
+        160
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 160\" width=\"330\" height=\"160\" role=\"img\" aria-label=\"Sketch: a cylinder with a dome on top\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M52 66 A48 48 0 0 1 148 66\"/><path d=\"M52 66 A48 11 0 0 0 148 66\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M52 66 V132 M148 66 V132\"/><path d=\"M52 132 A48 11 0 0 0 148 132\"/><path d=\"M52 132 A48 11 0 0 1 148 132\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M100 132 H148\"/></g><circle cx=\"100\" cy=\"132\" r=\"2.3\" fill=\"currentColor\"/></svg>",
+       "zones": [
+        {
+         "id": "r",
+         "x": 124,
+         "y": 151,
+         "anchor": "middle",
+         "name": "the radius of the bottom"
+        },
+        {
+         "id": "h",
+         "x": 158,
+         "y": 99,
+         "anchor": "start",
+         "name": "the side of the cylinder"
+        },
+        {
+         "id": "V",
+         "x": 206,
+         "y": 36,
+         "anchor": "start",
+         "name": "beside the bin"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i> + (1/2)(4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i> + (1/2)(4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= π(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">10</span>) + (1/2)(4/3)π(<span class=\"ink-2\">3</span>³)",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">339.29 m³</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (3)(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">10</span>) + (1/2)(4/3)(3)(<span class=\"ink-2\">3</span>³)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 324, a little under 339.29 ✓"
+   }
+  ]
+ },
+ {
+  "id": "a4",
+  "num": "A-4",
+  "prompt": "A pill capsule is a cylinder 12 mm long with half a ball on each end. The radius is 3 mm throughout. Find its volume, to the nearest hundredth.",
+  "given": [
+   {
+    "v": "12 mm",
+    "k": "the cylinder part: h"
+   },
+   {
+    "v": "3 mm",
+    "k": "the radius r"
+   },
+   {
+    "v": "half a ball",
+    "k": "on each end"
+   }
+  ],
+  "want": "V, the volume, in mm³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "r = 3 mm",
+      "why": "r is the radius: from the center to the edge, 3 mm.",
+      "ink": 2
+     },
+     {
+      "t": "h = 12 mm",
+      "why": "h is the cylinder part only, between the two ends: 12 mm.",
+      "ink": 6
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole solid, so it goes beside it.",
+      "ink": 1
+     },
+     {
+      "t": "d = 3 mm",
+      "why": "3 mm is the radius, center to edge. d goes all the way across: d = 2r.",
+      "ink": 3
+     },
+     {
+      "t": "h = 18 mm",
+      "why": "18 mm is the whole length, ends included. h is just the cylinder part: 12 mm.",
+      "ink": 6
+     }
+    ],
+    "zones": [
+     {
+      "id": "r",
+      "accept": 3774216897
+     },
+     {
+      "id": "h",
+      "accept": 1925009287
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = πr²h + (4/3)πr³",
+      "why": "The cylinder plus the two ends. Two halves of a ball make one whole ball: (4/3)πr³."
+     },
+     {
+      "t": "V = πr²h + (1/2)(4/3)πr³",
+      "why": "That is one end. There is half a ball on each end, and two halves make a whole ball."
+     },
+     {
+      "t": "V = πr²h + 2(4/3)πr³",
+      "why": "Two halves make one ball, not two."
+     },
+     {
+      "t": "V = πr²h − (4/3)πr³",
+      "why": "The ends are part of the capsule: add them."
+     }
+    ],
+    "ch": 2367189723
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in mm³)",
+    "answer": 452.38934211693015,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 395.8406743523139,
+      "tol": 0.006,
+      "msg": "There is half a ball on each end: two halves, one whole ball."
+     },
+     {
+      "near": 565.4866776461627,
+      "tol": 0.006,
+      "msg": "Two halves make one ball, not two."
+     },
+     {
+      "near": 622.035345410779,
+      "tol": 0.006,
+      "msg": "h is the cylinder part only: 12 mm, not the whole length."
+     },
+     {
+      "near": 452.16,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 339.29200658769764,
+      "tol": 0.006,
+      "msg": "Add the two ends too."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = π(3²)(12) + (4/3)π(3³)",
+       "V = π(3²)(12) + (1/2)(4/3)π(3³)",
+       "V = π(3²)(18) + (4/3)π(3³)",
+       "V = π(3²)(12) + 2(4/3)π(3³)"
+      ],
+      "ch": 2430740523,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in mm³)",
+      "answer": 452.38934211693015,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 395.8406743523139,
+        "tol": 0.006,
+        "msg": "There is half a ball on each end: two halves, one whole ball."
+       },
+       {
+        "near": 565.4866776461627,
+        "tol": 0.006,
+        "msg": "Two halves make one ball, not two."
+       },
+       {
+        "near": 622.035345410779,
+        "tol": 0.006,
+        "msg": "h is the cylinder part only: 12 mm, not the whole length."
+       },
+       {
+        "near": 452.16,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 339.29200658769764,
+        "tol": 0.006,
+        "msg": "Add the two ends too."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        330,
+        140
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 140\" width=\"330\" height=\"140\" role=\"img\" aria-label=\"Sketch: a cylinder with half a ball on each end\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M100 40 H220 M100 100 H220\"/><path d=\"M100 40 A30 30 0 0 0 100 100\"/><path d=\"M220 40 A30 30 0 0 1 220 100\"/><path d=\"M100 40 A9 30 0 0 0 100 100\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M220 40 A9 30 0 0 0 220 100\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M220 70 H250\"/></g><circle cx=\"220\" cy=\"70\" r=\"2.3\" fill=\"currentColor\"/></svg>",
+       "zones": [
+        {
+         "id": "r",
+         "x": 256,
+         "y": 70,
+         "anchor": "start",
+         "name": "the radius of an end"
+        },
+        {
+         "id": "h",
+         "x": 160,
+         "y": 118,
+         "anchor": "middle",
+         "name": "the cylinder part"
+        },
+        {
+         "id": "V",
+         "x": 160,
+         "y": 22,
+         "anchor": "middle",
+         "name": "above the capsule"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i> + (4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i> + (4/3)π<i class=\"ink-2\">r</i>³",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= π(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">12</span>) + (4/3)π(<span class=\"ink-2\">3</span>³)",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">452.39 mm³</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (3)(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">12</span>) + (4/3)(3)(<span class=\"ink-2\">3</span>³)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 432, a little under 452.39 ✓"
+   }
+  ]
+ }
+], { layout:'work', reference:"<div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Sphere (a ball)</div><div class=\"rc-s\" style=\"font-size:.9rem\">V = (4/3)πr³</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Half a ball</div><div class=\"rc-s\" style=\"font-size:.9rem\">V = (1/2)(4/3)πr³</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Cylinder · Prism</div><div class=\"rc-s\" style=\"font-size:.78rem\">V = πr²h &nbsp;·&nbsp; V = Bh = lwh</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Cone · Pyramid</div><div class=\"rc-s\" style=\"font-size:.78rem\">V = (1/3)πr²h &nbsp;·&nbsp; V = (1/3)Bh</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Composite</div><div class=\"rc-s\" style=\"font-size:.78rem\">built on: add the parts<br>cut out: take the part away</div></div><div class=\"ref-cell\"><div class=\"rc-t\">All the way across</div><div class=\"rc-s\" style=\"font-size:.78rem\">d = 2r, so d/2 = r<br>two heights? h₁, h₂</div></div></div><div class=\"ref-note\">Cube the radius, not the width. The Plan: 1 read and sketch · 2 write the formula (for a composite, one formula for the whole solid) · 3 name the unknown · 4 facts as math · 5 find what is missing (r) · 6 reiterate, substitute, answer: the whole line in the calculator once, with the π key. Textbook: 11.6 Volumes of spheres.</div>" });
+</script>
+</body>
+</html>

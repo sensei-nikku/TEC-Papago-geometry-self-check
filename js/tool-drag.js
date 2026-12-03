@@ -6,7 +6,7 @@
    says why it fits, a wrong card says what it is and why it does not.
 
    MODEL — pick the model that fits, put it in its line of the work.
-   step = { tool:'model', slot:'model', label, ask, dropText,
+   step = { tool:'model', slot:'model', label, ask, dropText, noun?,
             cards:[ {t:'S = Ph + 2B', why:'…'}, … ],
             ch: djb2(right card's t) }
    The work has a line { slot:'model', at:[thisStep], … } that is a
@@ -49,7 +49,7 @@
     render: function(step, st, ref){
       var h='';
       if(step.ask) h+='<div class="step-text">'+ref.esc(step.ask)+'</div>';
-      h+=howTo('a model')+'<div class="dd-tray">';
+      h+=howTo(step.noun||'a model')+'<div class="dd-tray">';      // noun: 'a move', 'a rule' (default 'a model')
       for(var i=0;i<st.order.length;i++) h+=cardBtn(ref, step, st, st.order[i]);
       return h+'</div>';
     },

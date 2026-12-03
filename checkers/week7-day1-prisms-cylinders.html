@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 7, Day 1 — Volume of Prisms and Cylinders Checker</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-left"><a class="hdr-back" href="../index.html">&larr; All Checkers</a><h1>Volume of Prisms and Cylinders</h1><div class="sub">Week 7 · Day 1 — Learning Lab</div></div>
+  <div class="hdr-dots" id="hdrDots"></div>
+</header>
+<main class="main wide" id="main"><noscript><p>This checker needs JavaScript. Work the Learning Lab on paper and check with your teacher.</p></noscript></main>
+
+<script src="../js/checker-kit.js"></script>
+<script src="../js/tool-drag.js"></script>
+<script>
+/* Week 7 Day 1 Learning Lab (Volume of Prisms and Cylinders). Work shell: suggested work on parchment on the
+   left fills in as each step is checked; the question is on the right; the f button opens the Formula Box.
+   Label the sketch, drag in the model, find B or r, solve for h with letters (change sides, flip), then
+   substitute and answer. A miss opens the Plan one move at a time. Nearest hundredth (tol 0.01).
+   Choice and drag answers are djb2 hashes. */
+K.run([
+ {
+  "id": "t1",
+  "num": "T-1",
+  "prompt": "Find the volume of a box 7 cm long, 5 cm wide and 4 cm tall.",
+  "given": [
+   {
+    "v": "7 cm by 5 cm",
+    "k": "the base"
+   },
+   {
+    "v": "4 cm",
+    "k": "tall: the height h"
+   }
+  ],
+  "want": "V, the volume, in cm³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "l = 7 cm",
+      "why": "7 cm is the long side of the base: the front edge.",
+      "ink": 2,
+      "k": "l"
+     },
+     {
+      "t": "w = 7 cm",
+      "why": "7 cm is the long side of the base: the front edge.",
+      "ink": 3,
+      "k": "w"
+     },
+     {
+      "t": "w = 5 cm",
+      "why": "5 cm is the short side of the base: the edge going back.",
+      "ink": 3,
+      "k": "w"
+     },
+     {
+      "t": "l = 5 cm",
+      "why": "5 cm is the short side of the base: the edge going back.",
+      "ink": 2,
+      "k": "l"
+     },
+     {
+      "t": "h = 4 cm",
+      "why": "h is the edge that goes up: 4 cm.",
+      "ink": 6
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole box, so it goes beside the box.",
+      "ink": 1
+     },
+     {
+      "t": "h = 7 cm",
+      "why": "7 cm runs along the base. The height goes up: h = 4 cm.",
+      "ink": 6
+     }
+    ],
+    "zones": [
+     {
+      "id": "front",
+      "accept": [
+       1466772917,
+       2118210400
+      ]
+     },
+     {
+      "id": "back",
+      "accept": [
+       2118138526,
+       1466701043
+      ]
+     },
+     {
+      "id": "h",
+      "accept": 2791585038
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ],
+    "unique": [
+     [
+      "front",
+      "back"
+     ]
+    ],
+    "uniqueWhy": "{k} is already on the other side of the base. Each letter names one side: use the other letter here."
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = Bh",
+      "why": "A prism is a stack of slices, each the shape of the base: the base area B times the height h."
+     },
+     {
+      "t": "V = (1/3)Bh",
+      "why": "The 1/3 is for a pyramid, which comes to a point. A box keeps its full base all the way up."
+     },
+     {
+      "t": "S = Ph + 2B",
+      "why": "S covers the box, in square units. This problem fills it: V, in cubic units."
+     },
+     {
+      "t": "V = πr²h",
+      "why": "That fills a cylinder. A box has no π and no r."
+     }
+    ],
+    "ch": 3537878818
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5: Find B, the area of the base. B = ? (in cm²)",
+    "answer": 35,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 12,
+      "tol": 0.006,
+      "msg": "B is an area: multiply, l · w."
+     },
+     {
+      "near": 24,
+      "tol": 0.006,
+      "msg": "That is the distance around. B is the area: l · w."
+     }
+    ],
+    "nudges": [
+     "B is the area of the base: B = lw."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (in cm³)",
+    "answer": 140,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 39,
+      "tol": 0.006,
+      "msg": "V = Bh means B times h."
+     },
+     {
+      "near": 46.666666666666664,
+      "tol": 0.006,
+      "msg": "No 1/3: a box keeps its full base all the way up."
+     },
+     {
+      "near": 166,
+      "tol": 0.006,
+      "msg": "That covers the box (surface area). V fills it: Bh."
+     },
+     {
+      "near": 16,
+      "tol": 0.006,
+      "msg": "Volume multiplies: B (which is l · w) times h."
+     }
+    ],
+    "nudges": [
+     "Type the whole line into the calculator in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = 35 · 4",
+       "V = 35 + 4",
+       "V = (1/3)(35)(4)",
+       "V = (7 + 5)(4)"
+      ],
+      "ch": 2257246187,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (in cm³)",
+      "answer": 140,
+      "tol": 0.005,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 39,
+        "tol": 0.006,
+        "msg": "V = Bh means B times h."
+       },
+       {
+        "near": 46.666666666666664,
+        "tol": 0.006,
+        "msg": "No 1/3: a box keeps its full base all the way up."
+       },
+       {
+        "near": 166,
+        "tol": 0.006,
+        "msg": "That covers the box (surface area). V fills it: Bh."
+       },
+       {
+        "near": 16,
+        "tol": 0.006,
+        "msg": "Volume multiplies: B (which is l · w) times h."
+       }
+      ],
+      "nudges": [
+       "Type the whole line into the calculator in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        330,
+        150
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 150\" width=\"330\" height=\"150\" role=\"img\" aria-label=\"Sketch: a box\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M60 45 H180 V115 H60 Z\"/><path d=\"M60 45 L100 18 H220 L180 45\"/><path d=\"M180 115 L220 88 V18\"/><path d=\"M60 115 L100 88 H220 M100 88 V18\" stroke-dasharray=\"4 5\" opacity=\".45\"/></g></svg>",
+       "zones": [
+        {
+         "id": "front",
+         "x": 120,
+         "y": 133,
+         "anchor": "middle",
+         "name": "the front edge of the base"
+        },
+        {
+         "id": "back",
+         "x": 204,
+         "y": 112,
+         "anchor": "start",
+         "name": "the edge going back"
+        },
+        {
+         "id": "h",
+         "x": 54,
+         "y": 80,
+         "anchor": "end",
+         "name": "the edge going up"
+        },
+        {
+         "id": "V",
+         "x": 236,
+         "y": 55,
+         "anchor": "start",
+         "name": "beside the box"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "<i class=\"ink-4\">B</i>",
+      "r": "= <i class=\"ink-2\">l</i><i class=\"ink-3\">w</i>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-2\">7</span> · <span class=\"ink-3\">5</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-4\">35</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-4\">35</span> · <span class=\"ink-6\">4</span>",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\"><span class=\"ink-1\">140 cm³</span></span>",
+      "at": [
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "workVariants": {
+   "swap": [
+    {
+     "lines": [
+      {
+       "tag": "1, 3, 4",
+       "fig": {
+        "vb": [
+         330,
+         150
+        ],
+        "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 150\" width=\"330\" height=\"150\" role=\"img\" aria-label=\"Sketch: a box\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M60 45 H180 V115 H60 Z\"/><path d=\"M60 45 L100 18 H220 L180 45\"/><path d=\"M180 115 L220 88 V18\"/><path d=\"M60 115 L100 88 H220 M100 88 V18\" stroke-dasharray=\"4 5\" opacity=\".45\"/></g></svg>",
+        "zones": [
+         {
+          "id": "front",
+          "x": 120,
+          "y": 133,
+          "anchor": "middle",
+          "name": "the front edge of the base"
+         },
+         {
+          "id": "back",
+          "x": 204,
+          "y": 112,
+          "anchor": "start",
+          "name": "the edge going back"
+         },
+         {
+          "id": "h",
+          "x": 54,
+          "y": 80,
+          "anchor": "end",
+          "name": "the edge going up"
+         },
+         {
+          "id": "V",
+          "x": 236,
+          "y": 55,
+          "anchor": "start",
+          "name": "beside the box"
+         }
+        ]
+       },
+       "slot": "sketch"
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "tag": "2",
+       "slot": "model",
+       "l": "<i class=\"ink-1\">V</i>",
+       "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+       "at": [
+        1
+       ]
+      },
+      {
+       "tag": "5",
+       "l": "<i class=\"ink-4\">B</i>",
+       "r": "= <i class=\"ink-2\">l</i><i class=\"ink-3\">w</i>",
+       "at": [
+        2
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-2\">5</span> · <span class=\"ink-3\">7</span>",
+       "at": [
+        2
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-4\">35</span>",
+       "at": [
+        2
+       ]
+      },
+      {
+       "tag": "6",
+       "l": "<i class=\"ink-1\">V</i>",
+       "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+       "at": [
+        3,
+        0
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-4\">35</span> · <span class=\"ink-6\">4</span>",
+       "at": [
+        3,
+        0
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"wk-box\"><span class=\"ink-1\">140 cm³</span></span>",
+       "at": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "variantBy": {
+   "step": 0,
+   "zone": "front",
+   "key": {
+    "w": "swap"
+   }
+  },
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "Stack the slices:"
+   },
+   {
+    "h": "4 layers of 35 cm² make 140 cm³ ✓"
+   }
+  ]
+ },
+ {
+  "id": "t2",
+  "num": "T-2",
+  "prompt": "A cylinder has a radius of 4 in and a height of 10 in. Find its volume, to the nearest hundredth.",
+  "given": [
+   {
+    "v": "4 in",
+    "k": "the radius r"
+   },
+   {
+    "v": "10 in",
+    "k": "the height h"
+   }
+  ],
+  "want": "V, the volume, in in³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "r = 4 in",
+      "why": "r is the radius: from the center to the edge.",
+      "ink": 2
+     },
+     {
+      "t": "d = 4 in",
+      "why": "4 in is the radius, center to edge. d goes all the way across: d = 2r.",
+      "ink": 3
+     },
+     {
+      "t": "h = 10 in",
+      "why": "h is the side that goes up: 10 in.",
+      "ink": 6
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole cylinder, so it goes beside it.",
+      "ink": 1
+     }
+    ],
+    "zones": [
+     {
+      "id": "r",
+      "accept": 3774252703
+     },
+     {
+      "id": "h",
+      "accept": 1924937282
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = πr²h",
+      "why": "A cylinder is a stack of circles: the base area πr² times the height h. It is V = Bh with a circle for B."
+     },
+     {
+      "t": "V = (1/3)πr²h",
+      "why": "The 1/3 is for a cone, which comes to a point. A cylinder keeps its full circle all the way up."
+     },
+     {
+      "t": "V = 2πrh",
+      "why": "2πrh is the label around the side: an area, in square units. V fills, in cubic units."
+     },
+     {
+      "t": "V = πd²h",
+      "why": "The formula uses r, the radius: center to edge. d all the way across is twice as long."
+     }
+    ],
+    "ch": 196512836
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in in³)",
+    "answer": 502.6548245743669,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 502.40000000000003,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 125.66370614359172,
+      "tol": 0.006,
+      "msg": "Power first: r² is r · r."
+     },
+     {
+      "near": 167.55160819145564,
+      "tol": 0.006,
+      "msg": "No 1/3: a cylinder keeps its full circle all the way up."
+     },
+     {
+      "near": 251.32741228718345,
+      "tol": 0.006,
+      "msg": "2πrh is the label around the side (an area). V = πr²h."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = π(4²)(10)",
+       "V = π(4)(10)",
+       "V = (1/3)π(4²)(10)",
+       "V = 2π(4)(10)"
+      ],
+      "ch": 2142623713,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in in³)",
+      "answer": 502.6548245743669,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 502.40000000000003,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 125.66370614359172,
+        "tol": 0.006,
+        "msg": "Power first: r² is r · r."
+       },
+       {
+        "near": 167.55160819145564,
+        "tol": 0.006,
+        "msg": "No 1/3: a cylinder keeps its full circle all the way up."
+       },
+       {
+        "near": 251.32741228718345,
+        "tol": 0.006,
+        "msg": "2πrh is the label around the side (an area). V = πr²h."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        330,
+        140
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 140\" width=\"330\" height=\"140\" role=\"img\" aria-label=\"Sketch: a cylinder\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"40\" rx=\"48\" ry=\"11\"/><path d=\"M52 40 V118 M148 40 V118\"/><path d=\"M52 118 A48 11 0 0 0 148 118\"/><path d=\"M52 118 A48 11 0 0 1 148 118\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M100 40 H148\"/></g><circle cx=\"100\" cy=\"40\" r=\"2.3\" fill=\"currentColor\"/></svg>",
+       "zones": [
+        {
+         "id": "r",
+         "x": 124,
+         "y": 19,
+         "anchor": "middle",
+         "name": "the radius"
+        },
+        {
+         "id": "h",
+         "x": 158,
+         "y": 81,
+         "anchor": "start",
+         "name": "the side going up"
+        },
+        {
+         "id": "V",
+         "x": 222,
+         "y": 81,
+         "anchor": "start",
+         "name": "beside the cylinder"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= π(<span class=\"ink-2\">4</span>²)(<span class=\"ink-6\">10</span>)",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">502.65 in³</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (3)(<span class=\"ink-2\">4</span>²)(<span class=\"ink-6\">10</span>)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 480, a little under 502.65 ✓"
+   }
+  ]
+ },
+ {
+  "id": "t3",
+  "num": "T-3",
+  "prompt": "A can is 8 cm across and 11 cm tall. Find its volume, to the nearest hundredth.",
+  "given": [
+   {
+    "v": "8 cm across",
+    "k": "all the way across the top"
+   },
+   {
+    "v": "11 cm",
+    "k": "tall: the height h"
+   }
+  ],
+  "want": "V, the volume, in cm³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "d = 8 cm",
+      "why": "8 cm goes all the way across the top: that is d.",
+      "ink": 3
+     },
+     {
+      "t": "r = 8 cm",
+      "why": "8 cm goes all the way across: that is d. r is half of it.",
+      "ink": 2
+     },
+     {
+      "t": "h = 11 cm",
+      "why": "h is the side that goes up: 11 cm.",
+      "ink": 6
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole cylinder, so it goes beside it.",
+      "ink": 1
+     }
+    ],
+    "zones": [
+     {
+      "id": "d",
+      "accept": 4116648718
+     },
+     {
+      "id": "h",
+      "accept": 1924973020
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = πr²h",
+      "why": "A cylinder is a stack of circles: the base area πr² times the height h. It is V = Bh with a circle for B."
+     },
+     {
+      "t": "V = (1/3)πr²h",
+      "why": "The 1/3 is for a cone, which comes to a point. A cylinder keeps its full circle all the way up."
+     },
+     {
+      "t": "V = 2πrh",
+      "why": "2πrh is the label around the side: an area, in square units. V fills, in cubic units."
+     },
+     {
+      "t": "V = πd²h",
+      "why": "The formula uses r, the radius: center to edge. d all the way across is twice as long."
+     }
+    ],
+    "ch": 196512836
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5: Find r. r = ? (in cm)",
+    "answer": 4,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 8,
+      "tol": 0.006,
+      "msg": "8 cm is d, all the way across. d = 2r, so r = d/2."
+     },
+     {
+      "near": 16,
+      "tol": 0.006,
+      "msg": "d = 2r: change sides, flip. 2 flips to 1/2."
+     }
+    ],
+    "nudges": [
+     "Write d = 2r, then solve it for r."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in cm³)",
+    "answer": 552.9203070318035,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 552.64,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 138.23007675795088,
+      "tol": 0.006,
+      "msg": "Power first: r² is r · r."
+     },
+     {
+      "near": 184.3067690106012,
+      "tol": 0.006,
+      "msg": "No 1/3: a cylinder keeps its full circle all the way up."
+     },
+     {
+      "near": 276.46015351590177,
+      "tol": 0.006,
+      "msg": "2πrh is the label around the side (an area). V = πr²h."
+     },
+     {
+      "near": 2211.681228127214,
+      "tol": 0.006,
+      "msg": "8 cm is d, all the way across. Use r = d/2."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = π(4²)(11)",
+       "V = π(4)(11)",
+       "V = (1/3)π(4²)(11)",
+       "V = 2π(4)(11)"
+      ],
+      "ch": 2142623746,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in cm³)",
+      "answer": 552.9203070318035,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 552.64,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 138.23007675795088,
+        "tol": 0.006,
+        "msg": "Power first: r² is r · r."
+       },
+       {
+        "near": 184.3067690106012,
+        "tol": 0.006,
+        "msg": "No 1/3: a cylinder keeps its full circle all the way up."
+       },
+       {
+        "near": 276.46015351590177,
+        "tol": 0.006,
+        "msg": "2πrh is the label around the side (an area). V = πr²h."
+       },
+       {
+        "near": 2211.681228127214,
+        "tol": 0.006,
+        "msg": "8 cm is d, all the way across. Use r = d/2."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        330,
+        140
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 140\" width=\"330\" height=\"140\" role=\"img\" aria-label=\"Sketch: a cylinder\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"40\" rx=\"48\" ry=\"11\"/><path d=\"M52 40 V118 M148 40 V118\"/><path d=\"M52 118 A48 11 0 0 0 148 118\"/><path d=\"M52 118 A48 11 0 0 1 148 118\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M52 40 H148\"/></g></svg>",
+       "zones": [
+        {
+         "id": "d",
+         "x": 100,
+         "y": 19,
+         "anchor": "middle",
+         "name": "across the top"
+        },
+        {
+         "id": "h",
+         "x": 158,
+         "y": 81,
+         "anchor": "start",
+         "name": "the side going up"
+        },
+        {
+         "id": "V",
+         "x": 222,
+         "y": 81,
+         "anchor": "start",
+         "name": "beside the cylinder"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "<i class=\"ink-3\">d</i>",
+      "r": "= 2<i class=\"ink-2\">r</i>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "<span class=\"fr\"><span><i class=\"ink-3\">d</i></span><span>2</span></span>",
+      "r": "= <i class=\"ink-2\">r</i>",
+      "note": "change sides, flip",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "<i class=\"ink-2\">r</i>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-3\">8</span></span><span>2</span></span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-2\">4</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= π(<span class=\"ink-2\">4</span>²)(<span class=\"ink-6\">11</span>)",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">552.92 cm³</span></span>",
+      "at": [
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (3)(<span class=\"ink-2\">4</span>²)(<span class=\"ink-6\">11</span>)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 528, a little under 552.92 ✓"
+   }
+  ]
+ },
+ {
+  "id": "t4",
+  "num": "T-4",
+  "prompt": "A box holds 360 cm³. Its base is 9 cm by 5 cm. How tall is it?",
+  "given": [
+   {
+    "v": "360 cm³",
+    "k": "what it holds: V"
+   },
+   {
+    "v": "9 cm by 5 cm",
+    "k": "the base"
+   }
+  ],
+  "want": "h, the height, in cm",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "l = 9 cm",
+      "why": "9 cm is the long side of the base: the front edge.",
+      "ink": 2,
+      "k": "l"
+     },
+     {
+      "t": "w = 9 cm",
+      "why": "9 cm is the long side of the base: the front edge.",
+      "ink": 3,
+      "k": "w"
+     },
+     {
+      "t": "w = 5 cm",
+      "why": "5 cm is the short side of the base: the edge going back.",
+      "ink": 3,
+      "k": "w"
+     },
+     {
+      "t": "l = 5 cm",
+      "why": "5 cm is the short side of the base: the edge going back.",
+      "ink": 2,
+      "k": "l"
+     },
+     {
+      "t": "h = ?",
+      "why": "h is what you are looking for: mark the edge that goes up with h = ?.",
+      "ink": 6
+     },
+     {
+      "t": "V = 360 cm³",
+      "why": "V fills the whole box, so it goes beside the box. Cubic units mean it fills.",
+      "ink": 1
+     },
+     {
+      "t": "S = 360 cm²",
+      "why": "S is a covering, in square units. The box holds 360 cm³: that is V."
+     }
+    ],
+    "zones": [
+     {
+      "id": "front",
+      "accept": [
+       1466844791,
+       2118282274
+      ]
+     },
+     {
+      "id": "back",
+      "accept": [
+       2118138526,
+       1466701043
+      ]
+     },
+     {
+      "id": "h",
+      "accept": 258705545
+     },
+     {
+      "id": "V",
+      "accept": 1527438804
+     }
+    ],
+    "unique": [
+     [
+      "front",
+      "back"
+     ]
+    ],
+    "uniqueWhy": "{k} is already on the other side of the base. Each letter names one side: use the other letter here."
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = Bh",
+      "why": "A prism is a stack of slices, each the shape of the base: the base area B times the height h."
+     },
+     {
+      "t": "V = (1/3)Bh",
+      "why": "The 1/3 is for a pyramid, which comes to a point. A box keeps its full base all the way up."
+     },
+     {
+      "t": "S = Ph + 2B",
+      "why": "S covers the box, in square units. This problem fills it: V, in cubic units."
+     },
+     {
+      "t": "V = πr²h",
+      "why": "That fills a cylinder. A box has no π and no r."
+     }
+    ],
+    "ch": 3537878818
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5a: Find B, the area of the base. B = ? (in cm²)",
+    "answer": 45,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 14,
+      "tol": 0.006,
+      "msg": "B is an area: multiply, l · w."
+     },
+     {
+      "near": 28,
+      "tol": 0.006,
+      "msg": "That is the distance around. B is the area: l · w."
+     }
+    ],
+    "nudges": [
+     "B is the area of the base: B = lw."
+    ]
+   },
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Plan 5b: Solve for h with letters",
+    "ask": "Before any numbers: h = …",
+    "options": [
+     "h = V/B",
+     "h = V · B",
+     "h = B/V",
+     "h = V − B"
+    ],
+    "ch": 2557490929,
+    "shuffle": true,
+    "nudges": [
+     "Start from V = Bh. Change sides, flip: what multiplies h moves to the other side as its flip."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 5b: Read it",
+      "ask": "In V = Bh, what is done to h?",
+      "options": [
+       "h is multiplied by B",
+       "B is added to h",
+       "V is multiplied by h"
+      ],
+      "ch": 3898555775,
+      "shuffle": true,
+      "nudges": [
+       "Bh means B times h."
+      ]
+     },
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 5b: Change sides, flip",
+      "ask": "Move B to the other side. h = …",
+      "options": [
+       "h = V/B",
+       "h = V · B",
+       "h = B/V",
+       "h = V − B"
+      ],
+      "ch": 2557490929,
+      "shuffle": true,
+      "nudges": [
+       "Change sides, flip: what multiplies h moves to the other side as its flip. B flips to 1/B, so V is multiplied by 1/B."
+      ]
+     }
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. h = ? (in cm)",
+    "answer": 8,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 315,
+      "tol": 0.006,
+      "msg": "B multiplies h. Change sides, change signs is for + and −. Here: change sides, flip."
+     },
+     {
+      "near": 0.125,
+      "tol": 0.006,
+      "msg": "Flip B, not V: h = V/B, with V on top."
+     },
+     {
+      "near": 25.714285714285715,
+      "tol": 0.006,
+      "msg": "B is an area: l · w, not l + w."
+     },
+     {
+      "near": 24,
+      "tol": 0.006,
+      "msg": "No 1/3: a box is not a pyramid."
+     }
+    ],
+    "nudges": [
+     "Type the whole line into the calculator in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "h = 360/45",
+       "h = 45/360",
+       "h = 360 · 45",
+       "h = 360 − 45"
+      ],
+      "ch": 3479284443,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. h = ? (in cm)",
+      "answer": 8,
+      "tol": 0.005,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 315,
+        "tol": 0.006,
+        "msg": "B multiplies h. Change sides, change signs is for + and −. Here: change sides, flip."
+       },
+       {
+        "near": 0.125,
+        "tol": 0.006,
+        "msg": "Flip B, not V: h = V/B, with V on top."
+       },
+       {
+        "near": 25.714285714285715,
+        "tol": 0.006,
+        "msg": "B is an area: l · w, not l + w."
+       },
+       {
+        "near": 24,
+        "tol": 0.006,
+        "msg": "No 1/3: a box is not a pyramid."
+       }
+      ],
+      "nudges": [
+       "Type the whole line into the calculator in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        330,
+        150
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 150\" width=\"330\" height=\"150\" role=\"img\" aria-label=\"Sketch: a box\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M60 45 H180 V115 H60 Z\"/><path d=\"M60 45 L100 18 H220 L180 45\"/><path d=\"M180 115 L220 88 V18\"/><path d=\"M60 115 L100 88 H220 M100 88 V18\" stroke-dasharray=\"4 5\" opacity=\".45\"/></g></svg>",
+       "zones": [
+        {
+         "id": "front",
+         "x": 120,
+         "y": 133,
+         "anchor": "middle",
+         "name": "the front edge of the base"
+        },
+        {
+         "id": "back",
+         "x": 204,
+         "y": 112,
+         "anchor": "start",
+         "name": "the edge going back"
+        },
+        {
+         "id": "h",
+         "x": 54,
+         "y": 80,
+         "anchor": "end",
+         "name": "the edge going up"
+        },
+        {
+         "id": "V",
+         "x": 236,
+         "y": 55,
+         "anchor": "start",
+         "name": "beside the box"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5a",
+      "l": "<i class=\"ink-4\">B</i>",
+      "r": "= <i class=\"ink-2\">l</i><i class=\"ink-3\">w</i>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-2\">9</span> · <span class=\"ink-3\">5</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-4\">45</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "5b",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "<span class=\"fr\"><span><i class=\"ink-1\">V</i></span><span><i class=\"ink-4\">B</i></span></span>",
+      "r": "= <i class=\"ink-6\">h</i>",
+      "note": "change sides, flip",
+      "at": [
+       3
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-6\">h</i>",
+      "r": "= <span class=\"fr\"><span><i class=\"ink-1\">V</i></span><span><i class=\"ink-4\">B</i></span></span>",
+      "at": [
+       4,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-1\">360</span></span><span><span class=\"ink-4\">45</span></span></span>",
+      "at": [
+       4,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\"><span class=\"ink-6\">8 cm</span></span>",
+      "at": [
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "workVariants": {
+   "swap": [
+    {
+     "lines": [
+      {
+       "tag": "1, 3, 4",
+       "fig": {
+        "vb": [
+         330,
+         150
+        ],
+        "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 150\" width=\"330\" height=\"150\" role=\"img\" aria-label=\"Sketch: a box\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M60 45 H180 V115 H60 Z\"/><path d=\"M60 45 L100 18 H220 L180 45\"/><path d=\"M180 115 L220 88 V18\"/><path d=\"M60 115 L100 88 H220 M100 88 V18\" stroke-dasharray=\"4 5\" opacity=\".45\"/></g></svg>",
+        "zones": [
+         {
+          "id": "front",
+          "x": 120,
+          "y": 133,
+          "anchor": "middle",
+          "name": "the front edge of the base"
+         },
+         {
+          "id": "back",
+          "x": 204,
+          "y": 112,
+          "anchor": "start",
+          "name": "the edge going back"
+         },
+         {
+          "id": "h",
+          "x": 54,
+          "y": 80,
+          "anchor": "end",
+          "name": "the edge going up"
+         },
+         {
+          "id": "V",
+          "x": 236,
+          "y": 55,
+          "anchor": "start",
+          "name": "beside the box"
+         }
+        ]
+       },
+       "slot": "sketch"
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "tag": "2",
+       "slot": "model",
+       "l": "<i class=\"ink-1\">V</i>",
+       "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+       "at": [
+        1
+       ]
+      },
+      {
+       "tag": "5a",
+       "l": "<i class=\"ink-4\">B</i>",
+       "r": "= <i class=\"ink-2\">l</i><i class=\"ink-3\">w</i>",
+       "at": [
+        2
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-2\">5</span> · <span class=\"ink-3\">9</span>",
+       "at": [
+        2
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-4\">45</span>",
+       "at": [
+        2
+       ]
+      },
+      {
+       "tag": "5b",
+       "l": "<i class=\"ink-1\">V</i>",
+       "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+       "at": [
+        3,
+        0
+       ]
+      },
+      {
+       "l": "<span class=\"fr\"><span><i class=\"ink-1\">V</i></span><span><i class=\"ink-4\">B</i></span></span>",
+       "r": "= <i class=\"ink-6\">h</i>",
+       "note": "change sides, flip",
+       "at": [
+        3
+       ]
+      },
+      {
+       "tag": "6",
+       "l": "<i class=\"ink-6\">h</i>",
+       "r": "= <span class=\"fr\"><span><i class=\"ink-1\">V</i></span><span><i class=\"ink-4\">B</i></span></span>",
+       "at": [
+        4,
+        0
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"fr\"><span><span class=\"ink-1\">360</span></span><span><span class=\"ink-4\">45</span></span></span>",
+       "at": [
+        4,
+        0
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"wk-box\"><span class=\"ink-6\">8 cm</span></span>",
+       "at": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "variantBy": {
+   "step": 0,
+   "zone": "front",
+   "key": {
+    "w": "swap"
+   }
+  },
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "= <span class=\"ink-4\">45</span> · <span class=\"ink-6\">8</span>"
+   },
+   {
+    "l": "",
+    "r": "= <span class=\"ink-1\">360</span> ✓"
+   }
+  ]
+ },
+ {
+  "id": "a1",
+  "num": "A-1",
+  "prompt": "A slanted (oblique) cylinder has a radius of 5 cm and a straight height of 9 cm. Its slanted side is 12 cm long. Find its volume, to the nearest hundredth.",
+  "given": [
+   {
+    "v": "5 cm",
+    "k": "the radius r"
+   },
+   {
+    "v": "9 cm",
+    "k": "the straight height"
+   },
+   {
+    "v": "12 cm",
+    "k": "the slanted side"
+   }
+  ],
+  "want": "V, the volume, in cm³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "r = 5 cm",
+      "why": "r is the radius: from the center to the edge.",
+      "ink": 2
+     },
+     {
+      "t": "d = 5 cm",
+      "why": "5 cm is the radius, center to edge. d goes all the way across: d = 2r.",
+      "ink": 3
+     },
+     {
+      "t": "h = 9 cm",
+      "why": "h is the straight height: straight up, at a right angle to the base.",
+      "ink": 6
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole cylinder, so it goes beside it.",
+      "ink": 1
+     },
+     {
+      "t": "h = 12 cm",
+      "why": "12 cm runs along the slanted side. Volume uses the straight height (Cavalieri): 9 cm.",
+      "ink": 6
+     }
+    ],
+    "zones": [
+     {
+      "id": "r",
+      "accept": 3774288441
+     },
+     {
+      "id": "h",
+      "accept": 2791764723
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = πr²h",
+      "why": "A cylinder is a stack of circles: the base area πr² times the height h. It is V = Bh with a circle for B."
+     },
+     {
+      "t": "V = (1/3)πr²h",
+      "why": "The 1/3 is for a cone, which comes to a point. A cylinder keeps its full circle all the way up."
+     },
+     {
+      "t": "V = 2πrh",
+      "why": "2πrh is the label around the side: an area, in square units. V fills, in cubic units."
+     },
+     {
+      "t": "V = πd²h",
+      "why": "The formula uses r, the radius: center to edge. d all the way across is twice as long."
+     }
+    ],
+    "ch": 196512836
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in cm³)",
+    "answer": 706.8583470577034,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 706.5,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 141.3716694115407,
+      "tol": 0.006,
+      "msg": "Power first: r² is r · r."
+     },
+     {
+      "near": 235.61944901923448,
+      "tol": 0.006,
+      "msg": "No 1/3: a cylinder keeps its full circle all the way up."
+     },
+     {
+      "near": 282.7433388230814,
+      "tol": 0.006,
+      "msg": "2πrh is the label around the side (an area). V = πr²h."
+     },
+     {
+      "near": 942.4777960769379,
+      "tol": 0.006,
+      "msg": "You used the slanted side. Volume uses the straight height (Cavalieri)."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = π(5²)(9)",
+       "V = π(5)(9)",
+       "V = (1/3)π(5²)(9)",
+       "V = π(5²)(12)"
+      ],
+      "ch": 2186472026,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in cm³)",
+      "answer": 706.8583470577034,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 706.5,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 141.3716694115407,
+        "tol": 0.006,
+        "msg": "Power first: r² is r · r."
+       },
+       {
+        "near": 235.61944901923448,
+        "tol": 0.006,
+        "msg": "No 1/3: a cylinder keeps its full circle all the way up."
+       },
+       {
+        "near": 282.7433388230814,
+        "tol": 0.006,
+        "msg": "2πrh is the label around the side (an area). V = πr²h."
+       },
+       {
+        "near": 942.4777960769379,
+        "tol": 0.006,
+        "msg": "You used the slanted side. Volume uses the straight height (Cavalieri)."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        340,
+        150
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 340 150\" width=\"340\" height=\"150\" role=\"img\" aria-label=\"Sketch: a slanted cylinder\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"><ellipse cx=\"150\" cy=\"32\" rx=\"44\" ry=\"10\"/><path d=\"M106 32 L56 124 M194 32 L144 124\"/><path d=\"M56 124 A44 10 0 0 0 144 124\"/><path d=\"M56 124 A44 10 0 0 1 144 124\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M100 124 H144\"/><path d=\"M194 32 V124\" stroke-dasharray=\"5 4\"/><path d=\"M185 124 V115 H194\" stroke-width=\"1.2\"/><path d=\"M144 124 H194\" stroke-dasharray=\"2 3\" opacity=\".6\"/></g><circle cx=\"100\" cy=\"124\" r=\"2.3\" fill=\"currentColor\"/></svg>",
+       "zones": [
+        {
+         "id": "r",
+         "x": 118,
+         "y": 142,
+         "anchor": "middle",
+         "name": "the radius of the bottom"
+        },
+        {
+         "id": "h",
+         "x": 204,
+         "y": 80,
+         "anchor": "start",
+         "name": "straight up, dashed"
+        },
+        {
+         "id": "V",
+         "x": 262,
+         "y": 30,
+         "anchor": "start",
+         "name": "beside the cylinder"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= π(<span class=\"ink-2\">5</span>²)(<span class=\"ink-6\">9</span>)",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">706.86 cm³</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (3)(<span class=\"ink-2\">5</span>²)(<span class=\"ink-6\">9</span>)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 675, a little under 706.86 ✓"
+   }
+  ]
+ },
+ {
+  "id": "a2",
+  "num": "A-2",
+  "prompt": "A cooler is 50 cm long, 30 cm wide and 30 cm tall inside. How many liters does it hold?",
+  "given": [
+   {
+    "v": "50 cm by 30 cm",
+    "k": "the base"
+   },
+   {
+    "v": "30 cm",
+    "k": "tall: the height h"
+   },
+   {
+    "v": "1 L = 1000 cm³",
+    "k": "liters"
+   }
+  ],
+  "want": "V, in liters",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "l = 50 cm",
+      "why": "50 cm is the long side of the base: the front edge.",
+      "ink": 2,
+      "k": "l"
+     },
+     {
+      "t": "w = 50 cm",
+      "why": "50 cm is the long side of the base: the front edge.",
+      "ink": 3,
+      "k": "w"
+     },
+     {
+      "t": "w = 30 cm",
+      "why": "30 cm is the short side of the base: the edge going back.",
+      "ink": 3,
+      "k": "w"
+     },
+     {
+      "t": "l = 30 cm",
+      "why": "30 cm is the short side of the base: the edge going back.",
+      "ink": 2,
+      "k": "l"
+     },
+     {
+      "t": "h = 30 cm",
+      "why": "h is the edge that goes up: 30 cm.",
+      "ink": 6
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole box, so it goes beside the box.",
+      "ink": 1
+     },
+     {
+      "t": "h = 50 cm",
+      "why": "50 cm runs along the base. The height goes up: h = 30 cm.",
+      "ink": 6
+     }
+    ],
+    "zones": [
+     {
+      "id": "front",
+      "accept": [
+       1156995971,
+       1179596430
+      ]
+     },
+     {
+      "id": "back",
+      "accept": [
+       1177224588,
+       1154624129
+      ]
+     },
+     {
+      "id": "h",
+      "accept": 1927308925
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ],
+    "unique": [
+     [
+      "front",
+      "back"
+     ]
+    ],
+    "uniqueWhy": "{k} is already on the other side of the base. Each letter names one side: use the other letter here."
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = Bh",
+      "why": "A prism is a stack of slices, each the shape of the base: the base area B times the height h."
+     },
+     {
+      "t": "V = (1/3)Bh",
+      "why": "The 1/3 is for a pyramid, which comes to a point. A box keeps its full base all the way up."
+     },
+     {
+      "t": "S = Ph + 2B",
+      "why": "S covers the box, in square units. This problem fills it: V, in cubic units."
+     },
+     {
+      "t": "V = πr²h",
+      "why": "That fills a cylinder. A box has no π and no r."
+     }
+    ],
+    "ch": 3537878818
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5: Find B, the area of the base. B = ? (in cm²)",
+    "answer": 1500,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 80,
+      "tol": 0.006,
+      "msg": "B is an area: multiply, l · w."
+     },
+     {
+      "near": 160,
+      "tol": 0.006,
+      "msg": "That is the distance around. B is the area: l · w."
+     }
+    ],
+    "nudges": [
+     "B is the area of the base: B = lw."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (in cm³)",
+    "answer": 45000,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 1530,
+      "tol": 0.006,
+      "msg": "V = Bh means B times h."
+     },
+     {
+      "near": 15000,
+      "tol": 0.006,
+      "msg": "No 1/3: a box keeps its full base all the way up."
+     },
+     {
+      "near": 7800,
+      "tol": 0.006,
+      "msg": "That covers the box (surface area). V fills it: Bh."
+     },
+     {
+      "near": 110,
+      "tol": 0.006,
+      "msg": "Volume multiplies: B (which is l · w) times h."
+     }
+    ],
+    "nudges": [
+     "Type the whole line into the calculator in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = 1500 · 30",
+       "V = 1500 + 30",
+       "V = (1/3)(1500)(30)",
+       "V = (50 + 30)(30)"
+      ],
+      "ch": 2495296952,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (in cm³)",
+      "answer": 45000,
+      "tol": 0.005,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 1530,
+        "tol": 0.006,
+        "msg": "V = Bh means B times h."
+       },
+       {
+        "near": 15000,
+        "tol": 0.006,
+        "msg": "No 1/3: a box keeps its full base all the way up."
+       },
+       {
+        "near": 7800,
+        "tol": 0.006,
+        "msg": "That covers the box (surface area). V fills it: Bh."
+       },
+       {
+        "near": 110,
+        "tol": 0.006,
+        "msg": "Volume multiplies: B (which is l · w) times h."
+       }
+      ],
+      "nudges": [
+       "Type the whole line into the calculator in one go."
+      ]
+     }
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: In liters. 1 L = 1000 cm³. V = ? L",
+    "answer": 45,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 45000000,
+      "tol": 0.006,
+      "msg": "Liters are bigger than cm³, so there are fewer of them: 45000 · 1/1000."
+     },
+     {
+      "near": 450,
+      "tol": 0.006,
+      "msg": "1 L = 1000 cm³: three places, not two."
+     },
+     {
+      "near": 4.5,
+      "tol": 0.006,
+      "msg": "1 L = 1000 cm³: three places, not four."
+     }
+    ],
+    "nudges": [
+     "1 L = 1000 cm³. How many groups of 1000 are in 45000?"
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        330,
+        150
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 150\" width=\"330\" height=\"150\" role=\"img\" aria-label=\"Sketch: a box\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M60 45 H180 V115 H60 Z\"/><path d=\"M60 45 L100 18 H220 L180 45\"/><path d=\"M180 115 L220 88 V18\"/><path d=\"M60 115 L100 88 H220 M100 88 V18\" stroke-dasharray=\"4 5\" opacity=\".45\"/></g></svg>",
+       "zones": [
+        {
+         "id": "front",
+         "x": 120,
+         "y": 133,
+         "anchor": "middle",
+         "name": "the front edge of the base"
+        },
+        {
+         "id": "back",
+         "x": 204,
+         "y": 112,
+         "anchor": "start",
+         "name": "the edge going back"
+        },
+        {
+         "id": "h",
+         "x": 54,
+         "y": 80,
+         "anchor": "end",
+         "name": "the edge going up"
+        },
+        {
+         "id": "V",
+         "x": 236,
+         "y": 55,
+         "anchor": "start",
+         "name": "beside the box"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "<i class=\"ink-4\">B</i>",
+      "r": "= <i class=\"ink-2\">l</i><i class=\"ink-3\">w</i>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-2\">50</span> · <span class=\"ink-3\">30</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-4\">1500</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-4\">1500</span> · <span class=\"ink-6\">30</span>",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-1\">45000 cm³</span>",
+      "at": [
+       3
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\"><span class=\"ink-1\">45 L</span></span>",
+      "note": "1 L = 1000 cm³",
+      "at": [
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "workVariants": {
+   "swap": [
+    {
+     "lines": [
+      {
+       "tag": "1, 3, 4",
+       "fig": {
+        "vb": [
+         330,
+         150
+        ],
+        "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 150\" width=\"330\" height=\"150\" role=\"img\" aria-label=\"Sketch: a box\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M60 45 H180 V115 H60 Z\"/><path d=\"M60 45 L100 18 H220 L180 45\"/><path d=\"M180 115 L220 88 V18\"/><path d=\"M60 115 L100 88 H220 M100 88 V18\" stroke-dasharray=\"4 5\" opacity=\".45\"/></g></svg>",
+        "zones": [
+         {
+          "id": "front",
+          "x": 120,
+          "y": 133,
+          "anchor": "middle",
+          "name": "the front edge of the base"
+         },
+         {
+          "id": "back",
+          "x": 204,
+          "y": 112,
+          "anchor": "start",
+          "name": "the edge going back"
+         },
+         {
+          "id": "h",
+          "x": 54,
+          "y": 80,
+          "anchor": "end",
+          "name": "the edge going up"
+         },
+         {
+          "id": "V",
+          "x": 236,
+          "y": 55,
+          "anchor": "start",
+          "name": "beside the box"
+         }
+        ]
+       },
+       "slot": "sketch"
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "tag": "2",
+       "slot": "model",
+       "l": "<i class=\"ink-1\">V</i>",
+       "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+       "at": [
+        1
+       ]
+      },
+      {
+       "tag": "5",
+       "l": "<i class=\"ink-4\">B</i>",
+       "r": "= <i class=\"ink-2\">l</i><i class=\"ink-3\">w</i>",
+       "at": [
+        2
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-2\">30</span> · <span class=\"ink-3\">50</span>",
+       "at": [
+        2
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-4\">1500</span>",
+       "at": [
+        2
+       ]
+      },
+      {
+       "tag": "6",
+       "l": "<i class=\"ink-1\">V</i>",
+       "r": "= <i class=\"ink-4\">B</i><i class=\"ink-6\">h</i>",
+       "at": [
+        3,
+        0
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-4\">1500</span> · <span class=\"ink-6\">30</span>",
+       "at": [
+        3,
+        0
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-1\">45000 cm³</span>",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"wk-box\"><span class=\"ink-1\">45 L</span></span>",
+       "note": "1 L = 1000 cm³",
+       "at": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "variantBy": {
+   "step": 0,
+   "zone": "front",
+   "key": {
+    "w": "swap"
+   }
+  },
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "Stack the slices:"
+   },
+   {
+    "h": "30 layers of 1500 cm² make 45000 cm³ ✓"
+   }
+  ]
+ },
+ {
+  "id": "a3",
+  "num": "A-3",
+  "prompt": "A cylinder-shaped vase must hold 2 liters. Its radius is 6 cm. How tall must it be, to the nearest hundredth?",
+  "given": [
+   {
+    "v": "2 L",
+    "k": "what it holds (1 L = 1000 cm³)"
+   },
+   {
+    "v": "6 cm",
+    "k": "the radius r"
+   }
+  ],
+  "want": "h, the height, in cm",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "r = 6 cm",
+      "why": "r is the radius: from the center to the edge.",
+      "ink": 2
+     },
+     {
+      "t": "d = 6 cm",
+      "why": "6 cm is the radius, center to edge. d goes all the way across: d = 2r.",
+      "ink": 3
+     },
+     {
+      "t": "h = ?",
+      "why": "h is what you are looking for: mark the side that goes up with h = ?.",
+      "ink": 6
+     },
+     {
+      "t": "V = 2000 cm³",
+      "why": "The vase holds 2 L, and 1 L = 1000 cm³: V = 2000 cm³. It fills the vase, so it goes beside it.",
+      "ink": 1
+     },
+     {
+      "t": "V = 2 cm³",
+      "why": "2 L is not 2 cm³. 1 L = 1000 cm³, so 2 L = 2000 cm³."
+     }
+    ],
+    "zones": [
+     {
+      "id": "r",
+      "accept": 3774324378
+     },
+     {
+      "id": "h",
+      "accept": 258705545
+     },
+     {
+      "id": "V",
+      "accept": 54783677
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = πr²h",
+      "why": "A cylinder is a stack of circles: the base area πr² times the height h. It is V = Bh with a circle for B."
+     },
+     {
+      "t": "V = (1/3)πr²h",
+      "why": "The 1/3 is for a cone, which comes to a point. A cylinder keeps its full circle all the way up."
+     },
+     {
+      "t": "V = 2πrh",
+      "why": "2πrh is the label around the side: an area, in square units. V fills, in cubic units."
+     },
+     {
+      "t": "V = πd²h",
+      "why": "The formula uses r, the radius: center to edge. d all the way across is twice as long."
+     }
+    ],
+    "ch": 196512836
+   },
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Plan 5: Solve for h with letters",
+    "ask": "Before any numbers: h = …",
+    "options": [
+     "h = V/(πr²)",
+     "h = V · (πr²)",
+     "h = (πr²)/V",
+     "h = V/(πr)"
+    ],
+    "ch": 853422628,
+    "shuffle": true,
+    "nudges": [
+     "Start from V = πr²h. Change sides, flip: what multiplies h moves to the other side as its flip."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 5: Read it",
+      "ask": "In V = πr²h, what is done to h?",
+      "options": [
+       "h is multiplied by πr²",
+       "h is multiplied by π only",
+       "r² is added to h"
+      ],
+      "ch": 2100528033,
+      "shuffle": true,
+      "nudges": [
+       "πr²h means π times r² times h: all of πr² multiplies h."
+      ]
+     },
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 5: Change sides, flip",
+      "ask": "Move πr² to the other side. h = …",
+      "options": [
+       "h = V/(πr²)",
+       "h = V · (πr²)",
+       "h = (πr²)/V",
+       "h = V/(πr)"
+      ],
+      "ch": 853422628,
+      "shuffle": true,
+      "nudges": [
+       "Change sides, flip: what multiplies h moves to the other side as its flip. πr² flips to 1/(πr²), so V is multiplied by 1/(πr²)."
+      ]
+     }
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. h = ? (nearest hundredth, in cm)",
+    "answer": 17.683882565766147,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 106.1032953945969,
+      "tol": 0.006,
+      "msg": "Power first: r² is r · r. All of πr² moves over."
+     },
+     {
+      "near": 53.05164769729845,
+      "tol": 0.006,
+      "msg": "No 1/3: a cylinder is not a cone."
+     },
+     {
+      "near": 4.420970641441537,
+      "tol": 0.006,
+      "msg": "Use r, the radius, not d."
+     },
+     {
+      "near": 0.01768388256576615,
+      "tol": 0.006,
+      "msg": "Change 2 L to 2000 cm³ first: 1 L = 1000 cm³."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "h = 2000/(π(6²))",
+       "h = 2000/(π(6))",
+       "h = 2000 · π(6²)",
+       "h = π(6²)/2000"
+      ],
+      "ch": 2050392069,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. h = ? (nearest hundredth, in cm)",
+      "answer": 17.683882565766147,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 106.1032953945969,
+        "tol": 0.006,
+        "msg": "Power first: r² is r · r. All of πr² moves over."
+       },
+       {
+        "near": 53.05164769729845,
+        "tol": 0.006,
+        "msg": "No 1/3: a cylinder is not a cone."
+       },
+       {
+        "near": 4.420970641441537,
+        "tol": 0.006,
+        "msg": "Use r, the radius, not d."
+       },
+       {
+        "near": 0.01768388256576615,
+        "tol": 0.006,
+        "msg": "Change 2 L to 2000 cm³ first: 1 L = 1000 cm³."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        330,
+        140
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 140\" width=\"330\" height=\"140\" role=\"img\" aria-label=\"Sketch: a cylinder\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"40\" rx=\"48\" ry=\"11\"/><path d=\"M52 40 V118 M148 40 V118\"/><path d=\"M52 118 A48 11 0 0 0 148 118\"/><path d=\"M52 118 A48 11 0 0 1 148 118\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M100 40 H148\"/></g><circle cx=\"100\" cy=\"40\" r=\"2.3\" fill=\"currentColor\"/></svg>",
+       "zones": [
+        {
+         "id": "r",
+         "x": 124,
+         "y": 19,
+         "anchor": "middle",
+         "name": "the radius"
+        },
+        {
+         "id": "h",
+         "x": 158,
+         "y": 81,
+         "anchor": "start",
+         "name": "the side going up"
+        },
+        {
+         "id": "V",
+         "x": 222,
+         "y": 81,
+         "anchor": "start",
+         "name": "beside the cylinder"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "<span class=\"fr\"><span><i class=\"ink-1\">V</i></span><span>π<i class=\"ink-2\">r</i>²</span></span>",
+      "r": "= <i class=\"ink-6\">h</i>",
+      "note": "change sides, flip",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-6\">h</i>",
+      "r": "= <span class=\"fr\"><span><i class=\"ink-1\">V</i></span><span>π<i class=\"ink-2\">r</i>²</span></span>",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-1\">2000</span></span><span>π(<span class=\"ink-2\">6</span>²)</span></span>",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-6\">17.68 cm</span></span>",
+      "at": [
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "= π(<span class=\"ink-2\">6</span>²)(<span class=\"ink-6\">17.68</span>)"
+   },
+   {
+    "l": "",
+    "r": "≈ <span class=\"ink-1\">1999.56</span>, about <span class=\"ink-1\">2000</span> ✓"
+   }
+  ]
+ },
+ {
+  "id": "a4",
+  "num": "A-4",
+  "prompt": "A round pool is 6 m across and 1.2 m deep. How many cubic meters of water does it hold when full, to the nearest hundredth?",
+  "given": [
+   {
+    "v": "6 m across",
+    "k": "all the way across"
+   },
+   {
+    "v": "1.2 m",
+    "k": "deep: the height h"
+   }
+  ],
+  "want": "V, the volume, in m³",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the sketch. Not every label belongs.",
+    "cards": [
+     {
+      "t": "d = 6 m",
+      "why": "6 m goes all the way across the top: that is d.",
+      "ink": 3
+     },
+     {
+      "t": "r = 6 m",
+      "why": "6 m goes all the way across: that is d. r is half of it.",
+      "ink": 2
+     },
+     {
+      "t": "h = 1.2 m",
+      "why": "h is the side that goes up: 1.2 m.",
+      "ink": 6
+     },
+     {
+      "t": "V = ?",
+      "why": "V is what you are looking for. It fills the whole cylinder, so it goes beside it.",
+      "ink": 1
+     }
+    ],
+    "zones": [
+     {
+      "id": "d",
+      "accept": 1686551049
+     },
+     {
+      "id": "h",
+      "accept": 1924882600
+     },
+     {
+      "id": "V",
+      "accept": 237358967
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "Plan 2: The model",
+    "ask": "Which model fills this solid?",
+    "dropText": "Drag the model here",
+    "cards": [
+     {
+      "t": "V = πr²h",
+      "why": "A cylinder is a stack of circles: the base area πr² times the height h. It is V = Bh with a circle for B."
+     },
+     {
+      "t": "V = (1/3)πr²h",
+      "why": "The 1/3 is for a cone, which comes to a point. A cylinder keeps its full circle all the way up."
+     },
+     {
+      "t": "V = 2πrh",
+      "why": "2πrh is the label around the side: an area, in square units. V fills, in cubic units."
+     },
+     {
+      "t": "V = πd²h",
+      "why": "The formula uses r, the radius: center to edge. d all the way across is twice as long."
+     }
+    ],
+    "ch": 196512836
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5: Find r. r = ? (in m)",
+    "answer": 3,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 6,
+      "tol": 0.006,
+      "msg": "6 m is d, all the way across. d = 2r, so r = d/2."
+     },
+     {
+      "near": 12,
+      "tol": 0.006,
+      "msg": "d = 2r: change sides, flip. 2 flips to 1/2."
+     }
+    ],
+    "nudges": [
+     "Write d = 2r, then solve it for r."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Substitute and answer. V = ? (nearest hundredth, in m³)",
+    "answer": 33.929200658769766,
+    "tol": 0.01,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 33.912,
+      "tol": 0.006,
+      "msg": "Use the π key, not 3.14. Type the whole line in one go."
+     },
+     {
+      "near": 11.309733552923255,
+      "tol": 0.006,
+      "msg": "Power first: r² is r · r."
+     },
+     {
+      "near": 22.61946710584651,
+      "tol": 0.006,
+      "msg": "2πrh is the label around the side (an area). V = πr²h."
+     },
+     {
+      "near": 135.71680263507906,
+      "tol": 0.006,
+      "msg": "6 m is d, all the way across. Use r = d/2."
+     }
+    ],
+    "nudges": [
+     "Use the π key, not 3.14. Type the whole line in one go."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "V = π(3²)(1.2)",
+       "V = π(3)(1.2)",
+       "V = (1/3)π(3²)(1.2)",
+       "V = 2π(3)(1.2)"
+      ],
+      "ch": 2318333936,
+      "shuffle": true,
+      "nudges": [
+       "Each number goes where its letter is."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Simplify with the calculator, one go. V = ? (nearest hundredth, in m³)",
+      "answer": 33.929200658769766,
+      "tol": 0.01,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 33.912,
+        "tol": 0.006,
+        "msg": "Use the π key, not 3.14. Type the whole line in one go."
+       },
+       {
+        "near": 11.309733552923255,
+        "tol": 0.006,
+        "msg": "Power first: r² is r · r."
+       },
+       {
+        "near": 22.61946710584651,
+        "tol": 0.006,
+        "msg": "2πrh is the label around the side (an area). V = πr²h."
+       },
+       {
+        "near": 135.71680263507906,
+        "tol": 0.006,
+        "msg": "6 m is d, all the way across. Use r = d/2."
+       }
+      ],
+      "nudges": [
+       "Use the π key, not 3.14. Type the whole line in one go."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        330,
+        140
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 330 140\" width=\"330\" height=\"140\" role=\"img\" aria-label=\"Sketch: a cylinder\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"40\" rx=\"48\" ry=\"11\"/><path d=\"M52 40 V118 M148 40 V118\"/><path d=\"M52 118 A48 11 0 0 0 148 118\"/><path d=\"M52 118 A48 11 0 0 1 148 118\" stroke-dasharray=\"4 5\" opacity=\".45\"/><path d=\"M52 40 H148\"/></g></svg>",
+       "zones": [
+        {
+         "id": "d",
+         "x": 100,
+         "y": 19,
+         "anchor": "middle",
+         "name": "across the top"
+        },
+        {
+         "id": "h",
+         "x": 158,
+         "y": 81,
+         "anchor": "start",
+         "name": "the side going up"
+        },
+        {
+         "id": "V",
+         "x": 222,
+         "y": 81,
+         "anchor": "start",
+         "name": "beside the cylinder"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "<i class=\"ink-3\">d</i>",
+      "r": "= 2<i class=\"ink-2\">r</i>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "<span class=\"fr\"><span><i class=\"ink-3\">d</i></span><span>2</span></span>",
+      "r": "= <i class=\"ink-2\">r</i>",
+      "note": "change sides, flip",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "<i class=\"ink-2\">r</i>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-3\">6</span></span><span>2</span></span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-2\">3</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<i class=\"ink-1\">V</i>",
+      "r": "= π<i class=\"ink-2\">r</i>²<i class=\"ink-6\">h</i>",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= π(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">1.2</span>)",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">33.93 m³</span></span>",
+      "at": [
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<i class=\"ink-1\">V</i>",
+    "r": "≈ (3)(<span class=\"ink-2\">3</span>²)(<span class=\"ink-6\">1.2</span>)",
+    "note": "3 for π"
+   },
+   {
+    "l": "",
+    "r": "= 32.4, a little under 33.93 ✓"
+   }
+  ]
+ }
+], { layout:'work', reference:"<div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Prism</div><div class=\"rc-s\" style=\"font-size:.9rem\">V = Bh</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Cylinder</div><div class=\"rc-s\" style=\"font-size:.9rem\">V = πr²h</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">A box base</div><div class=\"rc-s\" style=\"font-size:.78rem\">B = lw (area)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">All the way across</div><div class=\"rc-s\" style=\"font-size:.78rem\">d = 2r, so d/2 = r</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Cavalieri</div><div class=\"rc-s\" style=\"font-size:.78rem\">slanted? use the straight height</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Liters</div><div class=\"rc-s\" style=\"font-size:.78rem\">1 L = 1000 cm³ &nbsp;·&nbsp; 1 mL = 1 cm³</div></div></div><div class=\"ref-note\">V = Bh counts a stack of slices, each the shape of the base. The moves: + a changes sides as −a (change sides, change signs); × a changes sides as × 1/a (change sides, flip). The Plan: 1 read and sketch · 2 write the formula · 3 name the unknown · 4 facts as math · 5 find what is missing (B, r), then solve for h with letters only · 6 reiterate, substitute, answer: the calculator once, with the π key. Type numbers without commas, like 45000. Textbook: 11.4 Volumes of prisms and cylinders.</div>" });
+</script>
+</body>
+</html>

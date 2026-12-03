@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 1, Day 1 — The Moves Checker</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-left"><a class="hdr-back" href="../index.html">&larr; All Checkers</a><h1>The Moves</h1><div class="sub">Week 1 · Day 1 — Learning Lab</div></div>
+  <div class="hdr-dots" id="hdrDots"></div>
+</header>
+<main class="main wide" id="main"><noscript><p>This checker needs JavaScript. Work the problems on paper and check with your teacher.</p></noscript></main>
+
+<script src="../js/checker-kit.js"></script>
+<script src="../js/tool-drag.js"></script>
+<script>
+/* Week 1 Day 1 Learning Lab (The Moves). Work shell: suggested work on parchment on the left fills in as
+   each step is checked; the question is on the right; the f button opens the Formula Box. Read what is done
+   to x, drag in the line that makes the move (change sides, change signs; change sides, flip), then simplify.
+   Choice and drag answers are djb2 hashes. */
+K.run([
+ {
+  "id": "t1",
+  "num": "T-1",
+  "prompt": "Solve x + 7 = 12. Use one move.",
+  "given": [
+   {
+    "v": "x + 7 = 12",
+    "k": "the equation"
+   }
+  ],
+  "want": "x",
+  "pipeline": [
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Read it",
+    "ask": "In x + 7 = 12, what is done to x?",
+    "options": [
+     "7 is added to x",
+     "x is multiplied by 7",
+     "7 is taken away from x"
+    ],
+    "ch": 3913295173,
+    "shuffle": true,
+    "nudges": [
+     "x + 7 means 7 is added to x."
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "The move",
+    "ask": "Which line makes the move? Drag it onto your paper.",
+    "dropText": "Drag the move here",
+    "noun": "a move",
+    "cards": [
+     {
+      "t": "x = 12 + (−7)",
+      "why": "Change sides, change signs: + 7 on the left moves over as + (−7)."
+     },
+     {
+      "t": "x = 12 + 7",
+      "why": "The 7 changed sides, so its sign changes too: + 7 becomes + (−7)."
+     },
+     {
+      "t": "x = (1/7) · 12",
+      "why": "Flip is for multiplying. Here 7 is added: change sides, change signs."
+     },
+     {
+      "t": "x = 7 + (−12)",
+      "why": "x stays put. The 7 is the number that changes sides."
+     }
+    ],
+    "ch": 2139709378
+   },
+   {
+    "tool": "numeric",
+    "label": "Simplify. x = ?",
+    "answer": 5,
+    "tol": 0.005,
+    "closeBand": 0,
+    "traps": [
+     {
+      "near": 19,
+      "tol": 0.005,
+      "msg": "Change sides, change signs: + 7 moves over as + (−7), not + 7."
+     },
+     {
+      "near": -5,
+      "tol": 0.005,
+      "msg": "12 + (−7): 12 is the bigger number, so the answer is positive."
+     }
+    ],
+    "nudges": [
+     "Do the arithmetic on the side without x. Then check: put your answer back in."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "l": "<i class=\"ink-6\">x</i> + <span class=\"ink-2\">7</span>",
+      "r": "= 12"
+     },
+     {
+      "slot": "model",
+      "l": "<i class=\"ink-6\">x</i>",
+      "r": "= 12 + <span class=\"ink-2\">(−7)</span>",
+      "note": "change sides, change signs",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\"><span class=\"ink-6\">5</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "5 + 7",
+    "r": "= 12 ✓"
+   }
+  ]
+ },
+ {
+  "id": "t2",
+  "num": "T-2",
+  "prompt": "Solve x − 3 = 8. Use one move.",
+  "given": [
+   {
+    "v": "x − 3 = 8",
+    "k": "the equation"
+   }
+  ],
+  "want": "x",
+  "pipeline": [
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Read it",
+    "ask": "In x − 3 = 8, what is done to x?",
+    "options": [
+     "−3 is added to x: x − 3 is x + (−3)",
+     "x is multiplied by −3",
+     "3 is added to x"
+    ],
+    "ch": 3828416671,
+    "shuffle": true,
+    "nudges": [
+     "x − 3 is the same as x + (−3)."
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "The move",
+    "ask": "Which line makes the move? Drag it onto your paper.",
+    "dropText": "Drag the move here",
+    "noun": "a move",
+    "cards": [
+     {
+      "t": "x = 8 + 3",
+      "why": "Change sides, change signs: + (−3) on the left moves over as + 3."
+     },
+     {
+      "t": "x = 8 + (−3)",
+      "why": "The −3 changed sides, so its sign changes too: it becomes + 3."
+     },
+     {
+      "t": "x = (−1/3) · 8",
+      "why": "Flip is for multiplying. Here −3 is added: change sides, change signs."
+     },
+     {
+      "t": "x = 3 + (−8)",
+      "why": "x stays put. The 3 is the number that changes sides."
+     }
+    ],
+    "ch": 3136901360
+   },
+   {
+    "tool": "numeric",
+    "label": "Simplify. x = ?",
+    "answer": 11,
+    "tol": 0.005,
+    "closeBand": 0,
+    "traps": [
+     {
+      "near": 5,
+      "tol": 0.005,
+      "msg": "−3 moves over as + 3: change sides, change signs. x = 8 + 3."
+     },
+     {
+      "near": -11,
+      "tol": 0.005,
+      "msg": "8 + 3: both are positive, so the answer is positive."
+     }
+    ],
+    "nudges": [
+     "Do the arithmetic on the side without x. Then check: put your answer back in."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "l": "<i class=\"ink-6\">x</i> − <span class=\"ink-2\">3</span>",
+      "r": "= 8"
+     },
+     {
+      "slot": "model",
+      "l": "<i class=\"ink-6\">x</i>",
+      "r": "= 8 + <span class=\"ink-2\">3</span>",
+      "note": "change sides, change signs",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\"><span class=\"ink-6\">11</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "11 − 3",
+    "r": "= 8 ✓"
+   }
+  ]
+ },
+ {
+  "id": "t3",
+  "num": "T-3",
+  "prompt": "Solve 4x = 28. Use one move.",
+  "given": [
+   {
+    "v": "4x = 28",
+    "k": "the equation"
+   }
+  ],
+  "want": "x",
+  "pipeline": [
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Read it",
+    "ask": "In 4x = 28, what is done to x?",
+    "options": [
+     "x is multiplied by 4",
+     "4 is added to x",
+     "x is multiplied by 1/4"
+    ],
+    "ch": 2865898369,
+    "shuffle": true,
+    "nudges": [
+     "4x means 4 times x. A number written right next to a letter multiplies it."
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "The move",
+    "ask": "Which line makes the move? Drag it onto your paper.",
+    "dropText": "Drag the move here",
+    "noun": "a move",
+    "cards": [
+     {
+      "t": "x = (1/4) · 28",
+      "why": "Change sides, flip: 4 multiplies x, so it moves over as its flip, 1/4."
+     },
+     {
+      "t": "x = 28 + (−4)",
+      "why": "4x is 4 times x, not x + 4. A multiplier changes sides with change sides, flip."
+     },
+     {
+      "t": "x = 4 · 28",
+      "why": "Changing sides flips it: 4 moves over as 1/4, not 4."
+     },
+     {
+      "t": "x = (−1/4) · 28",
+      "why": "Flip keeps the sign. 4 is positive, so it flips to 1/4."
+     }
+    ],
+    "ch": 1722043008
+   },
+   {
+    "tool": "numeric",
+    "label": "Simplify. x = ?",
+    "answer": 7,
+    "tol": 0.005,
+    "closeBand": 0,
+    "traps": [
+     {
+      "near": 24,
+      "tol": 0.005,
+      "msg": "4 multiplies x: change sides, flip. Not change signs."
+     },
+     {
+      "near": 112,
+      "tol": 0.005,
+      "msg": "Flip the 4 to 1/4: (1/4) · 28."
+     },
+     {
+      "near": -7,
+      "tol": 0.005,
+      "msg": "Flip keeps the sign: 4 flips to 1/4, still positive."
+     }
+    ],
+    "nudges": [
+     "Do the arithmetic on the side without x. Then check: put your answer back in."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "l": "<span class=\"ink-2\">4</span><i class=\"ink-6\">x</i>",
+      "r": "= 28"
+     },
+     {
+      "slot": "model",
+      "l": "<i class=\"ink-6\">x</i>",
+      "r": "= <span class=\"ink-2\"><span class=\"fr\"><span>1</span><span>4</span></span></span> · 28",
+      "note": "change sides, flip",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\"><span class=\"ink-6\">7</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "4(7)",
+    "r": "= 28 ✓"
+   }
+  ]
+ },
+ {
+  "id": "t4",
+  "num": "T-4",
+  "prompt": "Solve x/5 = 6. Use one move.",
+  "given": [
+   {
+    "v": "x/5 = 6",
+    "k": "the equation"
+   }
+  ],
+  "want": "x",
+  "pipeline": [
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Read it",
+    "ask": "In x/5 = 6, what is done to x?",
+    "options": [
+     "x is multiplied by 1/5: x/5 is (1/5)x",
+     "x is multiplied by 5",
+     "5 is added to x"
+    ],
+    "ch": 962282546,
+    "shuffle": true,
+    "nudges": [
+     "x/5 means x over 5: x times 1/5."
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "The move",
+    "ask": "Which line makes the move? Drag it onto your paper.",
+    "dropText": "Drag the move here",
+    "noun": "a move",
+    "cards": [
+     {
+      "t": "x = 5 · 6",
+      "why": "Change sides, flip: 1/5 multiplies x, so it moves over as its flip, 5."
+     },
+     {
+      "t": "x = (1/5) · 6",
+      "why": "x is already multiplied by 1/5. Its flip is 5."
+     },
+     {
+      "t": "x = 6 + (−5)",
+      "why": "x/5 is x times 1/5, not x + 5. Use change sides, flip."
+     },
+     {
+      "t": "x = (−5) · 6",
+      "why": "Flip keeps the sign. 1/5 is positive, so it flips to 5."
+     }
+    ],
+    "ch": 3133496060
+   },
+   {
+    "tool": "numeric",
+    "label": "Simplify. x = ?",
+    "answer": 30,
+    "tol": 0.005,
+    "closeBand": 0,
+    "traps": [
+     {
+      "near": 1.2,
+      "tol": 0.005,
+      "msg": "x is multiplied by 1/5. Its flip is 5: x = 5 · 6."
+     },
+     {
+      "near": 1,
+      "tol": 0.005,
+      "msg": "x/5 is x times 1/5. Use change sides, flip: x = 5 · 6."
+     },
+     {
+      "near": 11,
+      "tol": 0.005,
+      "msg": "x/5 is x times 1/5, not x + 5."
+     }
+    ],
+    "nudges": [
+     "Do the arithmetic on the side without x. Then check: put your answer back in."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "l": "<span class=\"fr\"><span><i class=\"ink-6\">x</i></span><span><span class=\"ink-2\">5</span></span></span>",
+      "r": "= 6"
+     },
+     {
+      "slot": "model",
+      "l": "<i class=\"ink-6\">x</i>",
+      "r": "= <span class=\"ink-2\">5</span> · 6",
+      "note": "change sides, flip",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\"><span class=\"ink-6\">30</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "<span class=\"fr\"><span>30</span><span>5</span></span>",
+    "r": "= 6 ✓"
+   }
+  ]
+ },
+ {
+  "id": "a1",
+  "num": "A-1",
+  "prompt": "Solve x + 9 = 2. Use one move.",
+  "given": [
+   {
+    "v": "x + 9 = 2",
+    "k": "the equation"
+   }
+  ],
+  "want": "x",
+  "pipeline": [
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Read it",
+    "ask": "In x + 9 = 2, what is done to x?",
+    "options": [
+     "9 is added to x",
+     "x is multiplied by 9",
+     "2 is added to x"
+    ],
+    "ch": 802095303,
+    "shuffle": true,
+    "nudges": [
+     "Look at the side with x: x + 9 means 9 is added to x."
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "The move",
+    "ask": "Which line makes the move? Drag it onto your paper.",
+    "dropText": "Drag the move here",
+    "noun": "a move",
+    "cards": [
+     {
+      "t": "x = 2 + (−9)",
+      "why": "Change sides, change signs: + 9 on the left moves over as + (−9)."
+     },
+     {
+      "t": "x = 2 + 9",
+      "why": "The 9 changed sides, so its sign changes too: + 9 becomes + (−9)."
+     },
+     {
+      "t": "x = (1/9) · 2",
+      "why": "Flip is for multiplying. Here 9 is added: change sides, change signs."
+     },
+     {
+      "t": "x = 9 + (−2)",
+      "why": "x stays put. The 9 is the number that changes sides."
+     }
+    ],
+    "ch": 2814040979
+   },
+   {
+    "tool": "numeric",
+    "label": "Simplify. x = ?",
+    "answer": -7,
+    "tol": 0.005,
+    "closeBand": 0,
+    "traps": [
+     {
+      "near": 11,
+      "tol": 0.005,
+      "msg": "+ 9 moves over as + (−9): x = 2 + (−9)."
+     },
+     {
+      "near": 7,
+      "tol": 0.005,
+      "msg": "Check the sign: 2 + (−9) goes past zero, below it."
+     }
+    ],
+    "nudges": [
+     "Do the arithmetic on the side without x. Then check: put your answer back in."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "l": "<i class=\"ink-6\">x</i> + <span class=\"ink-2\">9</span>",
+      "r": "= 2"
+     },
+     {
+      "slot": "model",
+      "l": "<i class=\"ink-6\">x</i>",
+      "r": "= 2 + <span class=\"ink-2\">(−9)</span>",
+      "note": "change sides, change signs",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\"><span class=\"ink-6\">−7</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "(−7) + 9",
+    "r": "= 2 ✓"
+   }
+  ]
+ },
+ {
+  "id": "a2",
+  "num": "A-2",
+  "prompt": "Solve −6 = x − 10. Use one move.",
+  "given": [
+   {
+    "v": "−6 = x − 10",
+    "k": "the equation"
+   }
+  ],
+  "want": "x",
+  "pipeline": [
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Read it",
+    "ask": "In −6 = x − 10, what is done to x?",
+    "options": [
+     "−10 is added to x: x − 10 is x + (−10)",
+     "x is multiplied by −10",
+     "−6 is added to x"
+    ],
+    "ch": 1276282729,
+    "shuffle": true,
+    "nudges": [
+     "Look at the side with x: x − 10 is x + (−10). The −6 is on the other side."
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "The move",
+    "ask": "Which line makes the move? Drag it onto your paper.",
+    "dropText": "Drag the move here",
+    "noun": "a move",
+    "cards": [
+     {
+      "t": "−6 + 10 = x",
+      "why": "Change sides, change signs: + (−10) on the right moves over to the left as + 10."
+     },
+     {
+      "t": "−6 + (−10) = x",
+      "why": "The −10 changed sides, so its sign changes too: it becomes + 10."
+     },
+     {
+      "t": "(−1/10) · (−6) = x",
+      "why": "Flip is for multiplying. Here −10 is added: change sides, change signs."
+     },
+     {
+      "t": "10 + 6 = x",
+      "why": "x stays put on the right, and the −6 stays on the left. Only the 10 changes sides."
+     }
+    ],
+    "ch": 3387175598
+   },
+   {
+    "tool": "numeric",
+    "label": "Simplify. x = ?",
+    "answer": 4,
+    "tol": 0.005,
+    "closeBand": 0,
+    "traps": [
+     {
+      "near": -16,
+      "tol": 0.005,
+      "msg": "−10 moves over as + 10: −6 + 10."
+     },
+     {
+      "near": 16,
+      "tol": 0.005,
+      "msg": "−6 + 10: start at −6 and go up 10."
+     },
+     {
+      "near": -4,
+      "tol": 0.005,
+      "msg": "Check the sign: −6 + 10 ends above zero."
+     }
+    ],
+    "nudges": [
+     "Do the arithmetic on the side without x. Then check: put your answer back in."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "l": "−6",
+      "r": "= <i class=\"ink-6\">x</i> − <span class=\"ink-2\">10</span>"
+     },
+     {
+      "slot": "model",
+      "l": "−6 + <span class=\"ink-2\">10</span>",
+      "r": "= <i class=\"ink-6\">x</i>",
+      "note": "change sides, change signs",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "<span class=\"wk-box\"><span class=\"ink-6\">4</span></span>",
+      "r": "= <i class=\"ink-6\">x</i>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "−6",
+    "r": "= 4 − 10 ✓"
+   }
+  ]
+ },
+ {
+  "id": "a3",
+  "num": "A-3",
+  "prompt": "Solve 3x = −18. Use one move.",
+  "given": [
+   {
+    "v": "3x = −18",
+    "k": "the equation"
+   }
+  ],
+  "want": "x",
+  "pipeline": [
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Read it",
+    "ask": "In 3x = −18, what is done to x?",
+    "options": [
+     "x is multiplied by 3",
+     "3 is added to x",
+     "x is multiplied by −18"
+    ],
+    "ch": 2865898368,
+    "shuffle": true,
+    "nudges": [
+     "3x means 3 times x."
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "The move",
+    "ask": "Which line makes the move? Drag it onto your paper.",
+    "dropText": "Drag the move here",
+    "noun": "a move",
+    "cards": [
+     {
+      "t": "x = (1/3) · (−18)",
+      "why": "Change sides, flip: 3 multiplies x, so it moves over as its flip, 1/3."
+     },
+     {
+      "t": "x = −18 + (−3)",
+      "why": "3x is 3 times x, not x + 3. A multiplier changes sides with change sides, flip."
+     },
+     {
+      "t": "x = 3 · (−18)",
+      "why": "Changing sides flips it: 3 moves over as 1/3, not 3."
+     },
+     {
+      "t": "x = (−1/3) · (−18)",
+      "why": "Flip keeps the sign. 3 is positive, so it flips to 1/3."
+     }
+    ],
+    "ch": 3402602433
+   },
+   {
+    "tool": "numeric",
+    "label": "Simplify. x = ?",
+    "answer": -6,
+    "tol": 0.005,
+    "closeBand": 0,
+    "traps": [
+     {
+      "near": 6,
+      "tol": 0.005,
+      "msg": "(1/3)(−18): a positive times a negative is negative."
+     },
+     {
+      "near": -21,
+      "tol": 0.005,
+      "msg": "3 multiplies x: change sides, flip. Not change signs."
+     },
+     {
+      "near": -54,
+      "tol": 0.005,
+      "msg": "Flip the 3 to 1/3."
+     }
+    ],
+    "nudges": [
+     "Do the arithmetic on the side without x. Then check: put your answer back in."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "l": "<span class=\"ink-2\">3</span><i class=\"ink-6\">x</i>",
+      "r": "= −18"
+     },
+     {
+      "slot": "model",
+      "l": "<i class=\"ink-6\">x</i>",
+      "r": "= <span class=\"ink-2\"><span class=\"fr\"><span>1</span><span>3</span></span></span> · (−18)",
+      "note": "change sides, flip",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\"><span class=\"ink-6\">−6</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "3(−6)",
+    "r": "= −18 ✓"
+   }
+  ]
+ },
+ {
+  "id": "a4",
+  "num": "A-4",
+  "prompt": "Solve −8x = 72. Use one move.",
+  "given": [
+   {
+    "v": "−8x = 72",
+    "k": "the equation"
+   }
+  ],
+  "want": "x",
+  "pipeline": [
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Read it",
+    "ask": "In −8x = 72, what is done to x?",
+    "options": [
+     "x is multiplied by −8",
+     "−8 is added to x",
+     "x is multiplied by 8"
+    ],
+    "ch": 85651831,
+    "shuffle": true,
+    "nudges": [
+     "−8x means −8 times x. The sign belongs to the number."
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "label": "The move",
+    "ask": "Which line makes the move? Drag it onto your paper.",
+    "dropText": "Drag the move here",
+    "noun": "a move",
+    "cards": [
+     {
+      "t": "x = (−1/8) · 72",
+      "why": "Change sides, flip: −8 multiplies x, so it moves over as its flip, −1/8. Flip keeps the sign."
+     },
+     {
+      "t": "x = (1/8) · 72",
+      "why": "Flip keeps the sign: −8 flips to −1/8. Change signs is only for + and −."
+     },
+     {
+      "t": "x = 72 + 8",
+      "why": "−8x is −8 times x, not x + (−8). Use change sides, flip."
+     },
+     {
+      "t": "x = (−8) · 72",
+      "why": "Changing sides flips it: −8 moves over as −1/8."
+     }
+    ],
+    "ch": 4264176821
+   },
+   {
+    "tool": "numeric",
+    "label": "Simplify. x = ?",
+    "answer": -9,
+    "tol": 0.005,
+    "closeBand": 0,
+    "traps": [
+     {
+      "near": 9,
+      "tol": 0.005,
+      "msg": "Flip keeps the sign: −8 flips to −1/8, and (−1/8) · 72 is negative."
+     },
+     {
+      "near": 80,
+      "tol": 0.005,
+      "msg": "−8 multiplies x: change sides, flip. Not change signs."
+     },
+     {
+      "near": -576,
+      "tol": 0.005,
+      "msg": "Flip the −8 to −1/8."
+     }
+    ],
+    "nudges": [
+     "Do the arithmetic on the side without x. Then check: put your answer back in."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "l": "<span class=\"ink-2\">−8</span><i class=\"ink-6\">x</i>",
+      "r": "= 72"
+     },
+     {
+      "slot": "model",
+      "l": "<i class=\"ink-6\">x</i>",
+      "r": "= −<span class=\"ink-2\"><span class=\"fr\"><span>1</span><span>8</span></span></span> · 72",
+      "note": "change sides, flip",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\"><span class=\"ink-6\">−9</span></span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "−8(−9)",
+    "r": "= 72 ✓"
+   }
+  ]
+ }
+], { layout:'work', reference:"<div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Change sides, change signs</div><div class=\"rc-s\" style=\"font-size:.82rem\">for + and −<br>x + 4 = −1 &nbsp;→&nbsp; x = −1 + (−4)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Change sides, flip</div><div class=\"rc-s\" style=\"font-size:.82rem\">for ×<br>5x = 35 &nbsp;→&nbsp; x = (1/5) · 35</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Reading symbols</div><div class=\"rc-s\" style=\"font-size:.78rem\">4x is 4 times x<br>x/5 is x times 1/5<br>x − 3 is x + (−3)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Flip keeps the sign</div><div class=\"rc-s\" style=\"font-size:.78rem\">−8 flips to −1/8<br>1/5 flips to 5</div></div></div><div class=\"ref-note\">Only the number that changes sides changes. x stays where it is. When you are done, check: put your answer back in for x and see that both sides match.</div>" });
+</script>
+</body>
+</html>
