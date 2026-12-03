@@ -4,193 +4,2552 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Miracle on the Hudson — Project Checker</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body>
 <header class="hdr">
-  <div class="hdr-left"><a class="hdr-back" href="../index.html">&larr; All Checkers</a><h1>Miracle on the Hudson</h1><div class="sub">Trig Project — Answer Checker</div></div>
+  <div class="hdr-left"><a class="hdr-back" href="../index.html">&larr; All Checkers</a><h1>Flight 1549: Choose Your Path</h1><div class="sub">Week 5 · Miracle on the Hudson — Project checker · gates A–G, then the side trips</div></div>
   <div class="hdr-dots" id="hdrDots"></div>
 </header>
-<main class="main wide" id="main"></main>
+<main class="main wide" id="main"><noscript><p>This checker needs JavaScript. Your booklet checks itself: each answer sends you to a section.</p></noscript></main>
 
 <script src="../js/checker-kit.js"></script>
-<script src="../js/tool-label.js"></script>
-<script src="../js/tool-solve.js"></script>
-<script src="../js/fig-triangle.js"></script>
-<script src="../js/tool-orient.js"></script>
-<script src="../js/fig-orientations.js"></script>
+<script src="../js/tool-drag.js"></script>
 <script>
-/* Miracle on the Hudson — project checker.  Engine v1.4.0.
-
-   COARSE FIRST.  Each question is ONE step: the big move, asked straight.
-   No orientation picker, no labelling, no ratio menu on screen — the
-   student is expected to just do it, on paper, the way the packet asks.
-   Miss it once and the ladder splits open (1a...1f): convert the units,
-   orient the triangle, label the sides, pick the ratio, run the iff-chain,
-   then the calculator form.  Walking the ladder settles the question.
-   Scaffolding answers a miss; it never precedes the attempt.
-
-   No figure is shown before the labelling rung, on purpose: finding the
-   right triangle in the flight profile is part of the work.
-
-   Numbering, wording and units match the printed packet exactly —
-   miles in the prompts, feet in the answers, conversion is student work. */
-var RATIOS = ['SIN','COS','TAN'];
-var INV    = ['SIN\u207B\u00B9','COS\u207B\u00B9','TAN\u207B\u00B9'];
-
-var REF = '<div class="surf-label">Reference \u2014 stays on screen</div><div class="ref-row"><div class="ref-cell"><div class="rc-t">SOH</div><div class="rc-s">sin \u03B8 = opp / hyp</div></div><div class="ref-cell"><div class="rc-t">CAH</div><div class="rc-s">cos \u03B8 = adj / hyp</div></div><div class="ref-cell"><div class="rc-t">TOA</div><div class="rc-s">tan \u03B8 = opp / adj</div></div></div><div class="ref-row" style="margin-top:8px"><div class="ref-cell"><div class="rc-t">1 mile = 5,280 ft</div><div class="rc-s">answers in feet unless the question says otherwise</div></div><div class="ref-cell"><div class="rc-t">two sides \u2192 angle</div><div class="rc-s">\u03B8 = sin\u207B\u00B9, cos\u207B\u00B9, tan\u207B\u00B9 of the ratio</div></div></div><div class="ref-note">Calculator in DEGREE mode. One side + one angle \u2192 a side. Two sides \u2192 an angle.</div>';
-
-// One figure per question, built once, so the labelling rung and the
-// "your figure" panel that follows it show the same triangle.
-var T1 = figTriangle({ type:'elev', ratio:'sin', R:[255,175], LOW:[70,175], HIGH:[255,60] });
-var T2 = figTriangle({ type:'elev', ratio:'sin', R:[255,175], LOW:[70,175], HIGH:[255,60] });
-var T3 = figTriangle({ type:'depr', ratio:'tan', R:[70,175],  LOW:[255,175], HIGH:[70,60] });
-var T4 = figTriangle({ type:'depr', ratio:'tan', R:[70,175],  LOW:[255,175], HIGH:[70,60] });
-var T5 = figTriangle({ type:'depr', ratio:'tan', R:[70,175],  LOW:[255,175], HIGH:[70,60] });
-
+/* Miracle on the Hudson project checker, matching the letter-size choose-your-path booklet. Each problem is one
+   computation in the booklet, labelled with its section number. Paper format: suggested work on the left fills
+   in as each step is checked; the f button opens the formulas. Built by build_hudson.js. */
 K.run([
-  // STAGE 1 — THE ASCENT
-  { id:'q1', num:'Q1',
-    prompt:'The plane was ascending at an angle of 7.7\u00B0 and had traveled four miles when it struck the flock of birds. Calculate the plane\u2019s height above the ground at that moment.',
-    given:[{v:'7.7°', k:'angle of ascent'}, {v:'4 miles', k:'distance traveled'}],
-    want:'the height of the plane above the ground, in feet',
-    reference:REF,
-    pipeline:[
-      { tool:'numeric', label:'The height above the ground', answer:2829.8, tol:15, unit:'ft',
-        traps:[{near:2855.54, tol:12.00, msg:'That is the TAN answer. TAN works between the two legs, and the four miles the plane flew is the hypotenuse.'}, {near:20870.11, tol:200.00, msg:'Your calculator is in RADIAN mode. Switch it to DEGREE and re-enter.'}, {near:0.54, tol:0.04, msg:'That is the answer in miles. The question asks for feet — one mile is 5,280 feet.'}],
-        sub:[
-        { tool:'numeric', label:'Four miles is how many feet?', answer:21120, tol:1, unit:'ft',
-          nudges:['One mile is 5,280 feet. Are you multiplying or are you going the other way?'],
-          traps:[{near:0.54, tol:0.01, msg:'That is the distance in miles \u2014 the number you started with.'}] },
-        { tool:'orient', label:'Orient the triangle', prompt:'The plane climbs away from the airport, up and to the right. Its height drops straight down to the ground directly below it, and that is where the right angle sits. Pick that orientation.',
-          candidates: figOrientations(), ch:5862169 },
-        Object.assign({ tool:'label', label:'Label the sides and the angle' }, T1),
-        { tool:'choice', label:'Which ratio?', ask:'Which ratio uses exactly the two sides you just labelled?', options:RATIOS, ch:193469871,
-          nudges:['Look at the reference card. Find the row whose two letters are the two sides you just labelled.',
-                  'The ratio you picked needs a side this problem never gives you.'] },
-        { tool:'solve', label:'Isolate x', start:'sin(7.7°) = x / 21120',
-          moves:[{ ask:'x is multiplied by 1/21120. Which operation frees it?', opCh:177788, valCh:195264251, then:'21120 · sin(7.7°) = x' }] },
-        { tool:'numeric', label:'Calculator form', answer:2829.8, tol:15, unit:'ft',
-          traps:[{near:2855.54, tol:12.00, msg:'That is the TAN answer. TAN works between the two legs, and the four miles the plane flew is the hypotenuse.'}, {near:20870.11, tol:200.00, msg:'Your calculator is in RADIAN mode. Switch it to DEGREE and re-enter.'}, {near:0.54, tol:0.04, msg:'That is the answer in miles. The question asks for feet — one mile is 5,280 feet.'}], nudges:['Enter the whole expression in one line, then check the mode indicator on your calculator.'] }
-      ] }
-  ]},
-  { id:'q2', num:'Q2',
-    prompt:'After the bird strike the plane kept climbing for 19 more seconds at an angle of 2\u00B0, reaching a maximum height of 3,060 feet. How much further was the plane able to travel during those 19 seconds?',
-    given:[{v:'2°', k:'angle of climb'}, {v:'3,060 ft', k:'maximum height'}, {v:'your Q1', k:'height at bird strike'}],
-    want:'the distance flown during the second climb, in feet',
-    reference:REF,
-    pipeline:[
-      { tool:'numeric', label:'The distance flown during the climb', answer:6596, tol:250, unit:'ft',
-        traps:[{near:8.03, tol:3.00, msg:'You multiplied BY sin(2°). The unknown is in the denominator, so you multiply by its multiplicative inverse instead.'}, {near:87680.35, tol:3000.00, msg:'You used the full 3,060 ft. Only the part ABOVE the bird-strike height was climbed here.'}, {near:1.25, tol:0.08, msg:'That is the answer in miles. The question asks for feet — one mile is 5,280 feet.'}],
-        sub:[
-          { tool:'numeric', label:'How much altitude was still left to climb?', answer:230.2, tol:5, unit:'ft',
-            nudges:['3,060 ft is measured from the ground, not from where the birds hit. How much of that had the plane already gained?'],
-            traps:[{near:3060, tol:5, msg:'That is the height above the GROUND. The second triangle only spans the part above your Q1 height.'},
-                   {near:2829.8, tol:15, msg:'That is your Q1 height, which is the bottom of this climb, not its rise.'}] },
-        { tool:'orient', label:'Orient the triangle', prompt:'The plane is still climbing, up and to the right. The right angle sits directly below the plane, where its height meets the ground. Pick that orientation.',
-          candidates: figOrientations(), ch:5862169 },
-        Object.assign({ tool:'label', label:'Label the sides and the angle' }, T2),
-        { tool:'choice', label:'Which ratio?', ask:'The rise you just found is one side and the distance flown is the other. Which ratio connects them?', options:RATIOS, ch:193469871,
-          nudges:['Look at the reference card. Find the row whose two letters are the two sides you just labelled.',
-                  'The ratio you picked needs a side this problem never gives you.'] },
-        { tool:'solve', label:'Isolate d (it’s in the denominator)', start:'sin(2°) = 230.2 / d',
-          moves:[{ ask:'d is in the denominator. Which operation lifts it out?', opCh:177788, valCh:177673, then:'d · sin(2°) = 230.2' }, { ask:'Now d is multiplied by sin(2°). Which operation frees it?', opCh:177788, valCh:2109679585, then:'d = 230.2 · (1 / sin(2°))' }] },
-        { tool:'numeric', label:'Calculator form', answer:6596, tol:250, unit:'ft',
-          traps:[{near:8.03, tol:3.00, msg:'You multiplied BY sin(2°). The unknown is in the denominator, so you multiply by its multiplicative inverse instead.'}, {near:87680.35, tol:3000.00, msg:'You used the full 3,060 ft. Only the part ABOVE the bird-strike height was climbed here.'}, {near:1.25, tol:0.08, msg:'That is the answer in miles. The question asks for feet — one mile is 5,280 feet.'}], nudges:['Two things to check: the rise you started from, and whether sin(2°) ended up on top or on the bottom.'] }
-      ] }
-  ]},
-  // STAGE 2 — THE DESCENT
-  { id:'q3', num:'Q3',
-    prompt:'From its maximum height the plane began to descend. In less than a minute it had dropped 1,390 feet, covering a horizontal distance of 0.5 miles. At what angle did the plane descend?',
-    given:[{v:'1,390 ft', k:'drop in altitude'}, {v:'0.5 miles', k:'horizontal distance'}],
-    want:'the angle of descent, to the nearest hundredth of a degree',
-    reference:REF,
-    pipeline:[
-      { tool:'numeric', label:'The angle of descent', answer:27.77, tol:0.5, unit:'°',
-        traps:[{near:62.23, tol:0.60, msg:'You inverted the ratio. TAN is opposite over adjacent, so the drop goes on top.'}, {near:0.48, tol:0.05, msg:'That is the radian answer. Switch your calculator to DEGREE mode.'}],
-        sub:[
-        { tool:'numeric', label:'Half a mile is how many feet?', answer:2640, tol:1, unit:'ft',
-          nudges:['One mile is 5,280 feet. Are you multiplying or are you going the other way?'],
-          traps:[{near:0.5, tol:0.01, msg:'That is the distance in miles \u2014 the number you started with.'}] },
-        { tool:'orient', label:'Orient the triangle', prompt:'The plane comes down to the right. Its angle of decline sits OUTSIDE the triangle, off the horizontal at the high point. The triangle drops straight down on the left and runs across the bottom to the target, so the right angle is the foot at bottom-left. Pick that orientation.',
-          candidates: figOrientations(), ch:5862163 },
-        Object.assign({ tool:'label', label:'Label the sides and the angle' }, T3),
-        { tool:'choice', label:'Which function?', ask:'You have two sides and you need the angle. Which inverse function hands it back?', options:INV, ch:236465020,
-          nudges:['Look at the reference card. Find the row whose two letters are the two sides you just labelled.',
-                  'That inverse belongs to a different pair of sides. Check the reference card.'] },
-        { tool:'solve', label:'Isolate θ', start:'tan(θ) = 1390 / 2640',
-          moves:[{ ask:'θ is wrapped inside tan. Which operation frees it?', opCh:193762655, then:'θ = tan⁻¹(1390 / 2640)' }] },
-        { tool:'numeric', label:'Calculator form', answer:27.77, tol:0.5, unit:'°',
-          traps:[{near:62.23, tol:0.60, msg:'You inverted the ratio. TAN is opposite over adjacent, so the drop goes on top.'}, {near:0.48, tol:0.05, msg:'That is the radian answer. Switch your calculator to DEGREE mode.'}], nudges:['Which number belongs on top of the ratio, and is your calculator in degree mode?'] }
-      ] }
-  ]},
-  // STAGE 3 — THE APPROACH
-  { id:'q4', num:'Q4',
-    prompt:'At the Decision Point the airplane leveled off to an angle of descent of 3\u00B0 and covered two miles of horizontal distance. How many feet did it drop in altitude over that stretch?',
-    given:[{v:'3°', k:'angle of descent'}, {v:'2 miles', k:'horizontal distance'}],
-    want:'the altitude lost over that stretch, in feet',
-    reference:REF,
-    pipeline:[
-      { tool:'numeric', label:'The altitude lost', answer:553.4, tol:10, unit:'ft',
-        traps:[{near:201496.80, tol:2000.00, msg:'You put 10,560 on the bottom. Read your chain again — x was multiplied by 1/10560.'}, {near:-1505.29, tol:300.00, msg:'A negative drop is a radian-mode answer. Switch to DEGREE and re-enter.'}, {near:0.10, tol:0.02, msg:'That is the answer in miles. The question asks for feet — one mile is 5,280 feet.'}],
-        sub:[
-        { tool:'numeric', label:'Two miles is how many feet?', answer:10560, tol:1, unit:'ft',
-          nudges:['One mile is 5,280 feet. Are you multiplying or are you going the other way?'],
-          traps:[{near:2, tol:0.01, msg:'That is the distance in miles \u2014 the number you started with.'}] },
-        { tool:'orient', label:'Orient the triangle', prompt:'Still gliding down to the right from the high point on the left. The angle of decline sits OUTSIDE the triangle, off the horizontal at the top, and the right angle is the foot at bottom-left. Pick that orientation.',
-          candidates: figOrientations(), ch:5862163 },
-        Object.assign({ tool:'label', label:'Label the sides and the angle' }, T4),
-        { tool:'choice', label:'Which ratio?', ask:'Which ratio uses exactly the two sides you just labelled?', options:RATIOS, ch:193470696,
-          nudges:['Look at the reference card. Find the row whose two letters are the two sides you just labelled.',
-                  'The ratio you picked needs the hypotenuse, and this problem never gives it to you.'] },
-        { tool:'solve', label:'Isolate x', start:'tan(3°) = x / 10560',
-          moves:[{ ask:'x is multiplied by 1/10560. Which operation frees it?', opCh:177788, valCh:194046881, then:'10560 · tan(3°) = x' }] },
-        { tool:'numeric', label:'Calculator form', answer:553.4, tol:10, unit:'ft',
-          traps:[{near:201496.80, tol:2000.00, msg:'You put 10,560 on the bottom. Read your chain again — x was multiplied by 1/10560.'}, {near:-1505.29, tol:300.00, msg:'A negative drop is a radian-mode answer. Switch to DEGREE and re-enter.'}, {near:0.10, tol:0.02, msg:'That is the answer in miles. The question asks for feet — one mile is 5,280 feet.'}], nudges:['Read your last chain line, then enter it in one go.'] }
-      ] }
-  ]},
-  { id:'q5', num:'Q5',
-    prompt:'The George Washington Bridge sits 6 miles of horizontal distance from the point where the plane landed in the Hudson. Over that final stretch the plane was descending at 2\u00B0. How high was the plane flying when it passed over the bridge?',
-    given:[{v:'2°', k:'angle of descent'}, {v:'6 miles', k:'horizontal distance to the landing'}],
-    want:'the height of the plane over the bridge, in feet',
-    reference:REF,
-    pipeline:[
-      { tool:'numeric', label:'The height over the bridge', answer:1106.3, tol:15, unit:'ft',
-        traps:[{near:907196.50, tol:20000.00, msg:'You put 31,680 on the bottom. Your chain says to multiply by it.'}, {near:-69222.06, tol:5000.00, msg:'That is a radian-mode answer. Switch to DEGREE and re-enter.'}, {near:0.21, tol:0.03, msg:'That is the answer in miles. The question asks for feet — one mile is 5,280 feet.'}],
-        sub:[
-        { tool:'numeric', label:'Six miles is how many feet?', answer:31680, tol:1, unit:'ft',
-          nudges:['One mile is 5,280 feet. Are you multiplying or are you going the other way?'],
-          traps:[{near:6, tol:0.01, msg:'That is the distance in miles \u2014 the number you started with.'}] },
-        { tool:'orient', label:'Orient the triangle', prompt:'Coming down to the right toward the water from the high point on the left. The angle of decline sits OUTSIDE the triangle, off the horizontal at the top, and the right angle is the foot at bottom-left. Pick that orientation.',
-          candidates: figOrientations(), ch:5862163 },
-        Object.assign({ tool:'label', label:'Label the sides and the angle' }, T5),
-        { tool:'choice', label:'Which ratio?', ask:'Which ratio uses exactly the two sides you just labelled?', options:RATIOS, ch:193470696,
-          nudges:['Look at the reference card. Find the row whose two letters are the two sides you just labelled.',
-                  'The ratio you picked needs the hypotenuse, and this problem never gives it to you.'] },
-        { tool:'solve', label:'Isolate x', start:'tan(2°) = x / 31680',
-          moves:[{ ask:'x is multiplied by 1/31680. Which operation frees it?', opCh:177788, valCh:196455815, then:'31680 · tan(2°) = x' }] },
-        { tool:'numeric', label:'Calculator form', answer:1106.3, tol:15, unit:'ft',
-          traps:[{near:907196.50, tol:20000.00, msg:'You put 31,680 on the bottom. Your chain says to multiply by it.'}, {near:-69222.06, tol:5000.00, msg:'That is a radian-mode answer. Switch to DEGREE and re-enter.'}, {near:0.21, tol:0.03, msg:'That is the answer in miles. The question asks for feet — one mile is 5,280 feet.'}], nudges:['Read your last chain line, then enter it in one go.'] }
-      ] }
-  ]},
-  { id:'q6', num:'Q6',
-    prompt:'The George Washington Bridge is 212 feet tall. Using your Q5 height, by how many feet did the plane clear the bridge?',
-    given:[{v:'your Q5', k:'height over the bridge'}, {v:'212 ft', k:'height of the bridge'}],
-    want:'the clearance between the plane and the bridge deck',
-    reference:REF,
-    pipeline:[
-      { tool:'numeric', label:'The clearance above the bridge', answer:894.3, tol:30, unit:'ft',
-        traps:[{near:1318.29, tol:25.00, msg:'You added 212. Clearance is the gap LEFT above the bridge, so add the additive inverse of 212.'}, {near:212.00, tol:3.00, msg:'That is the height of the bridge itself, not the gap above it.'}],
-        sub:[
-          { tool:'numeric', label:'How high was the plane over the bridge?', answer:1106.3, tol:15, unit:'ft',
-            nudges:['This one is your Q5 answer — nothing new to work out.'] },
-          { tool:'numeric', label:'Now add the additive inverse of 212 ft', answer:894.3, tol:30, unit:'ft',
-            traps:[{near:1318.29, tol:25.00, msg:'You added 212. Clearance is the gap LEFT above the bridge, so add the additive inverse of 212.'}, {near:212.00, tol:3.00, msg:'That is the height of the bridge itself, not the gap above it.'}],
-            nudges:['Which is bigger, the plane’s height or the bridge? The clearance is the gap between them.'] }
-      ] }
-  ]}
-], { layout:'split' });
+ {
+  "id": "s38",
+  "num": "§38",
+  "prompt": "Section 38 · Gate A. When the birds hit, you were 2,818 ft up and 4.5 mi from the end of the runway, along the ground. How steep was your climb from the end of the runway?",
+  "given": [
+   {
+    "v": "2,818 ft",
+    "k": "up when the birds hit"
+   },
+   {
+    "v": "4.5 mi",
+    "k": "along the ground"
+   }
+  ],
+  "want": "the climb angle θ, to the nearest tenth of a degree",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the triangle. Not every label belongs.",
+    "cards": [
+     {
+      "t": "ground = 4.5 mi",
+      "why": "4.5 mi is measured along the ground, from the end of the runway.",
+      "ink": 2
+     },
+     {
+      "t": "height = 2,818 ft",
+      "why": "2,818 ft is how high you were when the birds hit: the side going up.",
+      "ink": 6
+     },
+     {
+      "t": "θ = ?",
+      "why": "The climb angle is what you find. It sits at the end of the runway.",
+      "ink": 1
+     },
+     {
+      "t": "path = 4.5 mi",
+      "why": "4.5 mi is measured along the ground, not along the slanted path.",
+      "ink": 3
+     },
+     {
+      "t": "ground = 2,818 ft",
+      "why": "2,818 ft is how high you were: the height.",
+      "ink": 2
+     }
+    ],
+    "zones": [
+     {
+      "id": "g",
+      "accept": 1343300670
+     },
+     {
+      "id": "h",
+      "accept": 1148896052
+     },
+     {
+      "id": "t",
+      "accept": 1264366553
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a ratio",
+    "label": "Plan 2: The ratio",
+    "ask": "Which ratio uses the sides you know? Drag it onto your paper.",
+    "dropText": "Drag the ratio here",
+    "cards": [
+     {
+      "t": "tan θ = height / ground",
+      "why": "Height and ground are the two sides next to the right angle: tan."
+     },
+     {
+      "t": "sin θ = height / path",
+      "why": "sin needs the path, the slanted side. Here you know the height and the ground: tan."
+     },
+     {
+      "t": "tan θ = ground / height",
+      "why": "Upside down. A climb or glide is a small angle, so height goes on top: tan θ = height ÷ ground."
+     },
+     {
+      "t": "cos θ = ground / path",
+      "why": "cos needs the path, the slanted side. Here you know the height and the ground: tan."
+     }
+    ],
+    "ch": 672049140
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5: Change 4.5 mi to feet. ground = ? ft",
+    "answer": 23760,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 0.0008522727272727272,
+      "tol": 0.005,
+      "msg": "1 mi = 5,280 ft, so multiply: 4.5 × 5,280."
+     }
+    ],
+    "nudges": [
+     "1 mi = 5,280 ft. Feet are smaller, so there are more of them: multiply."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: θ = ? (nearest tenth of a degree)",
+    "answer": 6.763837150429561,
+    "tol": 0.06,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 89.90850575278517,
+      "tol": 0.06,
+      "msg": "89.9° is almost straight up. Your height is in feet, but your ground is in miles. Change 4.5 mi to feet first."
+     },
+     {
+      "near": 83.23616284957045,
+      "tol": 0.06,
+      "msg": "83.2° is almost straight up. Your ratio is upside down: tan θ = height ÷ ground."
+     },
+     {
+      "near": 0.11805122834370682,
+      "tol": 0.006,
+      "msg": "Is your calculator in degree mode? (sin 30 must show 0.5.) Then press the inverse key on your ratio."
+     }
+    ],
+    "nudges": [
+     "tan θ = height ÷ ground, so θ = tan⁻¹(height ÷ ground)."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "θ = tan⁻¹(2,818 / 23,760)",
+       "θ = tan⁻¹(23,760 / 2,818)",
+       "θ = tan⁻¹(2,818 / 4.5)",
+       "θ = sin⁻¹(2,818 / 23,760)"
+      ],
+      "ch": 3551092510,
+      "shuffle": true,
+      "nudges": [
+       "Height on top, ground on the bottom, both in feet."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer, one go in the calculator. θ = ?",
+      "answer": 6.763837150429561,
+      "tol": 0.06,
+      "closeBand": 0.02,
+      "traps": [],
+      "nudges": [
+       "Is your calculator in degree mode? (sin 30 must show 0.5.) Then press the inverse key on your ratio."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        360,
+        155
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 360 155\" width=\"360\" height=\"155\" role=\"img\" aria-label=\"Sketch: a right triangle, angle at the bottom left\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M40 122 H250 V30 Z\"/><path d=\"M240 122 V112 H250\" stroke-width=\"1.2\"/><path d=\"M78 122 A38 38 0 0 0 75 106\" stroke-width=\"1.3\"/></g></svg>",
+       "zones": [
+        {
+         "id": "g",
+         "x": 150,
+         "y": 140,
+         "anchor": "middle",
+         "name": "the ground, the bottom side"
+        },
+        {
+         "id": "h",
+         "x": 258,
+         "y": 82,
+         "anchor": "start",
+         "name": "the height, the side going up"
+        },
+        {
+         "id": "t",
+         "x": 92,
+         "y": 106,
+         "anchor": "start",
+         "name": "the angle at the bottom left"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "tan <span class=\"ink-1\">θ</span>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-6\">height</span></span><span><span class=\"ink-2\">ground</span></span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "<span class=\"ink-2\">ground</span>",
+      "r": "= 4.5 × 5,280",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-2\">23,760 ft</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<span class=\"ink-1\">θ</span>",
+      "r": "= tan⁻¹(<span class=\"fr\"><span><span class=\"ink-6\">height</span></span><span><span class=\"ink-2\">ground</span></span></span>)",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= tan⁻¹(<span class=\"fr\"><span><span class=\"ink-6\">2,818</span></span><span><span class=\"ink-2\">23,760</span></span></span>)",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">6.8°</span></span>",
+      "at": [
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "Under 10°: a gentle climb ✓"
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "num": "§3",
+  "prompt": "Section 3 · Gate B. With no engines, the plane still climbs for a few seconds. 19 seconds after the birds, at 3:27:30, you reach your highest point: 3,060 ft. You are flying about 310 ft/s. How steep was that last climb, from the birds to the highest point?",
+  "given": [
+   {
+    "v": "19 s",
+    "k": "after the birds"
+   },
+   {
+    "v": "310 ft/s",
+    "k": "your speed"
+   },
+   {
+    "v": "2,818 → 3,060 ft",
+    "k": "your height"
+   }
+  ],
+  "want": "the angle θ, to the nearest tenth of a degree",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the triangle. Not every label belongs.",
+    "cards": [
+     {
+      "t": "path = 19 s × 310 ft/s",
+      "why": "You fly along the path: speed × time is the slanted side.",
+      "ink": 3
+     },
+     {
+      "t": "height = 3,060 − 2,818",
+      "why": "The triangle only counts the height you gained after the birds.",
+      "ink": 6
+     },
+     {
+      "t": "θ = ?",
+      "why": "The angle of that last climb is what you find.",
+      "ink": 1
+     },
+     {
+      "t": "height = 3,060 ft",
+      "why": "3,060 ft is your whole height. After the birds you only gained 3,060 − 2,818.",
+      "ink": 6
+     },
+     {
+      "t": "ground = 19 s × 310 ft/s",
+      "why": "You fly along the slanted path, not along the ground: speed × time is the path.",
+      "ink": 2
+     }
+    ],
+    "zones": [
+     {
+      "id": "p",
+      "accept": 215296019
+     },
+     {
+      "id": "h",
+      "accept": 1181338945
+     },
+     {
+      "id": "t",
+      "accept": 1264366553
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a ratio",
+    "label": "Plan 2: The ratio",
+    "ask": "Which ratio uses the sides you know? Drag it onto your paper.",
+    "dropText": "Drag the ratio here",
+    "cards": [
+     {
+      "t": "sin θ = height / path",
+      "why": "You know how far you flew along the path (speed × time) and the height: sin."
+     },
+     {
+      "t": "tan θ = height / ground",
+      "why": "tan needs the ground. You know the path you flew (speed × time), the slanted side: sin."
+     },
+     {
+      "t": "sin θ = path / height",
+      "why": "Upside down: sin θ = height ÷ path. A sine is never more than 1."
+     },
+     {
+      "t": "cos θ = ground / path",
+      "why": "cos needs the ground. You know the height and the path: sin."
+     }
+    ],
+    "ch": 2275801369
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5a: The path. path = ? ft",
+    "answer": 5890,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 329,
+      "tol": 0.005,
+      "msg": "Distance = speed × time: multiply."
+     }
+    ],
+    "nudges": [
+     "distance = speed × time."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5b: The height you gained. height = ? ft",
+    "answer": 242,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 3060,
+      "tol": 0.005,
+      "msg": "3,060 ft is your whole height. After the birds you only gained 3,060 − 2,818."
+     }
+    ],
+    "nudges": [
+     "height gained = higher − lower."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: θ = ? (nearest tenth of a degree)",
+    "answer": 2.3547508840203086,
+    "tol": 0.06,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 31.300369213679996,
+      "tol": 0.06,
+      "msg": "31.3° is too steep. 3,060 ft is your whole height. After the birds you only gained 3,060 − 2,818."
+     },
+     {
+      "near": 0.04108658743633277,
+      "tol": 0.006,
+      "msg": "0.04 is not an angle in degrees. Did you press sin⁻¹? Is your calculator in degree mode? (sin 30 must show 0.5.)"
+     }
+    ],
+    "nudges": [
+     "sin θ = height ÷ path, so θ = sin⁻¹(height ÷ path)."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "θ = sin⁻¹(242 / 5,890)",
+       "θ = sin⁻¹(3,060 / 5,890)",
+       "θ = sin⁻¹(5,890 / 242)",
+       "θ = tan⁻¹(242 / 5,890)"
+      ],
+      "ch": 666003378,
+      "shuffle": true,
+      "nudges": [
+       "Height gained on top, path on the bottom."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer, one go in the calculator. θ = ?",
+      "answer": 2.3547508840203086,
+      "tol": 0.06,
+      "closeBand": 0.02,
+      "traps": [],
+      "nudges": [
+       "Is your calculator in degree mode? (sin 30 must show 0.5.) Then press the inverse key on your ratio."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        360,
+        155
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 360 155\" width=\"360\" height=\"155\" role=\"img\" aria-label=\"Sketch: a right triangle, angle at the bottom left\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M40 122 H250 V30 Z\"/><path d=\"M240 122 V112 H250\" stroke-width=\"1.2\"/><path d=\"M78 122 A38 38 0 0 0 75 106\" stroke-width=\"1.3\"/></g></svg>",
+       "zones": [
+        {
+         "id": "p",
+         "x": 128,
+         "y": 58,
+         "anchor": "end",
+         "name": "the path, the slanted side"
+        },
+        {
+         "id": "h",
+         "x": 258,
+         "y": 82,
+         "anchor": "start",
+         "name": "the height, the side going up"
+        },
+        {
+         "id": "t",
+         "x": 92,
+         "y": 106,
+         "anchor": "start",
+         "name": "the angle at the bottom left"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "sin <span class=\"ink-1\">θ</span>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-6\">height</span></span><span><span class=\"ink-3\">path</span></span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5a",
+      "l": "<span class=\"ink-3\">path</span>",
+      "r": "= 19 × 310",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-3\">5,890 ft</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "5b",
+      "l": "<span class=\"ink-6\">height</span>",
+      "r": "= 3,060 − 2,818",
+      "at": [
+       3
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-6\">242 ft</span>",
+      "at": [
+       3
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<span class=\"ink-1\">θ</span>",
+      "r": "= sin⁻¹(<span class=\"fr\"><span><span class=\"ink-6\">height</span></span><span><span class=\"ink-3\">path</span></span></span>)",
+      "at": [
+       4,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= sin⁻¹(<span class=\"fr\"><span><span class=\"ink-6\">242</span></span><span><span class=\"ink-3\">5,890</span></span></span>)",
+      "at": [
+       4,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">2.4°</span></span>",
+      "at": [
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "Flatter than 6.8°: the engines stopped ✓"
+   }
+  ]
+ },
+ {
+  "id": "s12",
+  "num": "§12",
+  "prompt": "Section 12 · Gate C. Now you are coming down. At 3:28:10, 40 seconds after your highest point, you are at 1,650 ft. Your speed went up from about 310 ft/s to about 350 ft/s: pick one speed and write it in your flight log. How steep is your drop, from the highest point to 3:28:10?",
+  "given": [
+   {
+    "v": "40 s",
+    "k": "after the highest point"
+   },
+   {
+    "v": "3,060 → 1,650 ft",
+    "k": "your height"
+   },
+   {
+    "v": "310 to 350 ft/s",
+    "k": "pick one speed"
+   }
+  ],
+  "want": "the drop angle θ, to the nearest tenth of a degree",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the triangle. Not every label belongs.",
+    "cards": [
+     {
+      "t": "path = 40 s × 310 ft/s",
+      "why": "Your speed times 40 seconds: the path you flew. Any speed from 310 to 350 ft/s works: use the one in your flight log.",
+      "ink": 3
+     },
+     {
+      "t": "path = 40 s × 330 ft/s",
+      "why": "Your speed times 40 seconds: the path you flew. Any speed from 310 to 350 ft/s works: use the one in your flight log.",
+      "ink": 3
+     },
+     {
+      "t": "path = 40 s × 350 ft/s",
+      "why": "Your speed times 40 seconds: the path you flew. Any speed from 310 to 350 ft/s works: use the one in your flight log.",
+      "ink": 3
+     },
+     {
+      "t": "height = 3,060 − 1,650",
+      "why": "The drop: from your highest point, 3,060 ft, down to 1,650 ft.",
+      "ink": 6
+     },
+     {
+      "t": "θ = ?",
+      "why": "The angle of your drop is what you find.",
+      "ink": 1
+     },
+     {
+      "t": "height = 3,060 ft",
+      "why": "3,060 ft is your whole height. The drop is only 3,060 − 1,650.",
+      "ink": 6
+     },
+     {
+      "t": "height = 1,650 ft",
+      "why": "1,650 ft is where you end up. The drop is 3,060 − 1,650.",
+      "ink": 6
+     }
+    ],
+    "zones": [
+     {
+      "id": "p",
+      "accept": [
+       3781782189,
+       2069750831,
+       357719473
+      ]
+     },
+     {
+      "id": "h",
+      "accept": 1180150970
+     },
+     {
+      "id": "t",
+      "accept": 1264366553
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a ratio",
+    "label": "Plan 2: The ratio",
+    "ask": "Which ratio uses the sides you know? Drag it onto your paper.",
+    "dropText": "Drag the ratio here",
+    "cards": [
+     {
+      "t": "sin θ = height / path",
+      "why": "You know how far you flew along the path (speed × time) and the height: sin."
+     },
+     {
+      "t": "tan θ = height / ground",
+      "why": "tan needs the ground. You know the path you flew (speed × time), the slanted side: sin."
+     },
+     {
+      "t": "sin θ = path / height",
+      "why": "Upside down: sin θ = height ÷ path. A sine is never more than 1."
+     },
+     {
+      "t": "cos θ = ground / path",
+      "why": "cos needs the ground. You know the height and the path: sin."
+     }
+    ],
+    "ch": 2275801369
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5: The drop. height = ? ft",
+    "answer": 1410,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 3060,
+      "tol": 0.005,
+      "msg": "3,060 ft is your whole height. The drop is only 3,060 − 1,650."
+     },
+     {
+      "near": 1650,
+      "tol": 0.005,
+      "msg": "1,650 ft is where you end up. The drop is 3,060 − 1,650."
+     }
+    ],
+    "nudges": [
+     "drop = start − end."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: θ = ? (nearest tenth of a degree, at the speed you picked)",
+    "answer": 6.154755258120085,
+    "tol": 0.434451561194435,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 13.455923650514425,
+      "tol": 0.930783676641734,
+      "msg": "3,060 ft is your whole height. The drop is only 3,060 − 1,650."
+     },
+     {
+      "near": 0.10681818181818181,
+      "tol": 0.015,
+      "msg": "0.1 is not an angle in degrees. Did you press sin⁻¹? Is your calculator in degree mode? (sin 30 must show 0.5.)"
+     }
+    ],
+    "nudges": [
+     "path = 40 × your speed. Then θ = sin⁻¹(1,410 ÷ path)."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        360,
+        155
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 360 155\" width=\"360\" height=\"155\" role=\"img\" aria-label=\"Sketch: a right triangle, angle at the bottom left\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M40 122 H250 V30 Z\"/><path d=\"M240 122 V112 H250\" stroke-width=\"1.2\"/><path d=\"M78 122 A38 38 0 0 0 75 106\" stroke-width=\"1.3\"/></g></svg>",
+       "zones": [
+        {
+         "id": "p",
+         "x": 128,
+         "y": 58,
+         "anchor": "end",
+         "name": "the path, the slanted side"
+        },
+        {
+         "id": "h",
+         "x": 258,
+         "y": 82,
+         "anchor": "start",
+         "name": "the height, the side going up"
+        },
+        {
+         "id": "t",
+         "x": 92,
+         "y": 106,
+         "anchor": "start",
+         "name": "the angle at the bottom left"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "sin <span class=\"ink-1\">θ</span>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-6\">height</span></span><span><span class=\"ink-3\">path</span></span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "<span class=\"ink-6\">height</span>",
+      "r": "= 3,060 − 1,650",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-6\">1,410 ft</span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "cols": [
+     [
+      {
+       "h": "<span class=\"ink-2\">310 ft/s</span>",
+       "at": [
+        3
+       ],
+       "tag": "6"
+      },
+      {
+       "l": "<span class=\"ink-3\">path</span>",
+       "r": "= 40 × 310",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-3\">12,400 ft</span>",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "<span class=\"ink-1\">θ</span>",
+       "r": "= sin⁻¹(<span class=\"fr\"><span><span class=\"ink-6\">1,410</span></span><span><span class=\"ink-3\">12,400</span></span></span>)",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "",
+       "r": "≈ <span class=\"ink-1\">6.5°</span>",
+       "at": [
+        3
+       ]
+      }
+     ],
+     [
+      {
+       "h": "<span class=\"ink-2\">330 ft/s</span>",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "<span class=\"ink-3\">path</span>",
+       "r": "= 40 × 330",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-3\">13,200 ft</span>",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "<span class=\"ink-1\">θ</span>",
+       "r": "= sin⁻¹(<span class=\"fr\"><span><span class=\"ink-6\">1,410</span></span><span><span class=\"ink-3\">13,200</span></span></span>)",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "",
+       "r": "≈ <span class=\"ink-1\">6.1°</span>",
+       "at": [
+        3
+       ]
+      }
+     ],
+     [
+      {
+       "h": "<span class=\"ink-2\">350 ft/s</span>",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "<span class=\"ink-3\">path</span>",
+       "r": "= 40 × 350",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"ink-3\">14,000 ft</span>",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "<span class=\"ink-1\">θ</span>",
+       "r": "= sin⁻¹(<span class=\"fr\"><span><span class=\"ink-6\">1,410</span></span><span><span class=\"ink-3\">14,000</span></span></span>)",
+       "at": [
+        3
+       ]
+      },
+      {
+       "l": "",
+       "r": "≈ <span class=\"ink-1\">5.8°</span>",
+       "at": [
+        3
+       ]
+      }
+     ]
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "Between 5.8° and 6.5°: steeper than your climb ✓"
+   }
+  ]
+ },
+ {
+  "id": "s37",
+  "num": "§37",
+  "prompt": "Section 37 · Gate D. You are losing height fast. In those 40 seconds you dropped 1,410 ft. At this rate, how many seconds of height do you have left from 1,650 ft?",
+  "given": [
+   {
+    "v": "1,410 ft",
+    "k": "dropped in 40 s"
+   },
+   {
+    "v": "1,650 ft",
+    "k": "height left"
+   }
+  ],
+  "want": "seconds of height left",
+  "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a formula",
+    "label": "Plan 2: The formula",
+    "ask": "Which formula gives the seconds you have left? Drag it onto your paper.",
+    "dropText": "Drag the formula here",
+    "cards": [
+     {
+      "t": "seconds left = height ÷ feet dropped each second",
+      "why": "At this rate you lose the same feet every second. How many of those seconds fit in your height?"
+     },
+     {
+      "t": "seconds left = height ÷ forward speed",
+      "why": "Your forward speed moves you along, not down. Use the height you lose each second: 1,410 ÷ 40."
+     },
+     {
+      "t": "seconds left = height × feet dropped each second",
+      "why": "Multiplying makes it bigger. Divide your height by the feet you drop each second."
+     }
+    ],
+    "ch": 2441124171
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5: Feet dropped each second = ? ft/s",
+    "answer": 35.25,
+    "tol": 0.26,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 0.028368794326241134,
+      "tol": 0.003,
+      "msg": "Upside down: feet dropped ÷ seconds, 1,410 ÷ 40."
+     }
+    ],
+    "nudges": [
+     "feet each second = feet dropped ÷ seconds."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Seconds left = ? s",
+    "answer": 46.808510638297875,
+    "tol": 0.9,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 5,
+      "tol": 0.6,
+      "msg": "You divided by your forward speed. Use the height you lose each second: 1,410 ÷ 40."
+     },
+     {
+      "near": 58162.5,
+      "tol": 1500,
+      "msg": "58,000 seconds is about 16 hours. Divide your height by the feet you drop each second. Do not multiply."
+     }
+    ],
+    "nudges": [
+     "seconds left = height ÷ feet dropped each second."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "seconds = 1,650 ÷ 35.25",
+       "seconds = 1,650 ÷ 310",
+       "seconds = 1,650 × 35.25",
+       "seconds = 35.25 ÷ 1,650"
+      ],
+      "ch": 2408695997,
+      "shuffle": true,
+      "nudges": [
+       "Your height, divided by the feet you drop each second."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer. Seconds left = ?",
+      "answer": 46.808510638297875,
+      "tol": 0.9,
+      "closeBand": 0.02,
+      "traps": [],
+      "nudges": [
+       "1,650 ÷ 35.25."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "seconds left",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-6\">height</span></span><span>feet dropped each second</span></span>",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "feet each second",
+      "r": "= <span class=\"fr\"><span>1,410</span><span>40</span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= 35.25 ft/s",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "seconds left",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-6\">1,650</span></span><span>35.25</span></span>",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\">47 s</span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "47 seconds, if you keep dropping at this rate ✓"
+   }
+  ]
+ },
+ {
+  "id": "s29",
+  "num": "§29",
+  "prompt": "Section 29 · Gate E. The tower offers you LaGuardia’s runway 13. But first: how long did it take you to understand what happened? Investigators later used 35 seconds. In 35 seconds at your speed, how far did you fly, in miles?",
+  "given": [
+   {
+    "v": "35 s",
+    "k": "to understand what happened"
+   },
+   {
+    "v": "310 to 350 ft/s",
+    "k": "your speed from your flight log"
+   }
+  ],
+  "want": "the distance, in miles",
+  "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a formula",
+    "label": "Plan 2: The formula",
+    "ask": "Which formula gives how far you flew? Drag it onto your paper.",
+    "dropText": "Drag the formula here",
+    "cards": [
+     {
+      "t": "distance = speed × time",
+      "why": "Feet each second, times the seconds: the feet you flew."
+     },
+     {
+      "t": "distance = speed ÷ time",
+      "why": "Dividing gives feet per second per second. Distance = speed × time."
+     },
+     {
+      "t": "distance = time ÷ speed",
+      "why": "Upside down, and not a distance. Distance = speed × time."
+     }
+    ],
+    "ch": 2085275172
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5: In feet. distance = ? ft (at the speed you picked)",
+    "answer": 11550,
+    "tol": 701,
+    "closeBand": 0.02,
+    "traps": [],
+    "nudges": [
+     "distance = speed × 35."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: In miles. distance = ? mi",
+    "answer": 2.1875,
+    "tol": 0.1925757575757578,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 11550,
+      "tol": 750,
+      "msg": "That number is in feet. Change it to miles: divide by 5,280."
+     },
+     {
+      "near": 60984000,
+      "tol": 4696000,
+      "msg": "60 million miles is farther than the Moon. A mile is bigger than a foot. Divide by 5,280. Do not multiply."
+     }
+    ],
+    "nudges": [
+     "1 mi = 5,280 ft. Miles are bigger, so there are fewer of them: divide."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "distance",
+      "r": "= speed × time",
+      "at": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "cols": [
+     [
+      {
+       "tag": "5, 6",
+       "h": "<span class=\"ink-2\">310 ft/s</span>",
+       "at": [
+        1
+       ]
+      },
+      {
+       "l": "",
+       "r": "= 310 × 35",
+       "at": [
+        1
+       ]
+      },
+      {
+       "l": "",
+       "r": "= 10,850 ft",
+       "at": [
+        1
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"fr\"><span>10,850</span><span>5,280</span></span> mi",
+       "at": [
+        2
+       ]
+      },
+      {
+       "l": "",
+       "r": "≈ <span class=\"wk-box\">2.1 mi</span>",
+       "at": [
+        2
+       ]
+      }
+     ],
+     [
+      {
+       "tag": "",
+       "h": "<span class=\"ink-2\">330 ft/s</span>",
+       "at": [
+        1
+       ]
+      },
+      {
+       "l": "",
+       "r": "= 330 × 35",
+       "at": [
+        1
+       ]
+      },
+      {
+       "l": "",
+       "r": "= 11,550 ft",
+       "at": [
+        1
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"fr\"><span>11,550</span><span>5,280</span></span> mi",
+       "at": [
+        2
+       ]
+      },
+      {
+       "l": "",
+       "r": "≈ <span class=\"wk-box\">2.2 mi</span>",
+       "at": [
+        2
+       ]
+      }
+     ],
+     [
+      {
+       "tag": "",
+       "h": "<span class=\"ink-2\">350 ft/s</span>",
+       "at": [
+        1
+       ]
+      },
+      {
+       "l": "",
+       "r": "= 350 × 35",
+       "at": [
+        1
+       ]
+      },
+      {
+       "l": "",
+       "r": "= 12,250 ft",
+       "at": [
+        1
+       ]
+      },
+      {
+       "l": "",
+       "r": "= <span class=\"fr\"><span>12,250</span><span>5,280</span></span> mi",
+       "at": [
+        2
+       ]
+      },
+      {
+       "l": "",
+       "r": "≈ <span class=\"wk-box\">2.3 mi</span>",
+       "at": [
+        2
+       ]
+      }
+     ]
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "About 2 miles, whichever speed you picked ✓"
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "num": "§4",
+  "prompt": "Section 4 · Gate F. You turn down the river. Ahead is the George Washington Bridge, about 212 ft above the water. From the bridge to where you will land is about 6 mi along the river. Suppose you came down at a steady 3.5° from the bridge to the water. How high above the water would you be over the bridge?",
+  "given": [
+   {
+    "v": "6 mi",
+    "k": "bridge to landing, along the river"
+   },
+   {
+    "v": "3.5°",
+    "k": "a steady glide"
+   },
+   {
+    "v": "212 ft",
+    "k": "the bridge above the water"
+   }
+  ],
+  "want": "the height over the bridge, in feet",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the triangle. Not every label belongs.",
+    "cards": [
+     {
+      "t": "ground = 6 mi",
+      "why": "6 mi is measured along the river, from the bridge to where you land: the ground.",
+      "ink": 2
+     },
+     {
+      "t": "θ = 3.5°",
+      "why": "A steady 3.5° glide, down to the water where you land.",
+      "ink": 1
+     },
+     {
+      "t": "height = ?",
+      "why": "How high above the water you would be over the bridge: the side going up. That is what you find.",
+      "ink": 6
+     },
+     {
+      "t": "height = 212 ft",
+      "why": "212 ft is the bridge itself. You want how high the plane would be above the water.",
+      "ink": 6
+     },
+     {
+      "t": "path = 6 mi",
+      "why": "6 mi is measured along the river, not along the slanted glide.",
+      "ink": 3
+     }
+    ],
+    "zones": [
+     {
+      "id": "g",
+      "accept": 1539434621
+     },
+     {
+      "id": "t",
+      "accept": 1081411552
+     },
+     {
+      "id": "h",
+      "accept": 2845727706
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a ratio",
+    "label": "Plan 2: The ratio",
+    "ask": "Which ratio uses the sides you have? Drag it onto your paper.",
+    "dropText": "Drag the ratio here",
+    "cards": [
+     {
+      "t": "tan θ = height / ground",
+      "why": "Height and ground are the two sides next to the right angle: tan."
+     },
+     {
+      "t": "sin θ = height / path",
+      "why": "sin needs the path, the slanted side. Here you know the height and the ground: tan."
+     },
+     {
+      "t": "tan θ = ground / height",
+      "why": "Upside down. A climb or glide is a small angle, so height goes on top: tan θ = height ÷ ground."
+     },
+     {
+      "t": "cos θ = ground / path",
+      "why": "cos needs the path, the slanted side. Here you know the height and the ground: tan."
+     }
+    ],
+    "ch": 672049140
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5a: Change 6 mi to feet. ground = ? ft",
+    "answer": 31680,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 0.0011363636363636363,
+      "tol": 0.005,
+      "msg": "1 mi = 5,280 ft, so multiply: 6 × 5,280."
+     }
+    ],
+    "nudges": [
+     "1 mi = 5,280 ft: multiply."
+    ]
+   },
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Plan 5b: Solve for the height, letters only",
+    "ask": "tan θ = height ÷ ground. Change sides, flip: height = …",
+    "options": [
+     "height = ground × tan θ",
+     "height = ground ÷ tan θ",
+     "height = tan θ ÷ ground"
+    ],
+    "ch": 2841918556,
+    "shuffle": true,
+    "nudges": [
+     "The ground divides the height. Change sides, flip: it moves over and multiplies."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: height = ? ft",
+    "answer": 1937.6318063673427,
+    "tol": 1.5,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 0.36697572090290587,
+      "tol": 0.05,
+      "msg": "Less than half a foot? You would hit the bridge. Your 6 is in miles. Change it to feet first."
+     },
+     {
+      "near": 517963.42148283764,
+      "tol": 3000,
+      "msg": "518,000 ft is almost 100 miles up. tan 3.5° = height ÷ ground, so height = ground × tan 3.5°. Multiply."
+     }
+    ],
+    "nudges": [
+     "height = ground × tan θ."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "height = 31,680 × tan 3.5°",
+       "height = 31,680 ÷ tan 3.5°",
+       "height = 6 × tan 3.5°",
+       "height = 31,680 × sin 3.5°"
+      ],
+      "ch": 273973577,
+      "shuffle": true,
+      "nudges": [
+       "Ground in feet, times tan of the angle."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer, one go in the calculator. height = ?",
+      "answer": 1937.6318063673427,
+      "tol": 1.5,
+      "closeBand": 0.02,
+      "traps": [],
+      "nudges": [
+       "31,680 × tan 3.5°, in degree mode."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        360,
+        155
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 360 155\" width=\"360\" height=\"155\" role=\"img\" aria-label=\"Sketch: a right triangle, angle at the bottom left\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M40 122 H250 V30 Z\"/><path d=\"M240 122 V112 H250\" stroke-width=\"1.2\"/><path d=\"M78 122 A38 38 0 0 0 75 106\" stroke-width=\"1.3\"/></g></svg>",
+       "zones": [
+        {
+         "id": "g",
+         "x": 150,
+         "y": 140,
+         "anchor": "middle",
+         "name": "the ground, the bottom side"
+        },
+        {
+         "id": "t",
+         "x": 92,
+         "y": 106,
+         "anchor": "start",
+         "name": "the angle at the bottom left"
+        },
+        {
+         "id": "h",
+         "x": 258,
+         "y": 82,
+         "anchor": "start",
+         "name": "the height, the side going up"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "tan <span class=\"ink-1\">θ</span>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-6\">height</span></span><span><span class=\"ink-2\">ground</span></span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5a",
+      "l": "<span class=\"ink-2\">ground</span>",
+      "r": "= 6 × 5,280",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-2\">31,680 ft</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "5b",
+      "l": "<span class=\"ink-6\">height</span>",
+      "r": "= <span class=\"ink-2\">ground</span> × tan <span class=\"ink-1\">θ</span>",
+      "note": "change sides, flip",
+      "at": [
+       3
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<span class=\"ink-6\">height</span>",
+      "r": "= <span class=\"ink-2\">31,680</span> × tan <span class=\"ink-1\">3.5°</span>",
+      "at": [
+       4,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-6\">1,938 ft</span></span>",
+      "at": [
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "over the bridge",
+    "r": "≈ 1,938 − 212"
+   },
+   {
+    "l": "",
+    "r": "≈ 1,700 ft above it ✓"
+   }
+  ]
+ },
+ {
+  "id": "s26",
+  "num": "§26",
+  "prompt": "Section 26 · Gate G. Reports say you passed less than 900 ft above the bridge. Use 900 ft above the bridge. The bridge is 212 ft above the water. From the bridge to the landing spot is about 6 mi. What was your real glide angle from the bridge to the water?",
+  "given": [
+   {
+    "v": "900 ft",
+    "k": "above the bridge"
+   },
+   {
+    "v": "212 ft",
+    "k": "the bridge above the water"
+   },
+   {
+    "v": "6 mi",
+    "k": "bridge to landing"
+   }
+  ],
+  "want": "the glide angle θ, to the nearest tenth of a degree",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the triangle. Not every label belongs.",
+    "cards": [
+     {
+      "t": "height = 900 + 212",
+      "why": "900 ft above the bridge, and the bridge is 212 ft above the water: your height above the water.",
+      "ink": 6
+     },
+     {
+      "t": "ground = 6 mi",
+      "why": "6 mi along the river, from the bridge to the landing spot.",
+      "ink": 2
+     },
+     {
+      "t": "θ = ?",
+      "why": "Your real glide angle is what you find.",
+      "ink": 1
+     },
+     {
+      "t": "height = 900 ft",
+      "why": "900 ft is above the bridge, not above the water. Your height above the water is 900 + 212.",
+      "ink": 6
+     },
+     {
+      "t": "path = 6 mi",
+      "why": "6 mi is measured along the river: the ground.",
+      "ink": 3
+     }
+    ],
+    "zones": [
+     {
+      "id": "h",
+      "accept": 601610068
+     },
+     {
+      "id": "g",
+      "accept": 1539434621
+     },
+     {
+      "id": "t",
+      "accept": 1264366553
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a ratio",
+    "label": "Plan 2: The ratio",
+    "ask": "Which ratio uses the sides you know? Drag it onto your paper.",
+    "dropText": "Drag the ratio here",
+    "cards": [
+     {
+      "t": "tan θ = height / ground",
+      "why": "Height and ground are the two sides next to the right angle: tan."
+     },
+     {
+      "t": "sin θ = height / path",
+      "why": "sin needs the path, the slanted side. Here you know the height and the ground: tan."
+     },
+     {
+      "t": "tan θ = ground / height",
+      "why": "Upside down. A climb or glide is a small angle, so height goes on top: tan θ = height ÷ ground."
+     },
+     {
+      "t": "cos θ = ground / path",
+      "why": "cos needs the path, the slanted side. Here you know the height and the ground: tan."
+     }
+    ],
+    "ch": 672049140
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5a: Your height above the water. height = ? ft",
+    "answer": 1112,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 900,
+      "tol": 0.005,
+      "msg": "900 ft is above the bridge, not above the water. Your height above the water is 900 + 212."
+     },
+     {
+      "near": 688,
+      "tol": 0.005,
+      "msg": "The bridge is under you: add it. 900 + 212."
+     }
+    ],
+    "nudges": [
+     "height above water = height above bridge + bridge height."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5b: Change 6 mi to feet. ground = ? ft",
+    "answer": 31680,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 0.0011363636363636363,
+      "tol": 0.005,
+      "msg": "1 mi = 5,280 ft, so multiply: 6 × 5,280."
+     }
+    ],
+    "nudges": [
+     "1 mi = 5,280 ft: multiply."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: θ = ? (nearest tenth of a degree)",
+    "answer": 2.010314383196667,
+    "tol": 0.06,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 1.6272833223935903,
+      "tol": 0.05,
+      "msg": "900 ft is above the bridge, not above the water. Your height above the water is 900 + 212."
+     },
+     {
+      "near": 87.98968561680334,
+      "tol": 0.6,
+      "msg": "88° is almost straight down. Your ratio is upside down: tan θ = height ÷ ground."
+     },
+     {
+      "near": 0.03508660498698081,
+      "tol": 0.004,
+      "msg": "Is your calculator in degree mode? (sin 30 must show 0.5.) Then press the inverse key on your ratio."
+     }
+    ],
+    "nudges": [
+     "θ = tan⁻¹(height ÷ ground)."
+    ],
+    "sub": [
+     {
+      "tool": "choice",
+      "stack": true,
+      "label": "Plan 6: Substitute",
+      "ask": "Put the numbers in. Which is it?",
+      "options": [
+       "θ = tan⁻¹(1,112 / 31,680)",
+       "θ = tan⁻¹(900 / 31,680)",
+       "θ = tan⁻¹(31,680 / 1,112)",
+       "θ = sin⁻¹(1,112 / 31,680)"
+      ],
+      "ch": 753653488,
+      "shuffle": true,
+      "nudges": [
+       "Height above the water on top, ground on the bottom, both in feet."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6: Answer, one go in the calculator. θ = ?",
+      "answer": 2.010314383196667,
+      "tol": 0.06,
+      "closeBand": 0.02,
+      "traps": [],
+      "nudges": [
+       "Is your calculator in degree mode? (sin 30 must show 0.5.) Then press the inverse key on your ratio."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        360,
+        155
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 360 155\" width=\"360\" height=\"155\" role=\"img\" aria-label=\"Sketch: a right triangle, angle at the bottom left\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M40 122 H250 V30 Z\"/><path d=\"M240 122 V112 H250\" stroke-width=\"1.2\"/><path d=\"M78 122 A38 38 0 0 0 75 106\" stroke-width=\"1.3\"/></g></svg>",
+       "zones": [
+        {
+         "id": "h",
+         "x": 258,
+         "y": 82,
+         "anchor": "start",
+         "name": "the height, the side going up"
+        },
+        {
+         "id": "g",
+         "x": 150,
+         "y": 140,
+         "anchor": "middle",
+         "name": "the ground, the bottom side"
+        },
+        {
+         "id": "t",
+         "x": 92,
+         "y": 106,
+         "anchor": "start",
+         "name": "the angle at the bottom left"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "tan <span class=\"ink-1\">θ</span>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-6\">height</span></span><span><span class=\"ink-2\">ground</span></span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5a",
+      "l": "<span class=\"ink-6\">height</span>",
+      "r": "= 900 + 212",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-6\">1,112 ft</span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "5b",
+      "l": "<span class=\"ink-2\">ground</span>",
+      "r": "= 6 × 5,280",
+      "at": [
+       3
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"ink-2\">31,680 ft</span>",
+      "at": [
+       3
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<span class=\"ink-1\">θ</span>",
+      "r": "= tan⁻¹(<span class=\"fr\"><span><span class=\"ink-6\">1,112</span></span><span><span class=\"ink-2\">31,680</span></span></span>)",
+      "at": [
+       4,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-1\">2.0°</span></span>",
+      "at": [
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "About 2°: flatter than the steady 3.5°, a long, flat glide ✓"
+   }
+  ]
+ },
+ {
+  "id": "s30",
+  "num": "§30",
+  "prompt": "Section 30 · Turn back now. Investigators later tested this in a flight simulator. Pilots turned back the instant the birds hit. They tried 13 times. 7 times, they made it to the runway. What percent of the tries made it?",
+  "given": [
+   {
+    "v": "13",
+    "k": "tries"
+   },
+   {
+    "v": "7",
+    "k": "made it"
+   }
+  ],
+  "want": "the percent that made it",
+  "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a formula",
+    "label": "Plan 2: The formula",
+    "ask": "Which formula gives the percent? Drag it onto your paper.",
+    "dropText": "Drag the formula here",
+    "cards": [
+     {
+      "t": "percent = part ÷ whole × 100",
+      "why": "The part that made it, over all the tries, as a number out of 100."
+     },
+     {
+      "t": "percent = whole ÷ part × 100",
+      "why": "A percent can not be more than 100%. Divide made it by all the tries."
+     },
+     {
+      "t": "percent = part ÷ whole",
+      "why": "That is a decimal, not a percent yet. Multiply by 100."
+     }
+    ],
+    "ch": 912672360
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: percent = ? %",
+    "answer": 53.84615384615385,
+    "tol": 0.6,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 185.71428571428572,
+      "tol": 1,
+      "msg": "A percent can not be more than 100%. You divided 13 by 7. Divide made it by tries: 7 ÷ 13."
+     },
+     {
+      "near": 0.5384615384615384,
+      "tol": 0.006,
+      "msg": "0.54 is not a percent yet. Multiply by 100."
+     }
+    ],
+    "nudges": [
+     "made it ÷ tries, then × 100."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "percent",
+      "r": "= <span class=\"fr\"><span>part</span><span>whole</span></span> × 100",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "percent",
+      "r": "= <span class=\"fr\"><span>7</span><span>13</span></span> × 100",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\">54%</span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "About half ✓"
+   }
+  ]
+ },
+ {
+  "id": "s40",
+  "num": "§40",
+  "prompt": "Section 40 · Restart the engines. Will a restart save you? Look at the clock. The birds hit at 3:27:11. You will touch the water at 3:30:43. How many seconds is it from the birds to the water?",
+  "given": [
+   {
+    "v": "3:27:11",
+    "k": "the birds"
+   },
+   {
+    "v": "3:30:43",
+    "k": "the water"
+   }
+  ],
+  "want": "the time, in seconds",
+  "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a method",
+    "label": "Plan 2: The method",
+    "ask": "How do you find the seconds between two clock times? Drag it onto your paper.",
+    "dropText": "Drag the method here",
+    "cards": [
+     {
+      "t": "whole minutes × 60, then add the seconds left over",
+      "why": "1 minute is 60 seconds. Count the whole minutes, then the rest."
+     },
+     {
+      "t": "subtract the times like normal numbers: 33,043 − 32,711",
+      "why": "Time is not like other numbers: 1 minute is 60 seconds, not 100."
+     },
+     {
+      "t": "subtract only the seconds: 43 − 11",
+      "why": "That skips the minutes. There are also 3 whole minutes."
+     }
+    ],
+    "ch": 3363284577
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5a: 3:27:11 to 3:30:11 is 3 whole minutes. In seconds = ?",
+    "answer": 180,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 300,
+      "tol": 0.005,
+      "msg": "1 minute is 60 seconds, not 100: 3 × 60."
+     },
+     {
+      "near": 3,
+      "tol": 0.005,
+      "msg": "3 minutes, but in seconds: 3 × 60."
+     }
+    ],
+    "nudges": [
+     "1 minute = 60 seconds."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5b: 3:30:11 to 3:30:43. Seconds = ?",
+    "answer": 32,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [],
+    "nudges": [
+     "43 − 11."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: Add them. Total seconds = ?",
+    "answer": 212,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 332,
+      "tol": 0.005,
+      "msg": "You subtracted the times like normal numbers. 1 minute is 60 seconds, not 100. 3:27:11 to 3:30:11 is 3 minutes: 3 × 60 = 180 s. Then add the rest."
+     },
+     {
+      "near": 32,
+      "tol": 0.005,
+      "msg": "You only subtracted the seconds. There are also 3 minutes: 3 × 60 = 180 s."
+     }
+    ],
+    "nudges": [
+     "180 + 32."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "h": "whole minutes × 60, then add the rest",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "5a",
+      "l": "3:27:11 to 3:30:11",
+      "r": "= 3 × 60",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= 180 s",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5b",
+      "l": "3:30:11 to 3:30:43",
+      "r": "= 43 − 11",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= 32 s",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "total",
+      "r": "= 180 + 32",
+      "at": [
+       3
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\">212 s</span>",
+      "at": [
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "About 3½ minutes from the birds to the water ✓"
+   }
+  ]
+ },
+ {
+  "id": "s41",
+  "num": "§41",
+  "prompt": "Section 41 · LaGuardia. You turn back toward LaGuardia. You are at 1,650 ft. Assume you keep coming down at your drop angle, about 6°. At about 6°, how far along the ground can you go before your height runs out? Give miles.",
+  "given": [
+   {
+    "v": "1,650 ft",
+    "k": "your height"
+   },
+   {
+    "v": "6°",
+    "k": "your drop angle"
+   }
+  ],
+  "want": "the ground distance, in miles",
+  "pipeline": [
+   {
+    "tool": "labels",
+    "slot": "sketch",
+    "shuffle": true,
+    "label": "Plan 1, 3, 4: Label your sketch",
+    "ask": "Put each label where it belongs on the triangle. Not every label belongs.",
+    "cards": [
+     {
+      "t": "height = 1,650 ft",
+      "why": "You are at 1,650 ft: the side going up.",
+      "ink": 6
+     },
+     {
+      "t": "θ = 6°",
+      "why": "Your drop angle, about 6°, where your height runs out.",
+      "ink": 1
+     },
+     {
+      "t": "ground = ?",
+      "why": "How far along the ground you can go: the bottom side. That is what you find.",
+      "ink": 2
+     },
+     {
+      "t": "path = ?",
+      "why": "The question asks how far along the ground, the bottom side, not along the slanted path.",
+      "ink": 3
+     },
+     {
+      "t": "ground = 1,650 ft",
+      "why": "1,650 ft is your height: the side going up.",
+      "ink": 2
+     }
+    ],
+    "zones": [
+     {
+      "id": "h",
+      "accept": 1406311437
+     },
+     {
+      "id": "t",
+      "accept": 3069390464
+     },
+     {
+      "id": "g",
+      "accept": 1543324496
+     }
+    ]
+   },
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a ratio",
+    "label": "Plan 2: The ratio",
+    "ask": "Which ratio uses the sides you have? Drag it onto your paper.",
+    "dropText": "Drag the ratio here",
+    "cards": [
+     {
+      "t": "tan θ = height / ground",
+      "why": "Height and ground are the two sides next to the right angle: tan."
+     },
+     {
+      "t": "sin θ = height / path",
+      "why": "sin needs the path, the slanted side. Here you know the height and the ground: tan."
+     },
+     {
+      "t": "tan θ = ground / height",
+      "why": "Upside down. A climb or glide is a small angle, so height goes on top: tan θ = height ÷ ground."
+     },
+     {
+      "t": "cos θ = ground / path",
+      "why": "cos needs the path, the slanted side. Here you know the height and the ground: tan."
+     }
+    ],
+    "ch": 672049140
+   },
+   {
+    "tool": "choice",
+    "stack": true,
+    "label": "Plan 5: Solve for the ground, letters only",
+    "ask": "tan θ = height ÷ ground. Change sides, flip: ground = …",
+    "options": [
+     "ground = height ÷ tan θ",
+     "ground = height × tan θ",
+     "ground = tan θ ÷ height"
+    ],
+    "ch": 2576546108,
+    "shuffle": true,
+    "nudges": [
+     "ground divides the height. Change sides, flip twice: ground = height ÷ tan θ."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: ground = ? mi",
+    "answer": 2.973238891944558,
+    "tol": 0.1,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 0.03284507352052389,
+      "tol": 0.01,
+      "msg": "You multiplied by tan 6°. tan 6° = height ÷ ground, so ground = height ÷ tan 6°. Divide."
+     },
+     {
+      "near": 15698.701349467266,
+      "tol": 150,
+      "msg": "15,700 is in feet, not miles. Divide by 5,280."
+     }
+    ],
+    "nudges": [
+     "ground = height ÷ tan θ, in feet; then divide by 5,280."
+    ],
+    "sub": [
+     {
+      "tool": "numeric",
+      "label": "Plan 6a: In feet. ground = ? ft",
+      "answer": 15698.701349467266,
+      "tol": 60,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 173.42198818836616,
+        "tol": 3,
+        "msg": "You multiplied by tan 6°. tan 6° = height ÷ ground, so ground = height ÷ tan 6°. Divide."
+       }
+      ],
+      "nudges": [
+       "1,650 ÷ tan 6°, in degree mode."
+      ]
+     },
+     {
+      "tool": "numeric",
+      "label": "Plan 6b: In miles. ground = ? mi",
+      "answer": 2.973238891944558,
+      "tol": 0.1,
+      "closeBand": 0.02,
+      "traps": [
+       {
+        "near": 15698.701349467266,
+        "tol": 150,
+        "msg": "15,700 is in feet, not miles. Divide by 5,280."
+       }
+      ],
+      "nudges": [
+       "Divide the feet by 5,280."
+      ]
+     }
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1, 3, 4",
+      "fig": {
+       "vb": [
+        360,
+        155
+       ],
+       "svg": "<svg class=\"wk-sketch\" viewBox=\"0 0 360 155\" width=\"360\" height=\"155\" role=\"img\" aria-label=\"Sketch: a right triangle, angle at the bottom left\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M40 122 H250 V30 Z\"/><path d=\"M240 122 V112 H250\" stroke-width=\"1.2\"/><path d=\"M78 122 A38 38 0 0 0 75 106\" stroke-width=\"1.3\"/></g></svg>",
+       "zones": [
+        {
+         "id": "h",
+         "x": 258,
+         "y": 82,
+         "anchor": "start",
+         "name": "the height, the side going up"
+        },
+        {
+         "id": "t",
+         "x": 92,
+         "y": 106,
+         "anchor": "start",
+         "name": "the angle at the bottom left"
+        },
+        {
+         "id": "g",
+         "x": 150,
+         "y": 140,
+         "anchor": "middle",
+         "name": "the ground, the bottom side"
+        }
+       ]
+      },
+      "slot": "sketch"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "tan <span class=\"ink-1\">θ</span>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-6\">height</span></span><span><span class=\"ink-2\">ground</span></span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "<span class=\"ink-2\">ground</span>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-6\">height</span></span><span>tan <span class=\"ink-1\">θ</span></span></span>",
+      "note": "change sides, flip",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "<span class=\"ink-2\">ground</span>",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-6\">1,650</span></span><span>tan <span class=\"ink-1\">6°</span></span></span>",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ 15,700 ft",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"fr\"><span>15,700</span><span>5,280</span></span> mi",
+      "at": [
+       3,
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\"><span class=\"ink-2\">3 mi</span></span>",
+      "at": [
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "LaGuardia is about 6.5 mi away. 3 mi is not enough ✓"
+   }
+  ]
+ },
+ {
+  "id": "s27",
+  "num": "§27",
+  "prompt": "Section 27 · Teterboro. In the simulator, pilots turned the instant the birds hit. They tried LaGuardia 13 times and Teterboro 2 times. In all, 8 tries made it. What percent of all the tries made it?",
+  "given": [
+   {
+    "v": "13 + 2",
+    "k": "tries, LaGuardia and Teterboro"
+   },
+   {
+    "v": "8",
+    "k": "made it"
+   }
+  ],
+  "want": "the percent that made it",
+  "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a formula",
+    "label": "Plan 2: The formula",
+    "ask": "Which formula gives the percent? Drag it onto your paper.",
+    "dropText": "Drag the formula here",
+    "cards": [
+     {
+      "t": "percent = part ÷ whole × 100",
+      "why": "The part that made it, over all the tries, as a number out of 100."
+     },
+     {
+      "t": "percent = whole ÷ part × 100",
+      "why": "A percent can not be more than 100%. Divide made it by all the tries."
+     },
+     {
+      "t": "percent = part ÷ whole",
+      "why": "That is a decimal, not a percent yet. Multiply by 100."
+     }
+    ],
+    "ch": 912672360
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 5: All the tries. whole = ?",
+    "answer": 15,
+    "tol": 0.005,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 13,
+      "tol": 0.005,
+      "msg": "Teterboro tries count too: 13 + 2."
+     }
+    ],
+    "nudges": [
+     "all tries = LaGuardia tries + Teterboro tries."
+    ]
+   },
+   {
+    "tool": "numeric",
+    "label": "Plan 6: percent = ? %",
+    "answer": 53.333333333333336,
+    "tol": 0.6,
+    "closeBand": 0.02,
+    "traps": [
+     {
+      "near": 187.5,
+      "tol": 1,
+      "msg": "A percent can not be more than 100%. You divided 15 by 8. Divide made it by all tries: 8 ÷ 15."
+     },
+     {
+      "near": 0.5333333333333333,
+      "tol": 0.006,
+      "msg": "0.53 is not a percent yet. Multiply by 100."
+     }
+    ],
+    "nudges": [
+     "made it ÷ tries, then × 100."
+    ]
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "2",
+      "slot": "model",
+      "l": "percent",
+      "r": "= <span class=\"fr\"><span>part</span><span>whole</span></span> × 100",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "whole",
+      "r": "= 13 + 2",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= 15",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "6",
+      "l": "percent",
+      "r": "= <span class=\"fr\"><span>8</span><span>15</span></span> × 100",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "≈ <span class=\"wk-box\">53%</span>",
+      "at": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "About half ✓"
+   }
+  ]
+ }
+], { layout:'work', reference:"<div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Find an angle</div><div class=\"rc-s\" style=\"font-size:.8rem\">height &amp; ground: θ = tan⁻¹(height ÷ ground)<br>height &amp; path: θ = sin⁻¹(height ÷ path)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Find a side</div><div class=\"rc-s\" style=\"font-size:.8rem\">height = ground × tan θ<br>ground = height ÷ tan θ</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Distance, speed, time</div><div class=\"rc-s\" style=\"font-size:.8rem\">distance = speed × time<br>seconds left = height ÷ feet dropped each second</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Units</div><div class=\"rc-s\" style=\"font-size:.8rem\">feet = miles × 5,280<br>miles = feet ÷ 5,280</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Change in height</div><div class=\"rc-s\" style=\"font-size:.8rem\">gained = higher − lower<br>above water = above bridge + bridge</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Clock · Percent</div><div class=\"rc-s\" style=\"font-size:.8rem\">minutes × 60, then add the seconds<br>percent = part ÷ whole × 100</div></div></div><div class=\"ref-note\">Degree mode: sin 30 must show 0.5. The section numbers match the letter-size booklet (Flight1549_Letter). The paper shows how your work could look; your flight log is still where you record each section you visit.</div>" });
 </script>
 </body>
 </html>

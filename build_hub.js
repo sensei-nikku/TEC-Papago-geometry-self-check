@@ -47,7 +47,7 @@ const TERM2={id:'sy2627-term2',name:'SY2627 Term 2',weeks:[
   ['W4 · L3','Angles of Elevation & Depression','week4-lesson3-elevation-depression.html','Sketch it from the words, move an angle of depression to the bottom, then find the side or the angle.']]],
  ['Week 5 — Midterm: Miracle on the Hudson',[
   ['W5 · Pre-Test','Miracle on the Hudson — Pre-Test','hudson-pretest.html','Four-problem readiness check: set up the triangle, pick the ratio, solve.'],
-  ['W5 · Project','Miracle on the Hudson — Project','hudson-project.html','Reconstruct the flight path from the NTSB data.']]],
+  ['W5 · Project','Miracle on the Hudson — Choose Your Path','hudson-project.html','Check the choose-your-path booklet: gates A–G and the side trips, by section number.']]],
  ['Week 6 — Coordinate Geometry',[
   ['W6 · L1','Slope: Parallel & Perpendicular Lines','week6-lesson1-par-perp.html','Parallel, perpendicular, or neither from the slopes; write a perpendicular line through a point.'],
   ['W6 · L2','Distance, Partitioning, Perimeter & Area','week6-lesson2-distance-partition.html','Distance (decimal and exact), midpoints, partition points, and perimeter and area on the grid.'],
@@ -86,7 +86,7 @@ const TERM3={id:'sy2627-term3',name:'SY2627 Term 3',weeks:[
  ['Week 5 — Midterm: Miracle on the Hudson',[
   ['W5 · D1','Retakes and Remediation',null,''],
   ['W5 · Pre-Test','Miracle on the Hudson — Pre-Test','hudson-pretest.html','Four-problem readiness check: set up the triangle, pick the ratio, solve.'],
-  ['W5 · D2–D3','Miracle on the Hudson — Project','hudson-project.html','Reconstruct the flight path from the NTSB data.'],
+  ['W5 · D2–D3','Miracle on the Hudson — Choose Your Path','hudson-project.html','Check the choose-your-path booklet: gates A–G and the side trips, by section number.'],
   ['W5 · D4','Catch-up',null,'']]],
  ['Week 6 — Coordinate Geometry',[
   ['W6 · D1','Slope: Parallel & Perpendicular Lines','week6-lesson1-par-perp.html','Parallel, perpendicular, or neither from the slopes; write a perpendicular line through a point.'],

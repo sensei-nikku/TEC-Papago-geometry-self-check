@@ -21,7 +21,7 @@
 (function (global) {
   'use strict';
 
-  var ENGINE_VERSION = '1.6.0';   // 1.1.0 locked-in rows (tool.entry); 1.2.0 choice stack layout;
+  var ENGINE_VERSION = '1.6.1';   // 1.6.1 numeric reads thousands commas   // 1.1.0 locked-in rows (tool.entry); 1.2.0 choice stack layout;
                                   // 1.3.0 split shell, per-step miss limits, two-level nudges;
                                   // 1.4.0 coarse-first sub-step ladders (step.sub);
                                   // 1.5.0 work shell: suggested work left, question right, f button (opt-in);
@@ -723,7 +723,8 @@ K.tool('numeric', {
       '<button class="btn btn-go" onclick="K.act(\''+ref.p+'\','+ref.s+',\'check\')">Check</button></div>';
   },
   check: function(step, st){
-    var v=parseFloat(st.val);
+    // thousands commas are fine (23,760 reads as 23760); a comma that is not a thousands separator is left alone
+    var v=parseFloat((''+st.val).replace(/,(?=\d{3}(?!\d))/g,''));
     if(isNaN(v)) return {fb:{t:'err',m:'Enter a number.'}, tier:'soft'};   // 'soft' = doesn't count toward redirect
     var tol = step.tol!=null ? step.tol : 0.5;
     var diff = Math.abs(v - step.answer);

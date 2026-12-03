@@ -19,14 +19,16 @@ A(d.querySelectorAll('.qd').length===4,'Pre-Test: 4 problems');
 A(d.querySelector('.orient-grid .orient-card svg polygon'),'Pre-Test: Q1 orient grid mounts');
 A(d.querySelectorAll('.orient-card').length===4,'Pre-Test: Q1 has 4 orientation candidates');
 
-d=loadChecker('checkers/hudson-project.html');
-A(d.querySelectorAll('.qd').length===6,'Project: 6 problems, Q1-Q6, matching the packet');
-A(d.getElementById('hdrDots').textContent==='Q1Q2Q3Q4Q5Q6','Project: numbering matches the packet');
-// Coarse first: the project checker asks the big move and shows NO scaffolding
-// until a miss opens the ladder. The orientation picker is rung b, not step 1.
-A(!d.querySelector('.orient-grid'),'Project: no orientation grid before a miss');
-A(!d.querySelector('.lab-stage'),'Project: no triangle before a miss');
-A(/The height above the ground/.test(d.getElementById('ckRail').textContent),'Project: Q1 asks the big move');
+// The project checker follows the choose-your-path booklet now (rebuilt Dec 3, 2026): it has its own test,
+// tests/hudson-project-test.js. Here: it mounts on the kit and matches the booklet's section numbers.
+(function(){
+  const dom=new JSDOM('<!DOCTYPE html><body><div id="hdrDots"></div><main id="main"></main></body>',{runScripts:'dangerously'});
+  const w=dom.window; w.scrollTo=()=>{}; w.HTMLElement.prototype.scrollIntoView=function(){};
+  ['js/checker-kit.js','js/tool-drag.js'].forEach(f=>w.eval(fs.readFileSync(path.join(root,f),'utf8')));
+  const src=fs.readFileSync(path.join(root,'checkers/hudson-project.html'),'utf8').split('<script>'); w.eval(src[src.length-1].split('</script>')[0]);
+  A(w.K.layout()==='work','Project: paper format');
+  A(w.document.getElementById('hdrDots').textContent==='§38§3§12§37§29§4§26§30§40§41§27','Project: one problem per booklet computation, by section number');
+})();
 
 // Unit 4 Day 1 area checker — mounts on the kit with persistent figures
 (function(){
