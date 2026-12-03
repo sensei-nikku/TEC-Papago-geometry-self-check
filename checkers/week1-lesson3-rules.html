@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Week 1, Lesson 3 — Probability Rules &amp; Independence Checker</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
 <style>
 .pt{border-collapse:collapse;font-size:.92rem;text-align:center}
@@ -24,13 +24,13 @@
 <main class="main wide" id="main"><noscript><p>This checker needs JavaScript. Work the Learning Lab on paper and check with your teacher.</p></noscript></main>
 
 <script src="../js/checker-kit.js"></script>
+<script src="../js/tool-drag.js"></script>
 <script src="../js/tool-fraction.js"></script>
 <script>
-/* Week 1 Lesson 3 Learning Lab.  Engine v1.4.0, split layout, coarse first.
-   Together T-1 to T-3, Alone A-1 to A-4, easy to hard.
-   Answer straight; a miss opens the ladder (the Rules Plan, one move at a time).
-   Contexts are new to this lab (store, residents, apartments, flu, employees).
-   Choice answers are djb2 hashes. */
+/* Week 1 Lesson 3 Learning Lab, paper format. Suggested work on parchment on the left fills in as each step
+   is checked; the question (and table) on the right; the f button opens the Rules Plan. Drag in the rule (or
+   the independence test), then answer; a miss opens the plan one move at a time. Choice and drag answers are
+   djb2 hashes. Built by build_w1l3.js from data/week1-lesson3-rules.json. */
 K.run([
  {
   "id": "t1",
@@ -47,8 +47,31 @@ K.run([
    }
   ],
   "want": "ℙ(online ∩ card), as a simplified fraction",
-  "reference": "<div class=\"surf-label\">The Rules Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">ℙ(A)·ℙ(B | A)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">ℙ(A) + ℙ(B) − ℙ(A ∩ B)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">independent?</div><div class=\"rc-s\">ℙ(B | A) = ℙ(B) ?</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Group &amp; count</div><div class=\"rc-s\">top over the group (the bottom)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Missing piece</div><div class=\"rc-s\">product: × reciprocal · sum: add the inverse</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Equal?</div><div class=\"rc-s\">yes: independent · no: not</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Which rule connects the pieces? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)  (product rule)",
+      "why": "“And” (∩) with one piece given: multiply. ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)."
+     },
+     {
+      "t": "ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)  (addition rule)",
+      "why": "That finds “or” (∪). This asks for “and” (∩): the product rule."
+     },
+     {
+      "t": "ℙ(A ∩ B) = ℙ(A) + ℙ(B)",
+      "why": "“And” never adds: both together can not be more likely than one alone."
+     }
+    ],
+    "ch": 1729397485
+   },
    {
     "tool": "fraction",
     "label": "Your answer, as a simplified fraction",
@@ -76,23 +99,6 @@ K.run([
      "Top over bottom, then simplify."
     ],
     "sub": [
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Which rule connects the pieces?",
-      "options": [
-       "ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)  (product rule)",
-       "ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)  (addition rule)",
-       "ℙ(A ∩ B) = ℙ(A) + ℙ(B)"
-      ],
-      "ch": 1729397485,
-      "shuffle": true,
-      "nudges": [
-       "“And” (∩) is a product. “Or” (∪) is the addition rule. Which symbol is in the question — or in what you were given?",
-       "Check the reference card: and / or / independent?"
-      ]
-     },
      {
       "tool": "fraction",
       "label": "First factor: ℙ(online) as a fraction",
@@ -139,6 +145,38 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(online ∩ card)",
+      "r": "= ℙ(online)·ℙ(card | online)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2",
+      "l": "",
+      "r": "= (<span class=\"fr\"><span>2</span><span>5</span></span>)(<span class=\"fr\"><span>3</span><span>4</span></span>)",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "tag": "3",
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>3</span><span>10</span></span></span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -160,8 +198,31 @@ K.run([
    }
   ],
   "want": "ℙ(pet ∪ garden), as a simplified fraction",
-  "reference": "<div class=\"surf-label\">The Rules Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">ℙ(A)·ℙ(B | A)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">ℙ(A) + ℙ(B) − ℙ(A ∩ B)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">independent?</div><div class=\"rc-s\">ℙ(B | A) = ℙ(B) ?</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Group &amp; count</div><div class=\"rc-s\">top over the group (the bottom)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Missing piece</div><div class=\"rc-s\">product: × reciprocal · sum: add the inverse</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Equal?</div><div class=\"rc-s\">yes: independent · no: not</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Which rule connects the pieces? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)  (product rule)",
+      "why": "That finds “and” (∩). This one is about “or” (∪): the addition rule."
+     },
+     {
+      "t": "ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)  (addition rule)",
+      "why": "“Or” (∪): add the two, then take the overlap away once so it is not counted twice."
+     },
+     {
+      "t": "ℙ(A ∩ B) = ℙ(A) + ℙ(B)",
+      "why": "That adds for “and”, which never works. This one is about “or” (∪): add, then take the overlap away."
+     }
+    ],
+    "ch": 2719745400
+   },
    {
     "tool": "fraction",
     "label": "Your answer, as a simplified fraction",
@@ -189,23 +250,6 @@ K.run([
      "Top over bottom, then simplify."
     ],
     "sub": [
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Which rule connects the pieces?",
-      "options": [
-       "ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)  (product rule)",
-       "ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)  (addition rule)",
-       "ℙ(A ∩ B) = ℙ(A) + ℙ(B)"
-      ],
-      "ch": 2719745400,
-      "shuffle": true,
-      "nudges": [
-       "“And” (∩) is a product. “Or” (∪) is the addition rule. Which symbol is in the question — or in what you were given?",
-       "Check the reference card: and / or / independent?"
-      ]
-     },
      {
       "tool": "fraction",
       "label": "ℙ(pet) + ℙ(garden)",
@@ -240,6 +284,46 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(pet ∪ garden)",
+      "r": "= ℙ(pet) + ℙ(garden) − ℙ(pet ∩ garden)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2",
+      "l": "",
+      "r": "= <span class=\"fr\"><span>2</span><span>5</span></span> + <span class=\"fr\"><span>1</span><span>4</span></span> − <span class=\"fr\"><span>1</span><span>10</span></span>",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"fr\"><span>13</span><span>20</span></span> − <span class=\"fr\"><span>1</span><span>10</span></span>",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "tag": "3",
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>11</span><span>20</span></span></span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -254,8 +338,31 @@ K.run([
    }
   ],
   "want": "compare ℙ(pet | ground) with ℙ(pet)",
-  "reference": "<div class=\"surf-label\">The Rules Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">ℙ(A)·ℙ(B | A)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">ℙ(A) + ℙ(B) − ℙ(A ∩ B)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">independent?</div><div class=\"rc-s\">ℙ(B | A) = ℙ(B) ?</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Group &amp; count</div><div class=\"rc-s\">top over the group (the bottom)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Missing piece</div><div class=\"rc-s\">product: × reciprocal · sum: add the inverse</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Equal?</div><div class=\"rc-s\">yes: independent · no: not</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a test",
+    "label": "Plan 1: The test",
+    "ask": "Independent means knowing one does not change the other. Which test shows that? Drag it onto your paper.",
+    "dropText": "Drag the test here",
+    "ch": 493506386,
+    "cards": [
+     {
+      "t": "ℙ(pet | ground) = ℙ(pet) ?",
+      "why": "Knowing ground, is pet any more or less likely than overall? Compare ℙ(pet | ground) with ℙ(pet)."
+     },
+     {
+      "t": "ℙ(pet | ground) = ℙ(ground | pet) ?",
+      "why": "That flips the “given”. Compare the chance of pet when you know ground with the chance of pet overall."
+     },
+     {
+      "t": "ℙ(pet ∩ ground) = ℙ(pet) + ℙ(ground) ?",
+      "why": "“And” never adds. The test is whether knowing ground changes ℙ(pet)."
+     }
+    ]
+   },
    {
     "tool": "fraction",
     "label": "ℙ(pet | ground), simplified",
@@ -418,6 +525,60 @@ K.run([
      "Compare your two fractions. Same value means independent."
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(pet | ground)",
+      "r": "= ℙ(pet) ?",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2",
+      "l": "ℙ(pet | ground)",
+      "r": "= <span class=\"fr\"><span>10</span><span>40</span></span>",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>1</span><span>4</span></span></span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "3",
+      "l": "ℙ(pet)",
+      "r": "= <span class=\"fr\"><span>30</span><span>120</span></span>",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>1</span><span>4</span></span></span></span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "4",
+      "h": "Independent: <span class=\"fr\"><span>1</span><span>4</span></span> = <span class=\"fr\"><span>1</span><span>4</span></span>",
+      "at": [
+       3
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -432,8 +593,31 @@ K.run([
    }
   ],
   "want": "ℙ(vaccinated ∩ flu), as a simplified fraction",
-  "reference": "<div class=\"surf-label\">The Rules Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">ℙ(A)·ℙ(B | A)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">ℙ(A) + ℙ(B) − ℙ(A ∩ B)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">independent?</div><div class=\"rc-s\">ℙ(B | A) = ℙ(B) ?</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Group &amp; count</div><div class=\"rc-s\">top over the group (the bottom)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Missing piece</div><div class=\"rc-s\">product: × reciprocal · sum: add the inverse</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Equal?</div><div class=\"rc-s\">yes: independent · no: not</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Which rule connects the pieces? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)  (product rule)",
+      "why": "“And” (∩) with one piece given: multiply. ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)."
+     },
+     {
+      "t": "ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)  (addition rule)",
+      "why": "That finds “or” (∪). This asks for “and” (∩): the product rule."
+     },
+     {
+      "t": "ℙ(A ∩ B) = ℙ(A) + ℙ(B)",
+      "why": "“And” never adds: both together can not be more likely than one alone."
+     }
+    ],
+    "ch": 1729397485
+   },
    {
     "tool": "fraction",
     "label": "Your answer, as a simplified fraction",
@@ -461,23 +645,6 @@ K.run([
      "Top over bottom, then simplify."
     ],
     "sub": [
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Which rule connects the pieces?",
-      "options": [
-       "ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)  (product rule)",
-       "ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)  (addition rule)",
-       "ℙ(A ∩ B) = ℙ(A) + ℙ(B)"
-      ],
-      "ch": 1729397485,
-      "shuffle": true,
-      "nudges": [
-       "“And” (∩) is a product. “Or” (∪) is the addition rule. Which symbol is in the question — or in what you were given?",
-       "Check the reference card: and / or / independent?"
-      ]
-     },
      {
       "tool": "fraction",
       "label": "ℙ(vaccinated)",
@@ -539,6 +706,54 @@ K.run([
      }
     ]
    }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "l": "Table",
+    "r": "= <span class=\"fr\"><span>12</span><span>120</span></span>",
+    "note": "vaccinated and flu"
+   },
+   {
+    "l": "",
+    "r": "= <span class=\"fr\"><span>1</span><span>10</span></span> ✓"
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "0",
+      "h": "V := vaccinated, &nbsp;F := flu"
+     },
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(V ∩ F)",
+      "r": "= ℙ(V)·ℙ(F | V)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2",
+      "l": "",
+      "r": "= (<span class=\"fr\"><span>2</span><span>3</span></span>)(<span class=\"fr\"><span>3</span><span>20</span></span>)",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "tag": "3",
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>1</span><span>10</span></span></span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -553,8 +768,31 @@ K.run([
    }
   ],
   "want": "ℙ(vaccinated ∪ flu), as a simplified fraction",
-  "reference": "<div class=\"surf-label\">The Rules Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">ℙ(A)·ℙ(B | A)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">ℙ(A) + ℙ(B) − ℙ(A ∩ B)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">independent?</div><div class=\"rc-s\">ℙ(B | A) = ℙ(B) ?</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Group &amp; count</div><div class=\"rc-s\">top over the group (the bottom)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Missing piece</div><div class=\"rc-s\">product: × reciprocal · sum: add the inverse</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Equal?</div><div class=\"rc-s\">yes: independent · no: not</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Which rule connects the pieces? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)  (product rule)",
+      "why": "That finds “and” (∩). This one is about “or” (∪): the addition rule."
+     },
+     {
+      "t": "ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)  (addition rule)",
+      "why": "“Or” (∪): add the two, then take the overlap away once so it is not counted twice."
+     },
+     {
+      "t": "ℙ(A ∩ B) = ℙ(A) + ℙ(B)",
+      "why": "That adds for “and”, which never works. This one is about “or” (∪): add, then take the overlap away."
+     }
+    ],
+    "ch": 2719745400
+   },
    {
     "tool": "fraction",
     "label": "Your answer, as a simplified fraction",
@@ -582,23 +820,6 @@ K.run([
      "Top over bottom, then simplify."
     ],
     "sub": [
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Which rule connects the pieces?",
-      "options": [
-       "ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)  (product rule)",
-       "ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)  (addition rule)",
-       "ℙ(A ∩ B) = ℙ(A) + ℙ(B)"
-      ],
-      "ch": 2719745400,
-      "shuffle": true,
-      "nudges": [
-       "“And” (∩) is a product. “Or” (∪) is the addition rule. Which symbol is in the question — or in what you were given?",
-       "Check the reference card: and / or / independent?"
-      ]
-     },
      {
       "tool": "fraction",
       "label": "ℙ(vaccinated)",
@@ -665,6 +886,42 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "0",
+      "h": "V := vaccinated, &nbsp;F := flu"
+     },
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(V ∪ F)",
+      "r": "= ℙ(V) + ℙ(F) − ℙ(V ∩ F)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2",
+      "l": "",
+      "r": "= <span class=\"fr\"><span>2</span><span>3</span></span> + <span class=\"fr\"><span>1</span><span>4</span></span> − <span class=\"fr\"><span>1</span><span>10</span></span>",
+      "at": [
+       1,
+       2
+      ]
+     },
+     {
+      "tag": "3",
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>49</span><span>60</span></span></span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -679,8 +936,31 @@ K.run([
    }
   ],
   "want": "compare ℙ(flu | vaccinated) with ℙ(flu); then the count if independent",
-  "reference": "<div class=\"surf-label\">The Rules Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">ℙ(A)·ℙ(B | A)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">ℙ(A) + ℙ(B) − ℙ(A ∩ B)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">independent?</div><div class=\"rc-s\">ℙ(B | A) = ℙ(B) ?</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Group &amp; count</div><div class=\"rc-s\">top over the group (the bottom)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Missing piece</div><div class=\"rc-s\">product: × reciprocal · sum: add the inverse</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Equal?</div><div class=\"rc-s\">yes: independent · no: not</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a test",
+    "label": "Plan 1: The test",
+    "ask": "Independent means knowing one does not change the other. Which test shows that? Drag it onto your paper.",
+    "dropText": "Drag the test here",
+    "ch": 687868881,
+    "cards": [
+     {
+      "t": "ℙ(flu | vaccinated) = ℙ(flu) ?",
+      "why": "Knowing vaccinated, is flu any more or less likely than overall? Compare ℙ(flu | vaccinated) with ℙ(flu)."
+     },
+     {
+      "t": "ℙ(flu | vaccinated) = ℙ(vaccinated | flu) ?",
+      "why": "That flips the “given”. Compare the chance of flu when you know vaccinated with the chance of flu overall."
+     },
+     {
+      "t": "ℙ(flu ∩ vaccinated) = ℙ(flu) + ℙ(vaccinated) ?",
+      "why": "“And” never adds. The test is whether knowing vaccinated changes ℙ(flu)."
+     }
+    ]
+   },
    {
     "tool": "fraction",
     "label": "ℙ(flu | vaccinated), simplified",
@@ -880,6 +1160,90 @@ K.run([
      }
     ]
    }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">The table has 12, not 20: vaccinated adults got flu less often than independence predicts.</span>"
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(flu | vaccinated)",
+      "r": "= ℙ(flu) ?",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2",
+      "l": "ℙ(flu | vaccinated)",
+      "r": "= <span class=\"fr\"><span>12</span><span>80</span></span>",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>3</span><span>20</span></span></span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "3",
+      "l": "ℙ(flu)",
+      "r": "= <span class=\"fr\"><span>30</span><span>120</span></span>",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>1</span><span>4</span></span></span></span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "4",
+      "h": "Not independent: <span class=\"fr\"><span>3</span><span>20</span></span> ≠ <span class=\"fr\"><span>1</span><span>4</span></span>",
+      "at": [
+       3
+      ]
+     },
+     {
+      "tag": "5",
+      "l": "count",
+      "r": "= 120·ℙ(vaccinated)·ℙ(flu)",
+      "at": [
+       4,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= 120·<span class=\"fr\"><span>1</span><span>6</span></span>",
+      "at": [
+       4,
+       0
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\">20</span></span>",
+      "at": [
+       4
+      ]
+     }
+    ]
+   }
   ]
  },
  {
@@ -901,8 +1265,31 @@ K.run([
    }
   ],
   "want": "ℙ(weekend ∩ bus), then independent or not",
-  "reference": "<div class=\"surf-label\">The Rules Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">ℙ(A)·ℙ(B | A)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">ℙ(A) + ℙ(B) − ℙ(A ∩ B)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">independent?</div><div class=\"rc-s\">ℙ(B | A) = ℙ(B) ?</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Group &amp; count</div><div class=\"rc-s\">top over the group (the bottom)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Missing piece</div><div class=\"rc-s\">product: × reciprocal · sum: add the inverse</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Equal?</div><div class=\"rc-s\">yes: independent · no: not</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Which rule connects the pieces? Drag it onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)  (product rule)",
+      "why": "That finds “and” (∩). This one is about “or” (∪): the addition rule."
+     },
+     {
+      "t": "ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)  (addition rule)",
+      "why": "“Or” (∪): add the two, then take the overlap away once so it is not counted twice."
+     },
+     {
+      "t": "ℙ(A ∩ B) = ℙ(A) + ℙ(B)",
+      "why": "That adds for “and”, which never works. This one is about “or” (∪): add, then take the overlap away."
+     }
+    ],
+    "ch": 2719745400
+   },
    {
     "tool": "fraction",
     "label": "ℙ(weekend ∩ bus), simplified",
@@ -930,23 +1317,6 @@ K.run([
      "Top over bottom, then simplify."
     ],
     "sub": [
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Which rule connects the pieces?",
-      "options": [
-       "ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)  (product rule)",
-       "ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)  (addition rule)",
-       "ℙ(A ∩ B) = ℙ(A) + ℙ(B)"
-      ],
-      "ch": 2719745400,
-      "shuffle": true,
-      "nudges": [
-       "“And” (∩) is a product. “Or” (∪) is the addition rule. Which symbol is in the question — or in what you were given?",
-       "Check the reference card: and / or / independent?"
-      ]
-     },
      {
       "tool": "fraction",
       "label": "ℙ(weekend) + ℙ(bus)",
@@ -1041,9 +1411,105 @@ K.run([
      "Compare ℙ(bus | weekend) with ℙ(bus) = 1/2."
     ]
    }
+  ],
+  "workCheck": [
+   {
+    "tag": "Check",
+    "h": "ℙ(bus) is <span class=\"fr\"><span>1</span><span>2</span></span>. Knowing it is a weekend changes it to <span class=\"fr\"><span>2</span><span>3</span></span> ✓"
+   }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "0",
+      "h": "W := weekend, &nbsp;B := bus"
+     },
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(W ∪ B)",
+      "r": "= ℙ(W) + ℙ(B) − ℙ(W ∩ B)",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2",
+      "l": "<span class=\"fr\"><span>3</span><span>5</span></span>",
+      "r": "= <span class=\"fr\"><span>3</span><span>10</span></span> + <span class=\"fr\"><span>1</span><span>2</span></span> − ℙ(W ∩ B)",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "l": "<span class=\"fr\"><span>3</span><span>5</span></span>",
+      "r": "= <span class=\"fr\"><span>4</span><span>5</span></span> − ℙ(W ∩ B)",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "l": "ℙ(W ∩ B)",
+      "r": "= <span class=\"fr\"><span>4</span><span>5</span></span> + (−<span class=\"fr\"><span>3</span><span>5</span></span>)",
+      "note": "change sides, change signs",
+      "at": [
+       1
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>1</span><span>5</span></span></span></span>",
+      "at": [
+       1
+      ]
+     },
+     {
+      "tag": "3",
+      "l": "ℙ(W ∩ B)",
+      "r": "= ℙ(W)·ℙ(B | W)",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "<span class=\"fr\"><span>1</span><span>5</span></span>",
+      "r": "= <span class=\"fr\"><span>3</span><span>10</span></span>·ℙ(B | W)",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "l": "ℙ(B | W)",
+      "r": "= <span class=\"fr\"><span>10</span><span>3</span></span>·<span class=\"fr\"><span>1</span><span>5</span></span>",
+      "note": "change sides, flip",
+      "at": [
+       2
+      ]
+     },
+     {
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>2</span><span>3</span></span></span></span>",
+      "at": [
+       2
+      ]
+     },
+     {
+      "tag": "4",
+      "h": "Not independent: <span class=\"fr\"><span>2</span><span>3</span></span> ≠ <span class=\"fr\"><span>1</span><span>2</span></span>",
+      "at": [
+       3
+      ]
+     }
+    ]
+   }
   ]
  }
-], { layout:'split' });
+], { layout:'work', reference:"<div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\" style=\"font-size:.82rem\">ℙ(A ∩ B) = ℙ(A)·ℙ(B | A)</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\" style=\"font-size:.82rem\">ℙ(A ∪ B) = ℙ(A) + ℙ(B) − ℙ(A ∩ B)</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Independent?</div><div class=\"rc-s\" style=\"font-size:.82rem\">ℙ(B | A) = ℙ(B) ?<br>equal: independent · not: not</div></div><div class=\"ref-cell\"><div class=\"rc-t\">From a table</div><div class=\"rc-s\" style=\"font-size:.82rem\">top over the group you are inside</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Missing piece</div><div class=\"rc-s\" style=\"font-size:.8rem\">added: change sides, change signs<br>multiplied: change sides, flip</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Symbols</div><div class=\"rc-s\" style=\"font-size:.8rem\">∩ and · ∪ or · | given</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper. Type a fraction like 3/10.</div>" });
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Week 1, Lesson 2 — Probability from Counts Checker</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
 <style>
 /* two-way table on the work surface */
@@ -25,15 +25,13 @@
 <main class="main wide" id="main"><noscript><p>This checker needs JavaScript. Work the Learning Lab on paper and check with your teacher.</p></noscript></main>
 
 <script src="../js/checker-kit.js"></script>
+<script src="../js/tool-drag.js"></script>
 <script src="../js/tool-fraction.js"></script>
 <script>
-/* Week 1 Lesson 2 Learning Lab.  Engine v1.4.0, split layout.
-   Together T-1 to T-3, Alone A-1 to A-4, essential to complex.
-   COARSE FIRST: each problem asks for the answer straight. Miss it once
-   and the ladder opens, following the Probability Plan on the handout:
-   (Step 0 list Omega), which rule, top, bottom, the fraction.
-   Right pane: the table and the Plan stay on screen the whole problem.
-   Step 5 (say it in words) stays on paper.  Choice answers are djb2 hashes. */
+/* Week 1 Lesson 2 Learning Lab, paper format. Suggested work on parchment on the left fills in as each step
+   is checked; the question and the table are on the right; the f button opens the Probability Plan.
+   Drag in the rule, then answer; a miss opens the Plan (Ω, top, bottom, fraction). Answers are djb2 hashes
+   for choices and drags. Built by build_w1l2.js from data/week1-lesson2-probability.json. */
 K.run([
  {
   "id": "t1",
@@ -50,8 +48,31 @@ K.run([
    }
   ],
   "want": "ℙ(exactly one head), as a simplified fraction",
-  "reference": "<div class=\"surf-label\">The Probability Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Table?</div><div class=\"rc-s\">No table? List Ω.</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Rule</div><div class=\"rc-s\">“given”? Yes: |A ∩ B| / |A|. No: |E| / |Ω|</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Top</div><div class=\"rc-s\">count the outcomes that count</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Bottom</div><div class=\"rc-s\">count the group you are inside</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Fraction</div><div class=\"rc-s\">write the fraction, simplify</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">both</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">either, count once</div></div><div class=\"ref-cell\"><div class=\"rc-t\">ᶜ not</div><div class=\"rc-s\">everything else</div></div><div class=\"ref-cell\"><div class=\"rc-t\">| given</div><div class=\"rc-s\">the group after the bar</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(one head) = |one head| / |Ω|",
+      "why": "No “given”: the group is everyone, so the bottom is |Ω|."
+     },
+     {
+      "t": "ℙ(one head) = |one head| / |heads|",
+      "why": "There is no “given” (no bar), so the bottom is everyone, |Ω|."
+     },
+     {
+      "t": "ℙ(one head) = |Ω| / |one head|",
+      "why": "Upside down: everyone, |Ω|, goes on the bottom. A probability is never more than 1."
+     }
+    ],
+    "ch": 3926778396
+   },
    {
     "tool": "fraction",
     "label": "Your answer, as a simplified fraction",
@@ -94,23 +115,6 @@ K.run([
       ],
       "nudges": [
        "Write every result for coin 1, then coin 2: HH, HT, ..."
-      ]
-     },
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Does it say “given”? Pick the rule that fits.",
-      "options": [
-       "ℙ(one head) = |one head| / |Ω|",
-       "ℙ(one head) = |one head| / |heads|",
-       "ℙ(one head) = |Ω| / |one head|"
-      ],
-      "ch": 3926778396,
-      "shuffle": true,
-      "nudges": [
-       "Look for the word “given” (the bar |). If it is there, the bottom is the group AFTER the bar. If not, the bottom is all of Ω.",
-       "Check the reference card, Step 1."
       ]
      },
      {
@@ -176,6 +180,53 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "0",
+      "l": "Ω",
+      "r": "= {HH, HT, TH, TT}",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(one head)",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|one head|</span></span><span><span class=\"ink-3\">|Ω|</span></span></span>",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2, 3",
+      "l": "",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">2</span></span><span><span class=\"ink-3\">4</span></span></span>",
+      "at": [
+       1,
+       2
+      ]
+     },
+     {
+      "tag": "4",
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>1</span><span>2</span></span></span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "5",
+    "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 1 out of every 2 times you flip two coins, you get exactly one head.</span>"
+   }
   ]
  },
  {
@@ -190,8 +241,31 @@ K.run([
   ],
   "want": "ℙ(job ∩ evening), as a simplified fraction",
   "figure": "<table class=\"pt\"><caption>60 students</caption><tr><th></th><th>Job</th><th>No job</th><th class=\"tot\">Total</th></tr><tr class=\"first\"><th>Morning</th><td>15</td><td>25</td><td class=\"tot\">40</td></tr><tr><th>Evening</th><td>18</td><td>2</td><td class=\"tot\">20</td></tr><tr class=\"last\"><th>Total</th><td>33</td><td>27</td><td class=\"tot\">60</td></tr></table>",
-  "reference": "<div class=\"surf-label\">The Probability Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Table?</div><div class=\"rc-s\">No table? List Ω.</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Rule</div><div class=\"rc-s\">“given”? Yes: |A ∩ B| / |A|. No: |E| / |Ω|</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Top</div><div class=\"rc-s\">count the outcomes that count</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Bottom</div><div class=\"rc-s\">count the group you are inside</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Fraction</div><div class=\"rc-s\">write the fraction, simplify</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">both</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">either, count once</div></div><div class=\"ref-cell\"><div class=\"rc-t\">ᶜ not</div><div class=\"rc-s\">everything else</div></div><div class=\"ref-cell\"><div class=\"rc-t\">| given</div><div class=\"rc-s\">the group after the bar</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(job ∩ evening) = |job ∩ evening| / |Ω|",
+      "why": "No “given”: the group is everyone, so the bottom is |Ω|."
+     },
+     {
+      "t": "ℙ(job ∩ evening) = |job ∩ evening| / |job|",
+      "why": "There is no “given” (no bar), so the bottom is everyone, |Ω|."
+     },
+     {
+      "t": "ℙ(job ∩ evening) = |job ∩ evening| / |evening|",
+      "why": "There is no “given” (no bar), so the bottom is everyone, |Ω|."
+     }
+    ],
+    "ch": 1783198996
+   },
    {
     "tool": "fraction",
     "label": "Your answer, as a simplified fraction",
@@ -219,23 +293,6 @@ K.run([
      "Top over bottom from the steps above, then simplify."
     ],
     "sub": [
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Does it say “given”? Pick the rule that fits.",
-      "options": [
-       "ℙ(job ∩ evening) = |job ∩ evening| / |Ω|",
-       "ℙ(job ∩ evening) = |job ∩ evening| / |job|",
-       "ℙ(job ∩ evening) = |job ∩ evening| / |evening|"
-      ],
-      "ch": 1783198996,
-      "shuffle": true,
-      "nudges": [
-       "Look for the word “given” (the bar |). If it is there, the bottom is the group AFTER the bar. If not, the bottom is all of Ω.",
-       "Check the reference card, Step 1."
-      ]
-     },
      {
       "tool": "numeric",
       "label": "Top: count the outcomes that count",
@@ -309,6 +366,44 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(job ∩ evening)",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|job ∩ evening|</span></span><span><span class=\"ink-3\">|Ω|</span></span></span>",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2, 3",
+      "l": "",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">18</span></span><span><span class=\"ink-3\">60</span></span></span>",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "tag": "4",
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>3</span><span>10</span></span></span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "5",
+    "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 3 out of every 10 students have a job and take evening classes.</span>"
+   }
   ]
  },
  {
@@ -323,8 +418,31 @@ K.run([
   ],
   "want": "ℙ(evening | job), as a simplified fraction",
   "figure": "<table class=\"pt\"><caption>60 students</caption><tr><th></th><th>Job</th><th>No job</th><th class=\"tot\">Total</th></tr><tr class=\"first\"><th>Morning</th><td>15</td><td>25</td><td class=\"tot\">40</td></tr><tr><th>Evening</th><td>18</td><td>2</td><td class=\"tot\">20</td></tr><tr class=\"last\"><th>Total</th><td>33</td><td>27</td><td class=\"tot\">60</td></tr></table>",
-  "reference": "<div class=\"surf-label\">The Probability Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Table?</div><div class=\"rc-s\">No table? List Ω.</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Rule</div><div class=\"rc-s\">“given”? Yes: |A ∩ B| / |A|. No: |E| / |Ω|</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Top</div><div class=\"rc-s\">count the outcomes that count</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Bottom</div><div class=\"rc-s\">count the group you are inside</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Fraction</div><div class=\"rc-s\">write the fraction, simplify</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">both</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">either, count once</div></div><div class=\"ref-cell\"><div class=\"rc-t\">ᶜ not</div><div class=\"rc-s\">everything else</div></div><div class=\"ref-cell\"><div class=\"rc-t\">| given</div><div class=\"rc-s\">the group after the bar</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(evening | job) = |evening ∩ job| / |job|",
+      "why": "There is a “given”: you are inside that group, so its count, |job|, is the bottom."
+     },
+     {
+      "t": "ℙ(evening | job) = |evening ∩ job| / |evening|",
+      "why": "You flipped the “given”. The group AFTER the bar is the bottom: |job|."
+     },
+     {
+      "t": "ℙ(evening | job) = |evening ∩ job| / |Ω|",
+      "why": "There IS a “given”, so the group shrinks to that row or column: the bottom is |job|."
+     }
+    ],
+    "ch": 1672202873
+   },
    {
     "tool": "fraction",
     "label": "Your answer, as a simplified fraction",
@@ -352,23 +470,6 @@ K.run([
      "Top over bottom from the steps above, then simplify."
     ],
     "sub": [
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Does it say “given”? Pick the rule that fits.",
-      "options": [
-       "ℙ(evening | job) = |evening ∩ job| / |job|",
-       "ℙ(evening | job) = |evening ∩ job| / |evening|",
-       "ℙ(evening | job) = |evening ∩ job| / |Ω|"
-      ],
-      "ch": 1672202873,
-      "shuffle": true,
-      "nudges": [
-       "Look for the word “given” (the bar |). If it is there, the bottom is the group AFTER the bar. If not, the bottom is all of Ω.",
-       "Check the reference card, Step 1."
-      ]
-     },
      {
       "tool": "numeric",
       "label": "Top: count the outcomes that count",
@@ -442,6 +543,44 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(evening | job)",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|evening ∩ job|</span></span><span><span class=\"ink-3\">|job|</span></span></span>",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2, 3",
+      "l": "",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">18</span></span><span><span class=\"ink-3\">33</span></span></span>",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "tag": "4",
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>6</span><span>11</span></span></span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "5",
+    "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 6 out of every 11 students with a job take evening classes.</span>"
+   }
   ]
  },
  {
@@ -456,8 +595,31 @@ K.run([
   ],
   "want": "ℙ(sportsᶜ), as a simplified fraction",
   "figure": "<table class=\"pt\"><caption>150 streaming subscribers</caption><tr><th></th><th>Sports</th><th>No sports</th><th class=\"tot\">Total</th></tr><tr class=\"first\"><th>Under 30</th><td>24</td><td>36</td><td class=\"tot\">60</td></tr><tr><th>30 and over</th><td>45</td><td>45</td><td class=\"tot\">90</td></tr><tr class=\"last\"><th>Total</th><td>69</td><td>81</td><td class=\"tot\">150</td></tr></table>",
-  "reference": "<div class=\"surf-label\">The Probability Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Table?</div><div class=\"rc-s\">No table? List Ω.</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Rule</div><div class=\"rc-s\">“given”? Yes: |A ∩ B| / |A|. No: |E| / |Ω|</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Top</div><div class=\"rc-s\">count the outcomes that count</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Bottom</div><div class=\"rc-s\">count the group you are inside</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Fraction</div><div class=\"rc-s\">write the fraction, simplify</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">both</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">either, count once</div></div><div class=\"ref-cell\"><div class=\"rc-t\">ᶜ not</div><div class=\"rc-s\">everything else</div></div><div class=\"ref-cell\"><div class=\"rc-t\">| given</div><div class=\"rc-s\">the group after the bar</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(sportsᶜ) = |sportsᶜ| / |Ω|",
+      "why": "No “given”: the group is everyone, so the bottom is |Ω|."
+     },
+     {
+      "t": "ℙ(sportsᶜ) = |sports| / |Ω|",
+      "why": "ᶜ means not. The top is the event itself: |sportsᶜ|."
+     },
+     {
+      "t": "ℙ(sportsᶜ) = |sportsᶜ| / |sports|",
+      "why": "There is no “given” (no bar), so the bottom is everyone, |Ω|."
+     }
+    ],
+    "ch": 3231602626
+   },
    {
     "tool": "fraction",
     "label": "Your answer, as a simplified fraction",
@@ -478,23 +640,6 @@ K.run([
      "Top over bottom from the steps above, then simplify."
     ],
     "sub": [
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Does it say “given”? Pick the rule that fits.",
-      "options": [
-       "ℙ(sportsᶜ) = |sportsᶜ| / |Ω|",
-       "ℙ(sportsᶜ) = |sports| / |Ω|",
-       "ℙ(sportsᶜ) = |sportsᶜ| / |sports|"
-      ],
-      "ch": 3231602626,
-      "shuffle": true,
-      "nudges": [
-       "Look for the word “given” (the bar |). If it is there, the bottom is the group AFTER the bar. If not, the bottom is all of Ω.",
-       "Check the reference card, Step 1."
-      ]
-     },
      {
       "tool": "numeric",
       "label": "Top: count the outcomes that count",
@@ -556,6 +701,44 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(sportsᶜ)",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|sportsᶜ|</span></span><span><span class=\"ink-3\">|Ω|</span></span></span>",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2, 3",
+      "l": "",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">81</span></span><span><span class=\"ink-3\">150</span></span></span>",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "tag": "4",
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>27</span><span>50</span></span></span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "5",
+    "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 27 out of every 50 subscribers do not watch sports.</span>"
+   }
   ]
  },
  {
@@ -570,8 +753,31 @@ K.run([
   ],
   "want": "ℙ(under 30 ∪ sports), as a simplified fraction",
   "figure": "<table class=\"pt\"><caption>150 streaming subscribers</caption><tr><th></th><th>Sports</th><th>No sports</th><th class=\"tot\">Total</th></tr><tr class=\"first\"><th>Under 30</th><td>24</td><td>36</td><td class=\"tot\">60</td></tr><tr><th>30 and over</th><td>45</td><td>45</td><td class=\"tot\">90</td></tr><tr class=\"last\"><th>Total</th><td>69</td><td>81</td><td class=\"tot\">150</td></tr></table>",
-  "reference": "<div class=\"surf-label\">The Probability Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Table?</div><div class=\"rc-s\">No table? List Ω.</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Rule</div><div class=\"rc-s\">“given”? Yes: |A ∩ B| / |A|. No: |E| / |Ω|</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Top</div><div class=\"rc-s\">count the outcomes that count</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Bottom</div><div class=\"rc-s\">count the group you are inside</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Fraction</div><div class=\"rc-s\">write the fraction, simplify</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">both</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">either, count once</div></div><div class=\"ref-cell\"><div class=\"rc-t\">ᶜ not</div><div class=\"rc-s\">everything else</div></div><div class=\"ref-cell\"><div class=\"rc-t\">| given</div><div class=\"rc-s\">the group after the bar</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(under 30 ∪ sports) = |under 30 ∪ sports| / |Ω|",
+      "why": "No “given”: the group is everyone, so the bottom is |Ω|."
+     },
+     {
+      "t": "ℙ(under 30 ∪ sports) = |under 30 ∪ sports| / |under 30|",
+      "why": "There is no “given” (no bar), so the bottom is everyone, |Ω|."
+     },
+     {
+      "t": "ℙ(under 30 ∪ sports) = |under 30 ∪ sports| / |sports|",
+      "why": "There is no “given” (no bar), so the bottom is everyone, |Ω|."
+     }
+    ],
+    "ch": 2514578272
+   },
    {
     "tool": "fraction",
     "label": "Your answer, as a simplified fraction",
@@ -599,23 +805,6 @@ K.run([
      "Top over bottom from the steps above, then simplify."
     ],
     "sub": [
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Does it say “given”? Pick the rule that fits.",
-      "options": [
-       "ℙ(under 30 ∪ sports) = |under 30 ∪ sports| / |Ω|",
-       "ℙ(under 30 ∪ sports) = |under 30 ∪ sports| / |under 30|",
-       "ℙ(under 30 ∪ sports) = |under 30 ∪ sports| / |sports|"
-      ],
-      "ch": 2514578272,
-      "shuffle": true,
-      "nudges": [
-       "Look for the word “given” (the bar |). If it is there, the bottom is the group AFTER the bar. If not, the bottom is all of Ω.",
-       "Check the reference card, Step 1."
-      ]
-     },
      {
       "tool": "numeric",
       "label": "Top: count the outcomes that count",
@@ -689,6 +878,44 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(under 30 ∪ sports)",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|under 30 ∪ sports|</span></span><span><span class=\"ink-3\">|Ω|</span></span></span>",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2, 3",
+      "l": "",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">105</span></span><span><span class=\"ink-3\">150</span></span></span>",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "tag": "4",
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>7</span><span>10</span></span></span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "5",
+    "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 7 out of every 10 subscribers are under 30 or watch sports.</span>"
+   }
   ]
  },
  {
@@ -703,8 +930,31 @@ K.run([
   ],
   "want": "ℙ(sports | under 30), as a simplified fraction",
   "figure": "<table class=\"pt\"><caption>150 streaming subscribers</caption><tr><th></th><th>Sports</th><th>No sports</th><th class=\"tot\">Total</th></tr><tr class=\"first\"><th>Under 30</th><td>24</td><td>36</td><td class=\"tot\">60</td></tr><tr><th>30 and over</th><td>45</td><td>45</td><td class=\"tot\">90</td></tr><tr class=\"last\"><th>Total</th><td>69</td><td>81</td><td class=\"tot\">150</td></tr></table>",
-  "reference": "<div class=\"surf-label\">The Probability Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Table?</div><div class=\"rc-s\">No table? List Ω.</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Rule</div><div class=\"rc-s\">“given”? Yes: |A ∩ B| / |A|. No: |E| / |Ω|</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Top</div><div class=\"rc-s\">count the outcomes that count</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Bottom</div><div class=\"rc-s\">count the group you are inside</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Fraction</div><div class=\"rc-s\">write the fraction, simplify</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">both</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">either, count once</div></div><div class=\"ref-cell\"><div class=\"rc-t\">ᶜ not</div><div class=\"rc-s\">everything else</div></div><div class=\"ref-cell\"><div class=\"rc-t\">| given</div><div class=\"rc-s\">the group after the bar</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(sports | under 30) = |sports ∩ under 30| / |under 30|",
+      "why": "There is a “given”: you are inside that group, so its count, |under 30|, is the bottom."
+     },
+     {
+      "t": "ℙ(sports | under 30) = |sports ∩ under 30| / |sports|",
+      "why": "You flipped the “given”. The group AFTER the bar is the bottom: |under 30|."
+     },
+     {
+      "t": "ℙ(sports | under 30) = |sports ∩ under 30| / |Ω|",
+      "why": "There IS a “given”, so the group shrinks to that row or column: the bottom is |under 30|."
+     }
+    ],
+    "ch": 1323866537
+   },
    {
     "tool": "fraction",
     "label": "Your answer, as a simplified fraction",
@@ -732,23 +982,6 @@ K.run([
      "Top over bottom from the steps above, then simplify."
     ],
     "sub": [
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Does it say “given”? Pick the rule that fits.",
-      "options": [
-       "ℙ(sports | under 30) = |sports ∩ under 30| / |under 30|",
-       "ℙ(sports | under 30) = |sports ∩ under 30| / |sports|",
-       "ℙ(sports | under 30) = |sports ∩ under 30| / |Ω|"
-      ],
-      "ch": 1323866537,
-      "shuffle": true,
-      "nudges": [
-       "Look for the word “given” (the bar |). If it is there, the bottom is the group AFTER the bar. If not, the bottom is all of Ω.",
-       "Check the reference card, Step 1."
-      ]
-     },
      {
       "tool": "numeric",
       "label": "Top: count the outcomes that count",
@@ -822,6 +1055,44 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(sports | under 30)",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|sports ∩ under 30|</span></span><span><span class=\"ink-3\">|under 30|</span></span></span>",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2, 3",
+      "l": "",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">24</span></span><span><span class=\"ink-3\">60</span></span></span>",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "tag": "4",
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>2</span><span>5</span></span></span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "5",
+    "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 2 out of every 5 subscribers under 30 watch sports.</span>"
+   }
   ]
  },
  {
@@ -836,8 +1107,31 @@ K.run([
   ],
   "want": "ℙ(30+ | no sports), as a simplified fraction",
   "figure": "<table class=\"pt\"><caption>150 streaming subscribers</caption><tr><th></th><th>Sports</th><th>No sports</th><th class=\"tot\">Total</th></tr><tr class=\"first\"><th>Under 30</th><td>24</td><td>36</td><td class=\"tot\">60</td></tr><tr><th>30 and over</th><td>45</td><td>45</td><td class=\"tot\">90</td></tr><tr class=\"last\"><th>Total</th><td>69</td><td>81</td><td class=\"tot\">150</td></tr></table>",
-  "reference": "<div class=\"surf-label\">The Probability Plan — stays on screen</div><div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">Table?</div><div class=\"rc-s\">No table? List Ω.</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Rule</div><div class=\"rc-s\">“given”? Yes: |A ∩ B| / |A|. No: |E| / |Ω|</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Top</div><div class=\"rc-s\">count the outcomes that count</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Bottom</div><div class=\"rc-s\">count the group you are inside</div></div><div class=\"ref-cell\"><div class=\"rc-t\">Fraction</div><div class=\"rc-s\">write the fraction, simplify</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">∩ and</div><div class=\"rc-s\">both</div></div><div class=\"ref-cell\"><div class=\"rc-t\">∪ or</div><div class=\"rc-s\">either, count once</div></div><div class=\"ref-cell\"><div class=\"rc-t\">ᶜ not</div><div class=\"rc-s\">everything else</div></div><div class=\"ref-cell\"><div class=\"rc-t\">| given</div><div class=\"rc-s\">the group after the bar</div></div></div><div class=\"ref-note\">Saying it in words (Step 5 on the handout) goes on your paper.</div>",
   "pipeline": [
+   {
+    "tool": "model",
+    "slot": "model",
+    "shuffle": true,
+    "noun": "a rule",
+    "label": "Plan 1: The rule",
+    "ask": "Does it say “given” (a bar |)? Drag the rule that fits onto your paper.",
+    "dropText": "Drag the rule here",
+    "cards": [
+     {
+      "t": "ℙ(30+ | no sports) = |30+ ∩ no sports| / |no sports|",
+      "why": "There is a “given”: you are inside that group, so its count, |no sports|, is the bottom."
+     },
+     {
+      "t": "ℙ(30+ | no sports) = |30+ ∩ no sports| / |30+|",
+      "why": "You flipped the “given”. The group AFTER the bar is the bottom: |no sports|."
+     },
+     {
+      "t": "ℙ(30+ | no sports) = |30+ ∩ no sports| / |Ω|",
+      "why": "There IS a “given”, so the group shrinks to that row or column: the bottom is |no sports|."
+     }
+    ],
+    "ch": 3912656548
+   },
    {
     "tool": "fraction",
     "label": "Your answer, as a simplified fraction",
@@ -865,23 +1159,6 @@ K.run([
      "Top over bottom from the steps above, then simplify."
     ],
     "sub": [
-     {
-      "tool": "choice",
-      "stack": true,
-      "label": "Which rule?",
-      "ask": "Does it say “given”? Pick the rule that fits.",
-      "options": [
-       "ℙ(30+ | no sports) = |30+ ∩ no sports| / |no sports|",
-       "ℙ(30+ | no sports) = |30+ ∩ no sports| / |30+|",
-       "ℙ(30+ | no sports) = |30+ ∩ no sports| / |Ω|"
-      ],
-      "ch": 3912656548,
-      "shuffle": true,
-      "nudges": [
-       "Look for the word “given” (the bar |). If it is there, the bottom is the group AFTER the bar. If not, the bottom is all of Ω.",
-       "Check the reference card, Step 1."
-      ]
-     },
      {
       "tool": "numeric",
       "label": "Top: count the outcomes that count",
@@ -955,9 +1232,47 @@ K.run([
      }
     ]
    }
+  ],
+  "work": [
+   {
+    "lines": [
+     {
+      "tag": "1",
+      "slot": "model",
+      "l": "ℙ(30+ | no sports)",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">|30+ ∩ no sports|</span></span><span><span class=\"ink-3\">|no sports|</span></span></span>",
+      "at": [
+       0
+      ]
+     },
+     {
+      "tag": "2, 3",
+      "l": "",
+      "r": "= <span class=\"fr\"><span><span class=\"ink-2\">45</span></span><span><span class=\"ink-3\">81</span></span></span>",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "tag": "4",
+      "l": "",
+      "r": "= <span class=\"wk-box\" style=\"display:inline-block;padding:.15em .4em\"><span class=\"ink-1\"><span class=\"fr\"><span>5</span><span>9</span></span></span></span>",
+      "at": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "workCheck": [
+   {
+    "tag": "5",
+    "h": "<span style=\"display:inline-block;max-width:26em;white-space:normal;line-height:1.5\">Say it: 5 out of every 9 subscribers who do not watch sports are 30 or over.</span>"
+   }
   ]
  }
-], { layout:'split' });
+], { layout:'work', reference:"<div class=\"ref-row\"><div class=\"ref-cell\"><div class=\"rc-t\">0 · No table?</div><div class=\"rc-s\" style=\"font-size:.8rem\">List Ω, every outcome</div></div><div class=\"ref-cell\"><div class=\"rc-t\">1 · The rule</div><div class=\"rc-s\" style=\"font-size:.8rem\">“given”? ℙ(A | B) = |A ∩ B| / |B|<br>no “given”: ℙ(E) = |E| / |Ω|</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">2 · Top</div><div class=\"rc-s\" style=\"font-size:.8rem\">count the outcomes that count</div></div><div class=\"ref-cell\"><div class=\"rc-t\">3 · Bottom</div><div class=\"rc-s\" style=\"font-size:.8rem\">count the group you are inside</div></div></div><div class=\"ref-row\" style=\"margin-top:8px\"><div class=\"ref-cell\"><div class=\"rc-t\">Symbols</div><div class=\"rc-s\" style=\"font-size:.8rem\">∩ and &nbsp;·&nbsp; ∪ or &nbsp;·&nbsp; ᶜ not &nbsp;·&nbsp; | given</div></div><div class=\"ref-cell\"><div class=\"rc-t\">4 · 5</div><div class=\"rc-s\" style=\"font-size:.8rem\">simplify the fraction<br>then say it in words</div></div></div><div class=\"ref-note\">With a “given”, the group after the bar is the one you are inside: its total is the bottom. Type a fraction like 3/10.</div>" });
 </script>
 </body>
 </html>
