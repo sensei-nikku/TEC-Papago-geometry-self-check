@@ -21,12 +21,14 @@
 (function (global) {
   'use strict';
 
-  var ENGINE_VERSION = '1.6.1';   // 1.6.1 numeric reads thousands commas   // 1.1.0 locked-in rows (tool.entry); 1.2.0 choice stack layout;
+  var ENGINE_VERSION = '1.6.2';   // 1.6.2 opt-in {plain:true}: no step numbers on screen (tutoring pages);
+                                  // 1.6.1 numeric reads thousands commas   // 1.1.0 locked-in rows (tool.entry); 1.2.0 choice stack layout;
                                   // 1.3.0 split shell, per-step miss limits, two-level nudges;
                                   // 1.4.0 coarse-first sub-step ladders (step.sub);
                                   // 1.5.0 work shell: suggested work left, question right, f button (opt-in);
                                   // 1.6.0 work shell drop slots: drag a card from the question onto the paper
   var LAYOUT = 'stack';    // 'stack' (one column) | 'split' (left rail + right surface) | 'work' (suggested work + question)
+  var PLAIN = false;       // run opts {plain:true}: ladder rungs show without 1a, 1b, ...
   var GLOBAL_REF = null;   // work shell: the Formula Box when a problem has no reference of its own
   var refOpen = false, refFor = -1, escWired = false;
   var TOOLS = {};          // tool registry:  name -> tool definition
@@ -61,6 +63,7 @@
   // ---- lifecycle ----
   function run(problems, opts){
     LAYOUT = (opts && opts.layout) ? opts.layout : 'stack';
+    PLAIN = !!(opts && opts.plain);
     GLOBAL_REF = (opts && opts.reference) ? opts.reference : null;
     refOpen = false; refFor = -1;
     if(LAYOUT==='work' && !escWired && typeof document!=='undefined'){
@@ -137,6 +140,7 @@
   function splitNotice(si, step, res){
     var n=step.sub.length, range=(si+1)+'a through '+(si+1)+LETTERS[n-1];
     var diag = (res && res.fb && res.fb.diag) ? res.fb.m+' ' : '';
+    if(PLAIN) return diag+'Take it one step at a time.';
     if(LAYOUT==='work') return diag+'Let\u2019s take this one move at a time. Finish these moves and this step is done.';
     return diag+'Let\u2019s take this one move at a time \u2014 steps '+range+'. Finish them and this step is done.';
   }
@@ -218,7 +222,7 @@
     var pstep=p.pipeline[si], pst=S[p.id].steps[si];
     var step=pstep.sub[sj], st=pst.subs[sj], t=TOOLS[step.tool];
     var tag='Step '+(si+1)+LETTERS[sj];
-    var lbl=step.label ? (LAYOUT==='work' ? step.label : tag+' \u2014 '+step.label) : tag;
+    var lbl=step.label ? (LAYOUT==='work' || PLAIN ? step.label : tag+' \u2014 '+step.label) : tag;
     if(sj < pst.subIdx)
       return '<div class="step sub show"><div class="step-label">'+esc(lbl)+'</div>'+lockedRow(step, st, t)+'</div>';
     if(sj > pst.subIdx) return '';                       // later rungs are not rendered at all
@@ -679,10 +683,10 @@
       if(st.exp){                                   // the ladder is the work for this step
         for(var k=0;k<step.sub.length;k++){
           var rs=step.sub[k], rt=TOOLS[rs.tool];
-          body+=workBlock(rs, st.subs[k], rt, 'Step '+(j+1)+LETTERS[k]+(rs.label?(' \u2014 '+rs.label):''));
+          body+=workBlock(rs, st.subs[k], rt, PLAIN ? (rs.ask||'') : 'Step '+(j+1)+LETTERS[k]+(rs.label?(' \u2014 '+rs.label):''));
           any=true;
         }
-      } else { body+=workBlock(step, st, t, step.label||('Step '+(j+1))); any=true; }
+      } else { body+=workBlock(step, st, t, PLAIN ? (step.ask||'') : (step.label||('Step '+(j+1)))); any=true; }
     }
     if(!any) body='<p class="work-note">Then work it out step by step \u2014 your steps will show up here too.</p>';
     var modal=document.createElement('div'); modal.className='work-backdrop'; modal.id='workModal';
